@@ -70,15 +70,14 @@ on one device, and revoke it at any time.</li>
 </ul>
 <h2 id="what-it-is-not">What it is not</h2>
 <ul>
-<li><strong>Not an MDM or an IT management tool.</strong> Vyzorix does not manage company phones,
-enforce policy, or lock a handset down. It gives you a Linux box on hardware you
-already have.</li>
+<li><strong>Not an IT management tool.</strong> Vyzorix does not manage company phones, enforce
+policy, or lock a handset down. It gives you a Linux box on hardware you already have.</li>
 <li><strong>Not production infrastructure.</strong> The container is a <code>proot</code> userspace inside an
 app. It does not have the isolation, the resource guarantees, or the availability of
 a real server or VM. Treat it as a personal lab, a home server, or a place to run
 side projects.</li>
-<li><strong>Not a device farm.</strong> There is no bulk fleet orchestration. One manifest targets
-one device, by design.</li>
+<li><strong>Not a device farm.</strong> There is no bulk orchestration across many devices. One
+manifest targets one device, by design.</li>
 </ul>
 <h2 id="the-pieces">The pieces</h2>
 <pre><code class="language-text">  vyzorix.toml            vyzorix CLI              vyzorix-builder
