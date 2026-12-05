@@ -106,6 +106,11 @@ vyzorix logout                  # remove the saved config
 delegates to <a href="https://github.com/Vyzorix/vyzorix-builder"><code>vyzorix-builder</code></a>, and
 renders the <code>vyzorix.toml</code> manifest from what the builder produced. See
 <a href="/documentation/builder/">The builder</a>.</p>
+<blockquote>
+<p><strong>Install the builder first.</strong> The CLI compiles nothing itself. <code>vyzorix build</code> looks
+for <code>vyzorix-builder</code> on <code>PATH</code> or at <code>$VYZORIX_BUILDER</code>; without it, there is no
+ARM64 artifact to deploy.</p>
+</blockquote>
 <h2 id="secrets">Secrets</h2>
 <pre><code class="language-bash">vyzorix secrets set   --device DEV &lt;app&gt; KEY=VALUE
 vyzorix secrets list  --device DEV &lt;app&gt;

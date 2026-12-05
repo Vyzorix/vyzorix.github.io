@@ -44,11 +44,16 @@
   <img class="doc-art" src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="200" height="200" />
   <div class="doc-hero-copy">
     <h1>The builder</h1>
-    <p class="doc-meta">Tools · 2 min read</p>
+    <p class="doc-meta">Tools · 3 min read</p>
   </div>
 </header>
 <div class="doc-body">
-  <article class="prose"><p><code>vyzorix-builder</code> turns a project and a build recipe into the digest-pinned artifacts a
+  <article class="prose"><blockquote>
+<p><strong>Install this before your first deploy.</strong> <code>vyzorix build</code> delegates to the builder;
+it is what compiles your project into the ARM64 artifact the device runs. Without it,
+there is nothing to deploy into the container.</p>
+</blockquote>
+<p><code>vyzorix-builder</code> turns a project and a build recipe into the digest-pinned artifacts a
 deploy manifest references: tarballs at a public HTTPS URL, pinned by <code>sha256</code>, tagged
 by architecture and kind.</p>
 <p>It is the producer half of the pipeline. It never touches a device; the device applies

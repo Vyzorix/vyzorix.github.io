@@ -44,7 +44,7 @@
   <img class="doc-art" src="/documentation/assets/illustrations/sources.svg" alt="" aria-hidden="true" width="200" height="200" />
   <div class="doc-hero-copy">
     <h1>Deploying an application</h1>
-    <p class="doc-meta">Server · 2 min read</p>
+    <p class="doc-meta">Server · 3 min read</p>
   </div>
 </header>
 <div class="doc-body">
@@ -76,9 +76,28 @@ expose    = &quot;loopback&quot;
   sha256 = &quot;…&quot;
 </code></pre>
 <p>Every field is documented in <a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a>.</p>
+<h2 id="before-you-deploy-install-the-builder">Before you deploy: install the builder</h2>
+<p>The deploy CLI does not compile your application. It delegates to
+<a href="/documentation/builder/"><code>vyzorix-builder</code></a>, which turns the project into an <strong>ARM64 artifact</strong> the
+phone can run, publishes it, and returns the URL and digest the manifest records.</p>
+<p>Install the builder before the first build:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Vyzorix/vyzorix-builder/main/install.sh | sh
+</code></pre>
+<p><code>vyzorix build</code> looks for <code>vyzorix-builder</code> on <code>PATH</code>, or at <code>$VYZORIX_BUILDER</code>. Without
+it, <code>vyzorix build</code> and <code>vyzorix deploy --build</code> cannot produce an artifact, so there is
+nothing to deploy.</p>
+<h2 id="build-the-arm64-artifact">Build the ARM64 artifact</h2>
+<p>Point the builder at your project, or let the CLI drive it from a build recipe:</p>
+<pre><code class="language-bash">vyzorix build --device dev-0001
+</code></pre>
+<p>The builder resolves the device's architecture, cross-compiles for ARM64, publishes the
+artifact, and writes <code>vyzorix.toml</code> with the URL, <code>sha256</code> and <code>arch</code> filled in. See
+<a href="/documentation/builder/">The builder</a> for the runtimes and publishing backends.</p>
 <h2 id="what-happens">What happens</h2>
 <ol>
-<li><strong>You write the manifest.</strong> One device, one or more apps.</li>
+<li><strong>The builder compiles the app.</strong> It produces the ARM64 artifact and publishes it.</li>
+<li><strong>You write the manifest.</strong> One device, one or more apps, each artifact pinned by URL
+and <code>sha256</code>.</li>
 <li><strong>The CLI validates it locally</strong> against your server's published schema, so a typo
 is caught before anything is uploaded.</li>
 <li><strong>The server authorises the deploy.</strong> It checks that you may deploy to that device,
@@ -117,7 +136,7 @@ schedule. See <a href="/documentation/provisioning/">Provision from your own git
 <li><a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> — every field.</li>
 </ul>
 </article>
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-manifest">The manifest</a></li><li><a href="#what-happens">What happens</a></li><li><a href="#one-device-per-deploy">One device per deploy</a></li><li><a href="#credentials-for-ci">Credentials for CI</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#rollback">Rollback</a></li><li><a href="#provision-from-git-instead">Provision from git instead</a></li><li><a href="#related">Related</a></li></ul></aside>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-manifest">The manifest</a></li><li><a href="#before-you-deploy-install-the-builder">Before you deploy: install the builder</a></li><li><a href="#build-the-arm64-artifact">Build the ARM64 artifact</a></li><li><a href="#what-happens">What happens</a></li><li><a href="#one-device-per-deploy">One device per deploy</a></li><li><a href="#credentials-for-ci">Credentials for CI</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#rollback">Rollback</a></li><li><a href="#provision-from-git-instead">Provision from git instead</a></li><li><a href="#related">Related</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/accounts/"><small>Previous</small><span>Accounts, organizations and sharing</span></a>

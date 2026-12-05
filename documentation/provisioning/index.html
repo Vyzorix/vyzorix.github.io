@@ -67,6 +67,11 @@ the change, installs it, and tells you when a device no longer matches.</p>
 </code></pre>
 <p>The folder name is the device id. Each device file is one resource, and each <code>[[app]]</code>
 block inside it is one application.</p>
+<blockquote>
+<p><strong>Provisioning installs artifacts; it does not compile them.</strong> Build the app for the
+device's architecture first with <a href="/documentation/builder/"><code>vyzorix-builder</code></a>, then reference the
+published artifact by URL and <code>sha256</code> in the device file.</p>
+</blockquote>
 <h2 id="set-it-up-in-four-steps">Set it up in four steps</h2>
 <h3 id="1-add-a-connection">1. Add a connection</h3>
 <p>In the console, open <strong>Provisioning → Connections</strong> and add one:</p>

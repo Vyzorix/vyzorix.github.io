@@ -128,7 +128,9 @@ manifest targets one device, by design.</li>
 </table>
 <h2 id="how-a-change-reaches-a-phone">How a change reaches a phone</h2>
 <ol>
-<li>You write a <code>vyzorix.toml</code> that says what should run on one device.</li>
+<li>The builder compiles your project into an <strong>ARM64 artifact</strong> and publishes it.</li>
+<li>You write a <code>vyzorix.toml</code> that names that artifact and says what should run on one
+device.</li>
 <li>The CLI validates it against your server's schema and uploads it.</li>
 <li>The server checks that you may deploy to that device, compiles the manifest, signs
 it, and keeps the previous version.</li>
