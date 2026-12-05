@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deploy credentials and secrets · Vyzorix documentation</title>
+    <meta name="description" content="Two credentials sit beside a deploy. A deploy credential lets a pipeline deploy without a person's session. A secret carries a value to an app without putting it in the…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/deploy-credentials-and-secrets/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Deploy credentials and secrets · Vyzorix documentation" />
+    <meta property="og:description" content="Two credentials sit beside a deploy. A deploy credential lets a pipeline deploy without a person's session. A secret carries a value to an app without putting it in the…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/deploy-credentials-and-secrets/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/" aria-current="page">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/credentials.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Deploy credentials and secrets</h1>
+    <p class="doc-meta">Server · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Two credentials sit beside a deploy. A <strong>deploy credential</strong> lets a pipeline deploy
+without a person's session. A <strong>secret</strong> carries a value to an app without putting it in
+the manifest or the signed config.</p>
+<h2 id="deploy-credentials">Deploy credentials</h2>
+<p>A deploy credential is a device-scoped token for CI. It authenticates as a deploy
+principal, not as a member, so a pipeline does not need anyone's password or personal key.</p>
+<h3 id="mint-one">Mint one</h3>
+<p>In the console, open the device and create a deploy credential. The API is:</p>
+<pre><code class="language-text">POST /v1/deploy/{device}/credentials
+</code></pre>
+<p>The plaintext token is returned <strong>once</strong>. After that, only its metadata exists.</p>
+<h3 id="use-it">Use it</h3>
+<pre><code class="language-bash">vyzorix login --server https://your-server \
+  --deploy-credential &quot;$VYZORIX_DEPLOY_CREDENTIAL&quot;
+
+vyzorix deploy --device DEV
+</code></pre>
+<p>The CLI also reads <code>VYZORIX_DEPLOY_CREDENTIAL</code> directly.</p>
+<h3 id="scope-and-lifecycle">Scope and lifecycle</h3>
+<ul>
+<li><strong>One device.</strong> The credential can deploy to that device and nothing else.</li>
+<li><strong>Revocable.</strong> List with <code>GET /v1/deploy/{device}/credentials</code>, revoke with
+<code>DELETE /v1/deploy/{device}/credentials/{id}</code>.</li>
+<li><strong>Rotatable.</strong> Mint a new one, switch the pipeline, revoke the old one.</li>
+<li><strong>Audited.</strong> Every deploy records which credential asked for it.</li>
+</ul>
+<p>If a credential leaks, the blast radius is one device's deploy path. Revoke it and mint
+a new one.</p>
+<h2 id="secrets">Secrets</h2>
+<p>A manifest names the secrets an app needs; it never contains their values:</p>
+<pre><code class="language-toml">[app.secrets]
+DATABASE_URL = &quot;&quot;
+</code></pre>
+<p>Every value is the empty string on purpose. The value is set separately.</p>
+<h3 id="set-list-and-remove">Set, list and remove</h3>
+<pre><code class="language-bash">vyzorix secrets set   --device DEV &lt;app&gt; DATABASE_URL=postgres://…
+vyzorix secrets list  --device DEV &lt;app&gt;
+vyzorix secrets unset --device DEV &lt;app&gt; DATABASE_URL
+</code></pre>
+<p>The server encrypts each value to the <strong>device's</strong> key before storing it. The plaintext
+does not exist at rest on the server, and no <code>GET</code> returns it.</p>
+<h3 id="delivery">Delivery</h3>
+<p>When the device applies a config that names a secret, it fetches the ciphertext over its
+signed channel and decrypts it locally. A secret is never written into the signed config,
+the manifest or the deploy log.</p>
+<h3 id="rotation">Rotation</h3>
+<p>Set the new value with the same key. The next deploy bumps the app's secret generation
+and the device fetches the new ciphertext. Because the value is encrypted to that device,
+rotating for two devices is two <code>secrets set</code> calls — by design.</p>
+<h3 id="limits">Limits</h3>
+<ul>
+<li>A secret belongs to one device. It cannot be read by another.</li>
+<li>There is no recovery of a value encrypted to a key that no longer exists; set it again.</li>
+<li>A value is never shown again, by any screen or endpoint.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/deploy/">Deploying an application</a> — where the credential and secrets are used.</li>
+<li><a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> — <code>[app.secrets]</code> and <code>[[app.artifact]]</code>.</li>
+<li><a href="/documentation/api-keys/">Personal API keys</a> and <a href="/documentation/api-access/">API access</a> — the other two
+credential types, for people and service accounts.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#deploy-credentials">Deploy credentials</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/deploy/"><small>Previous</small><span>Deploying an application</span></a>
+  <a class="pager-next" href="/documentation/telemetry/"><small>Next</small><span>Telemetry</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

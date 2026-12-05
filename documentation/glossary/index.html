@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glossary · Vyzorix documentation</title>
+    <meta name="description" content="The words this platform uses, in plain language." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/glossary/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Glossary · Vyzorix documentation" />
+    <meta property="og:description" content="The words this platform uses, in plain language." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/glossary/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/" aria-current="page">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Start here</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Glossary</h1>
+    <p class="doc-meta">Start here · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The words this platform uses, in plain language.</p>
+<h2 id="the-system">The system</h2>
+<p><strong>Vyzorix</strong> — The platform: a Debian userspace on an Android phone, reachable from
+anywhere, with a console, a terminal and application deployment.</p>
+<p><strong>Agent</strong> — The app on the phone. It runs the container and holds the connection to the
+server.</p>
+<p><strong>Server</strong> — The control plane you run: API, console, telemetry, alerts and deploy
+signing.</p>
+<p><strong>Console</strong> — The web interface at <code>/app</code>.</p>
+<p><strong>Estate</strong> — The set of devices one organization owns. In practice, one to five phones.</p>
+<h2 id="devices">Devices</h2>
+<p><strong>Device</strong> — One Android phone enrolled in an organization.</p>
+<p><strong>Tier</strong> — A device's capability class: unrooted, shell (wireless debugging), or rooted.
+The server uses it to cap what a session may do.</p>
+<p><strong>Container</strong> — The Debian userspace on the phone, running under <code>proot</code>.</p>
+<p><strong>proot</strong> — A userspace <code>chroot</code> that presents a root filesystem and fakes userspace
+root. It adds no kernel isolation.</p>
+<p><strong>Rootfs</strong> — The extracted Debian tree the container runs from.</p>
+<p><strong>Overlay</strong> — The writable part of the container that survives a rootfs replacement.</p>
+<p><strong>Terminal</strong> — A shell inside the container, streamed from the browser or the API and
+kept alive in <code>tmux</code>.</p>
+<p><strong>Bridge</strong> — The phone-side service that lets the container call Android APIs.</p>
+<p><strong>android-bin</strong> — The container-side client for the bridge: one binary, one name per API.</p>
+<p><strong>App</strong> — An application installed in a device's container, under <code>/home/apps/&lt;name&gt;</code>.</p>
+<p><strong>Supervisor</strong> — The process inside the container that starts apps and restarts them.</p>
+<h2 id="build-and-deploy">Build and deploy</h2>
+<p><strong>Manifest</strong> — <code>vyzorix.toml</code>: what should run on one device.</p>
+<p><strong>Build recipe</strong> — <code>vyzorix.build.toml</code>: how to compile a project into an artifact.</p>
+<p><strong>Artifact</strong> — A digest-pinned tarball an app is built from.</p>
+<p><strong>Deploy</strong> — Validate, sign, deliver and apply a manifest to one device.</p>
+<p><strong>Deploy credential</strong> — A device-scoped token that lets CI deploy without a person.</p>
+<p><strong>Secret</strong> — A value delivered to an app encrypted to the device, never stored in the
+manifest.</p>
+<p><strong>Provisioning</strong> — Installing apps from a git repository instead of the CLI.</p>
+<p><strong>Connection</strong> — A stored git credential for one host.</p>
+<p><strong>Source</strong> — One branch of one repository, read on a schedule.</p>
+<p><strong>Resource</strong> — One device file in a source: the apps one device should run.</p>
+<h2 id="people-and-access">People and access</h2>
+<p><strong>Organization</strong> — The tenant that owns devices, keys and telemetry.</p>
+<p><strong>Member</strong> — A person who accepted an invitation to an organization.</p>
+<p><strong>Role</strong> — A member's default permission level: <code>viewer</code>, <code>operator</code>, <code>admin</code> or
+<code>super_admin</code>.</p>
+<p><strong>Grant</strong> — A permission that widens a role for one resource and scope.</p>
+<p><strong>Elevation</strong> — A temporary raise of a role, with a reason and an expiry.</p>
+<p><strong>API key</strong> — A personal bearer credential with an <code>action:scope</code> permission.</p>
+<p><strong>Service account</strong> — A non-human identity with its own rotatable tokens.</p>
+<h2 id="observability">Observability</h2>
+<p><strong>Telemetry</strong> — The health samples a device reports.</p>
+<p><strong>Alert rule</strong> — A threshold or SLO condition that opens an alert instance.</p>
+<p><strong>Contact point</strong> — A destination for a notification: email, webhook, Slack, PagerDuty
+or Opsgenie.</p>
+<p><strong>Escalation policy</strong> — Who is told, in what order, and after how long.</p>
+<p><strong>On-call schedule</strong> — Which person is current for a rotation.</p>
+<p><strong>Annotation</strong> — A marker on the timeline for a deploy, change or incident.</p>
+<p><strong>OTA</strong> — An over-the-air update of the agent app.</p>
+<p><strong>Error code</strong> — The stable string in an API error response.</p>
+<p><strong>docs_url</strong> — The link in an error response to the page for that code.</p>
+<p><strong>Trace ID</strong> — The correlation ID on a response, its logs and its audit entry.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-system">The system</a></li><li><a href="#devices">Devices</a></li><li><a href="#build-and-deploy">Build and deploy</a></li><li><a href="#people-and-access">People and access</a></li><li><a href="#observability">Observability</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/console/"><small>Previous</small><span>Using the console</span></a>
+  <a class="pager-next" href="/documentation/server/"><small>Next</small><span>The server</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

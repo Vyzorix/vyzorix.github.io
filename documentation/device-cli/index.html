@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The on-device CLI · Vyzorix documentation</title>
+    <meta name="description" content="Inside a device's container, vyzorix is the front door to the phone's own APIs. This page is the command index." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/device-cli/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The on-device CLI · Vyzorix documentation" />
+    <meta property="og:description" content="Inside a device's container, vyzorix is the front door to the phone's own APIs. This page is the command index." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/device-cli/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/" aria-current="page">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Android</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The on-device CLI</h1>
+    <p class="doc-meta">Android · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Inside a device's container, <code>vyzorix</code> is the front door to the phone's own APIs. This
+page is the command index.</p>
+<p>The same binary is also reachable under the raw API name (<code>android-bin &lt;api&gt;</code>), but the
+human command is shorter and is what the CLI shows.</p>
+<h2 id="how-it-behaves">How it behaves</h2>
+<pre><code class="language-bash">vyzorix                 # who you are, and the commands you may run
+vyzorix whoami          # identity, role, organization, expiry
+vyzorix battery         # one call — JSON out, non-zero on failure
+vyzorix camera --help   # a command's own help
+</code></pre>
+<ul>
+<li><strong>Scoped.</strong> Run it bare and it shows only the commands your session may call. The
+rest are dimmed, so you can see what exists and what is out of scope.</li>
+<li><strong>JSON out.</strong> Every command prints JSON and exits non-zero on failure, so it works
+from a shell and from a script.</li>
+<li><strong>No shell.</strong> Each command is an API call, not a shell wrapper.</li>
+</ul>
+<h2 id="commands">Commands</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Command</th>
+<th style="text-align:left">Subcommands</th>
+<th style="text-align:left">Wire API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>bt</code></td>
+<td style="text-align:left"><code>state</code>, <code>ctrl</code></td>
+<td style="text-align:left"><code>bluetooth_state</code>, <code>bluetooth_control</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wdbg</code></td>
+<td style="text-align:left"><code>shell</code>, <code>set</code></td>
+<td style="text-align:left"><code>wireless_debug</code>, <code>adb_shell</code>, <code>adb_shell_set</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wifi</code></td>
+<td style="text-align:left"><code>state</code>, <code>ctrl</code></td>
+<td style="text-align:left"><code>wifi_state</code>, <code>wifi_control</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>nfc</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>nfc_state</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>vpn</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>vpn_state</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>airplane</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>airplane_mode</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>net</code></td>
+<td style="text-align:left"><code>proxy</code>, <code>dns</code>, <code>ifaces</code></td>
+<td style="text-align:left"><code>proxy_state</code>, <code>dns_servers</code>, <code>network</code>, <code>network_interfaces</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>usb</code></td>
+<td style="text-align:left"><code>state</code>, <code>attach</code>, <code>detach</code>, <code>events</code>, <code>ctrl</code>, <code>claim</code>, <code>release</code>, <code>bulk</code>, <code>intr</code>, <code>desc</code>, <code>ctl</code></td>
+<td style="text-align:left"><code>usb_state</code>, <code>usb_attach</code>, <code>usb_detach</code>, <code>usb_events</code>, <code>usb_control</code>, <code>usb_claim</code>, <code>usb_release</code>, <code>usb_bulk</code>, <code>usb_interrupt</code>, <code>usb_descriptors</code>, <code>usb_control_transfer</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>call</code></td>
+<td style="text-align:left"><code>caps</code>, <code>ctrl</code></td>
+<td style="text-align:left"><code>call_capability</code>, <code>call_control</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sms</code></td>
+<td style="text-align:left"><code>caps</code>, <code>read</code>, <code>received</code></td>
+<td style="text-align:left"><code>sms_capability</code>, <code>sms_read</code>, <code>sms_received</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>phone</code></td>
+<td style="text-align:left"><code>detailed</code></td>
+<td style="text-align:left"><code>phone_state</code>, <code>phone_state_detailed</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>admin</code></td>
+<td style="text-align:left"><code>owner</code>, <code>caps</code>, <code>action</code>, <code>request</code></td>
+<td style="text-align:left"><code>device_owner</code>, <code>device_owner_capabilities</code>, <code>device_admin_action</code>, <code>device_admin_request</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>device</code></td>
+<td style="text-align:left"><code>certs</code></td>
+<td style="text-align:left"><code>device_credentials</code>, <code>device_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>apps</code></td>
+<td style="text-align:left"><code>info</code>, <code>dump</code>, <code>default</code></td>
+<td style="text-align:left"><code>installed_apps</code>, <code>package_info</code>, <code>packages_dump</code>, <code>default_apps</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ops</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>app_ops</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>storage</code></td>
+<td style="text-align:left"><code>app</code>, <code>volumes</code>, <code>all</code>, <code>external</code></td>
+<td style="text-align:left"><code>app_storage</code>, <code>storage</code>, <code>storage_volumes</code>, <code>storage_all_files</code>, <code>external_storage</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>esc</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>escalation_recon</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mounts</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>mount_points</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>fds</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>file_descriptors</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>display</code></td>
+<td style="text-align:left"><code>screen</code>, <code>timeout</code>, <code>brightness</code>, <code>rotation</code>, <code>font</code></td>
+<td style="text-align:left"><code>display_info</code>, <code>screen_state</code>, <code>screen_timeout</code>, <code>brightness</code>, <code>rotation_state</code>, <code>font_scale</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>input</code></td>
+<td style="text-align:left"><code>ime</code></td>
+<td style="text-align:left"><code>input_devices</code>, <code>input_method</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>battery</code></td>
+<td style="text-align:left"><code>history</code></td>
+<td style="text-align:left"><code>battery</code>, <code>battery_history</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wboot</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>container_status</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wruntime</code></td>
+<td style="text-align:left"><code>set</code></td>
+<td style="text-align:left"><code>container_runtime</code>, <code>container_runtime_set</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cpu</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>cpu_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mem</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>memory_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>load</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>load_average</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kernel</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>kernel_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>build</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>build_fingerprint</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sysui</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>systemui_state</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>props</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>system_properties</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>procs</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>process_list</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>power</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>power_save</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>thermal</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>thermal</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>clock</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>time_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>lang</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>locale_info</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>restrict</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>user_restrictions</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>security</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>security_patch</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sensor</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>sensor_list</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>camera</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>camera_list</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>a11y</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>accessibility</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>dev</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>developer_options</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>clipboard</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>clipboard_state</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>dnd</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>do_not_disturb</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>haptics</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>haptic_settings</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>notifications</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>notification_policy</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>location</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>location</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>audio</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>audio_state</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wallpaper</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>wallpaper</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>logcat</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>logcat</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>session</code></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>session</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<pre><code class="language-bash"># Bluetooth and Wi-Fi
+vyzorix bt state
+vyzorix wifi ctrl on=true
+
+# Battery and thermal
+vyzorix battery
+vyzorix battery history
+vyzorix thermal
+
+# Apps and storage
+vyzorix apps
+vyzorix apps info com.example.app
+vyzorix storage
+vyzorix storage volumes
+
+# Container runtime (Docker is installed on demand)
+vyzorix wruntime set docker=true
+vyzorix wruntime
+vyzorix wboot
+
+# USB host
+vyzorix usb state
+vyzorix usb attach &lt;name&gt;
+vyzorix usb ctrl ...
+
+# Wireless debugging (tier 2)
+vyzorix wdbg set code=123456
+vyzorix wdbg shell
+</code></pre>
+<h2 id="wireless-debugging">Wireless debugging</h2>
+<p>The second tier is the device's own <code>adb shell</code>, reached over Wireless debugging. Enable
+it once in Android's developer options, open &quot;Pair device with pairing code&quot;, and pass
+the code:</p>
+<pre><code class="language-bash">vyzorix wdbg set code=123456
+vyzorix wdbg            # poll until ready
+</code></pre>
+<p>A re-enable needs no code: the pairing key is kept. <code>wdbg shell</code> then runs through the
+device shell (uid 2000), not root.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/android-usage/">Using a device</a> — the terminal, apps, Docker and USB in context.</li>
+<li><a href="/documentation/container/">The Debian container</a> — where these commands run.</li>
+<li><a href="/documentation/api-access/">API access from any machine</a> — reaching the device without a browser.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#how-it-behaves">How it behaves</a></li><li><a href="#commands">Commands</a></li><li><a href="#examples">Examples</a></li><li><a href="#wireless-debugging">Wireless debugging</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/container/"><small>Previous</small><span>The Debian container</span></a>
+  <a class="pager-next" href="/documentation/cli/"><small>Next</small><span>The Vyzorix CLIs</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

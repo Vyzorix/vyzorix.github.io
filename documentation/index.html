@@ -32,7 +32,7 @@
     <div class="wrap docs-layout">
       <aside class="sidebar" aria-label="Documentation">
         <a class="sidebar-home" href="/documentation/">All documentation</a>
-        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
       </aside>
       <main class="doc-main">
 <section class="hub-hero">
@@ -49,16 +49,22 @@
   <p id="doc-empty" hidden>No document matches that filter.</p>
 </div>
 <section class="doc-group" id="start">
-      <div class="group-head"><h2>Start here</h2><span>2 documents</span></div>
+      <div class="group-head"><h2>Start here</h2><span>4 documents</span></div>
       <div class="doc-grid"><a class="doc-card" href="/documentation/overview/">
           <img src="/documentation/assets/illustrations/overview.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>What Vyzorix is</strong><span>Vyzorix turns an Android phone you already own into a personal Linux server you can reach from anywhere. The phone runs a small Debian userspace, a headless agent holds one…</span></span>
         </a><a class="doc-card" href="/documentation/document-index/">
           <img src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="56" height="56" />
-          <span class="doc-card-copy"><strong>Document index</strong><span>These are the public docs for Vyzorix. They cover what the product does, how to run it, how to put a phone online, and how to build and deploy apps to it.</span></span>
+          <span class="doc-card-copy"><strong>Document index</strong><span>Every public Vyzorix document, grouped by task. The same list is on the documentation home.</span></span>
+        </a><a class="doc-card" href="/documentation/console/">
+          <img src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Using the console</strong><span>The console is the browser front end for your server. It is served at /app and talks to the same API as the CLI. This page walks the navigation and what each screen is for.</span></span>
+        </a><a class="doc-card" href="/documentation/glossary/">
+          <img src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Glossary</strong><span>The words this platform uses, in plain language.</span></span>
         </a></div>
     </section><section class="doc-group" id="server">
-      <div class="group-head"><h2>Server</h2><span>4 documents</span></div>
+      <div class="group-head"><h2>Server</h2><span>7 documents</span></div>
       <div class="doc-grid"><a class="doc-card" href="/documentation/server/">
           <img src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The server</strong><span>The Vyzorix server is the control plane you run. It registers devices, dispatches signed commands, collects telemetry, raises alerts, serves OTA updates, and compiles and signs…</span></span>
@@ -68,9 +74,33 @@
         </a><a class="doc-card" href="/documentation/accounts/">
           <img src="/documentation/assets/illustrations/access.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>Accounts, organizations and sharing</strong><span>A Vyzorix server can host more than one person and more than one set of devices. The unit is the organization: devices, commands, updates, API keys and telemetry all belong to one.</span></span>
+        </a><a class="doc-card" href="/documentation/security/">
+          <img src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Account security</strong><span>Your account is the key to every device you can reach. This page covers how sign-in works, how to protect it, and how to review what has happened.</span></span>
+        </a><a class="doc-card" href="/documentation/api-keys/">
+          <img src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Personal API keys</strong><span>An API key lets a script or a tool act as you. It is a bearer credential with an explicit permission, a monthly quota and an optional expiry.</span></span>
         </a><a class="doc-card" href="/documentation/deploy/">
           <img src="/documentation/assets/illustrations/sources.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>Deploying an application</strong><span>A deploy starts with a manifest and ends with a running app on one device. The manifest is the source of truth: the CLI, the builder and the server all read the same document,…</span></span>
+        </a><a class="doc-card" href="/documentation/deploy-credentials-and-secrets/">
+          <img src="/documentation/assets/illustrations/credentials.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Deploy credentials and secrets</strong><span>Two credentials sit beside a deploy. A deploy credential lets a pipeline deploy without a person's session. A secret carries a value to an app without putting it in the…</span></span>
+        </a></div>
+    </section><section class="doc-group" id="operations">
+      <div class="group-head"><h2>Operations</h2><span>4 documents</span></div>
+      <div class="doc-grid"><a class="doc-card" href="/documentation/telemetry/">
+          <img src="/documentation/assets/illustrations/activity.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Telemetry</strong><span>Each device reports its health on a schedule. The server keeps the samples, aggregates them for the organization, and feeds them to alerts.</span></span>
+        </a><a class="doc-card" href="/documentation/alerting/">
+          <img src="/documentation/assets/illustrations/members.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Alerting</strong><span>Alerting watches the telemetry and tells the right person when something is wrong. It has four parts: rules, contact points, routing and on-call.</span></span>
+        </a><a class="doc-card" href="/documentation/updates/">
+          <img src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Updates and OTA</strong><span>The agent is an app, and it is updated like one. The server tracks releases, pushes an update to a device or an organization, and records what happened.</span></span>
+        </a><a class="doc-card" href="/documentation/commands/">
+          <img src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Commands</strong><span>A command asks one device to do one thing: report its status, wake up, check for an update, reboot, reset. Every command is signed, and the dangerous ones are gated.</span></span>
         </a></div>
     </section><section class="doc-group" id="automation">
       <div class="group-head"><h2>Automation</h2><span>2 documents</span></div>
@@ -82,7 +112,7 @@
           <span class="doc-card-copy"><strong>API access from any machine</strong><span>You can reach your devices from any machine — a laptop, a CI runner, a small server — with a service account and an API token. No browser, no session, no SSH.</span></span>
         </a></div>
     </section><section class="doc-group" id="android">
-      <div class="group-head"><h2>Android</h2><span>3 documents</span></div>
+      <div class="group-head"><h2>Android</h2><span>4 documents</span></div>
       <div class="doc-grid"><a class="doc-card" href="/documentation/android/">
           <img src="/documentation/assets/illustrations/resources.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The Android service</strong><span>The Vyzorix agent is a headless Android app. It runs a Debian userspace inside proot, keeps one connection to your server, and exposes a terminal, the device's own APIs and an…</span></span>
@@ -92,24 +122,36 @@
         </a><a class="doc-card" href="/documentation/container/">
           <img src="/documentation/assets/illustrations/scheduler.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The Debian container</strong><span>The phone runs a small Debian userspace under proot. It is a real filesystem and a real shell, but it is not a virtual machine: proot presents a root filesystem and fakes…</span></span>
+        </a><a class="doc-card" href="/documentation/device-cli/">
+          <img src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>The on-device CLI</strong><span>Inside a device's container, vyzorix is the front door to the phone's own APIs. This page is the command index.</span></span>
         </a></div>
     </section><section class="doc-group" id="tools">
-      <div class="group-head"><h2>Tools</h2><span>2 documents</span></div>
+      <div class="group-head"><h2>Tools</h2><span>3 documents</span></div>
       <div class="doc-grid"><a class="doc-card" href="/documentation/cli/">
           <img src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The Vyzorix CLIs</strong><span>There are two tools called vyzorix, and the names matter.</span></span>
         </a><a class="doc-card" href="/documentation/builder/">
           <img src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The builder</strong><span>vyzorix-builder turns a project and a build recipe into the digest-pinned artifacts a deploy manifest references: tarballs at a public HTTPS URL, pinned by sha256, tagged by…</span></span>
+        </a><a class="doc-card" href="/documentation/build-recipe/">
+          <img src="/documentation/assets/illustrations/sources.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>The build recipe</strong><span>A deploy needs an artifact: a tarball the device can fetch and unpack. vyzorix-builder produces it from a build recipe, vyzorix.build.toml, and vyzorix build renders the deploy…</span></span>
         </a></div>
     </section><section class="doc-group" id="reference">
-      <div class="group-head"><h2>Reference</h2><span>2 documents</span></div>
+      <div class="group-head"><h2>Reference</h2><span>4 documents</span></div>
       <div class="doc-grid"><a class="doc-card" href="/documentation/manifest/">
           <img src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>The vyzorix.toml manifest</strong><span>vyzorix.toml is the file you write to say what should run on one device. It is the source of truth for the CLI, the builder and the server: if a value is not in the manifest,…</span></span>
         </a><a class="doc-card" href="/documentation/errors/">
           <img src="/documentation/assets/illustrations/credentials.svg" alt="" aria-hidden="true" width="56" height="56" />
           <span class="doc-card-copy"><strong>Error codes</strong><span>Every error code the server can return, what it means, when it fires, and the HTTP status. Clients should switch on the code string, not the status or the message text.</span></span>
+        </a><a class="doc-card" href="/documentation/troubleshooting/">
+          <img src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Troubleshooting</strong><span>Start with the symptom, then the check. Most problems are one of: the phone is offline, the session lacks a permission, or the server cannot reach something it needs.</span></span>
+        </a><a class="doc-card" href="/documentation/releases/">
+          <img src="/documentation/assets/illustrations/overview.svg" alt="" aria-hidden="true" width="56" height="56" />
+          <span class="doc-card-copy"><strong>Release notes</strong><span>What has shipped, what version each piece is on, and what is still being built.</span></span>
         </a></div>
     </section>
 <script>

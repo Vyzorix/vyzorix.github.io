@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commands · Vyzorix documentation</title>
+    <meta name="description" content="A command asks one device to do one thing: report its status, wake up, check for an update, reboot, reset. Every command is signed, and the dangerous ones are gated." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/commands/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Commands · Vyzorix documentation" />
+    <meta property="og:description" content="A command asks one device to do one thing: report its status, wake up, check for an update, reboot, reset. Every command is signed, and the dangerous ones are gated." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/commands/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/" aria-current="page">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Operations</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Commands</h1>
+    <p class="doc-meta">Operations · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>A command asks one device to do one thing: report its status, wake up, check for an
+update, reboot, reset. Every command is signed, and the dangerous ones are gated.</p>
+<h2 id="what-happens-to-a-command">What happens to a command</h2>
+<ol>
+<li><strong>You send it</strong> from the device's <strong>Commands</strong> tab, or over the API.</li>
+<li><strong>The server checks the risk tier.</strong> Low-risk commands proceed; high-risk ones need a
+confirmation token; critical ones need MFA <em>and</em> a token.</li>
+<li><strong>The server signs the command</strong> with the device's key and records it.</li>
+<li><strong>The device verifies the signature</strong> before it acts. A command that does not verify
+is refused.</li>
+<li><strong>The result comes back</strong> over the device connection, or later through the outbox and
+push wake-up if the device was offline.</li>
+<li><strong>The outcome is audited</strong>, with the actor, the risk tier and the trace ID.</li>
+</ol>
+<h2 id="risk-tiers">Risk tiers</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tier</th>
+<th style="text-align:left">Meaning</th>
+<th style="text-align:left">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>zero</code></td>
+<td style="text-align:left">Pure read, no side effects.</td>
+<td style="text-align:left"><code>device.status</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>low</code></td>
+<td style="text-align:left">Minor and reversible.</td>
+<td style="text-align:left"><code>device.wake_up</code>, <code>device.check_update</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>medium</code></td>
+<td style="text-align:left">Mutates user data. The default for an unclassified command.</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>high</code></td>
+<td style="text-align:left">System configuration or organization-wide impact.</td>
+<td style="text-align:left"><code>device.reboot</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>critical</code></td>
+<td style="text-align:left">Destructive and irreversible.</td>
+<td style="text-align:left"><code>device.factory_reset</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="confirmation">Confirmation</h2>
+<p>A high-risk command returns a confirmation challenge. You complete it and retry with the
+confirmation token. A critical command needs a valid token <strong>and</strong> a fresh MFA or
+step-up proof; neither alone is enough.</p>
+<p>A confirmation token is scoped to the command, bounded by a short TTL, and single-use.</p>
+<h2 id="delivery">Delivery</h2>
+<ul>
+<li><strong>Online:</strong> the command goes down the device's WebSocket immediately.</li>
+<li><strong>Offline:</strong> it waits in the outbox. A push message can wake the device, and the
+command is delivered when it reconnects.</li>
+<li><strong>Pending limit:</strong> a device holds a bounded number of pending commands. When it is
+full, new commands are refused until existing ones complete or expire.</li>
+<li><strong>Timeout:</strong> a command that is not answered within its expiry is marked failed.</li>
+</ul>
+<h2 id="reading-the-result">Reading the result</h2>
+<p>The command record carries its status, the device's reported failure reason, the risk
+tier, the actor and the timestamps. The <strong>Commands</strong> tab shows the same data, and the
+audit trail keeps the record after the command is pruned.</p>
+<h2 id="from-automation">From automation</h2>
+<p>Send commands over the API with a <a href="/documentation/api-access/">service account</a> or a
+<a href="/documentation/api-keys/">personal key</a>. A key that must run a high-risk command needs the matching
+scope and, where policy allows, step-up exemption.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/console/">Using the console</a> — the Commands tab.</li>
+<li><a href="/documentation/api-access/">API access from any machine</a> — sending commands from CI.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-happens-to-a-command">What happens to a command</a></li><li><a href="#risk-tiers">Risk tiers</a></li><li><a href="#confirmation">Confirmation</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#reading-the-result">Reading the result</a></li><li><a href="#from-automation">From automation</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/updates/"><small>Previous</small><span>Updates and OTA</span></a>
+  <a class="pager-next" href="/documentation/provisioning/"><small>Next</small><span>Provision from your own git repository</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

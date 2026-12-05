@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account security · Vyzorix documentation</title>
+    <meta name="description" content="Your account is the key to every device you can reach. This page covers how sign-in works, how to protect it, and how to review what has happened." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/security/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Account security · Vyzorix documentation" />
+    <meta property="og:description" content="Your account is the key to every device you can reach. This page covers how sign-in works, how to protect it, and how to review what has happened." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/security/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/" aria-current="page">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Account security</h1>
+    <p class="doc-meta">Server · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Your account is the key to every device you can reach. This page covers how sign-in
+works, how to protect it, and how to review what has happened.</p>
+<h2 id="sign-in">Sign-in</h2>
+<p>The server supports three ways in:</p>
+<ul>
+<li><strong>Password.</strong> Stored as a slow hash, never returned by the API.</li>
+<li><strong>OAuth.</strong> Google or GitHub, when the server has it configured.</li>
+<li><strong>Passkey.</strong> A WebAuthn credential held by your device; no password to phish.</li>
+</ul>
+<p>If your organization requires MFA, you are sent to enrolment before the console opens.</p>
+<h2 id="sessions">Sessions</h2>
+<p>A session is a cookie, encrypted and signed by the server. The default lifetime is 24
+hours, and an idle session closes sooner. When a session expires or is revoked, the
+client returns you to sign-in.</p>
+<p>From <strong>Profile → Security</strong> you can see your sessions and known browsers, and revoke any
+you do not recognise. Revoking a session takes effect on the next request.</p>
+<h2 id="multi-factor-authentication">Multi-factor authentication</h2>
+<p>Three factors are available, and you can hold more than one:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Factor</th>
+<th style="text-align:left">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Authenticator app (TOTP)</strong></td>
+<td style="text-align:left">A six-digit code that changes every 30 seconds.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Backup codes</strong></td>
+<td style="text-align:left">Single-use codes for when the authenticator is unavailable.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Passkey</strong></td>
+<td style="text-align:left">A device-bound credential, used instead of a password and for step-up.</td>
+</tr>
+</tbody>
+</table>
+<p>Enrol from <strong>Profile → Security</strong>. Store backup codes offline; each works once. If you
+lose every factor, an organization admin can help you recover access.</p>
+<h2 id="step-up">Step-up</h2>
+<p>Some actions are sensitive enough to ask for a fresh proof even when you are already
+signed in: opening a shell, a destructive command, changing security settings. This is
+<strong>step-up</strong>. The server offers the factors you have — a passkey, a TOTP code, a backup
+code, or an emailed code — and the action proceeds only after one succeeds.</p>
+<p>Step-up is per action and short-lived. A proof for one action does not authorise another.</p>
+<h2 id="password-and-email">Password and email</h2>
+<ul>
+<li><strong>Change password</strong> from <strong>Profile → Security</strong>. The policy requires a minimum length
+and a mix of character classes, and refuses a password found in a known breach.</li>
+<li><strong>Reset</strong> from the sign-in screen. The link is single-use and expires.</li>
+<li><strong>Verify email</strong> when you change it; the new address is not active until confirmed.</li>
+</ul>
+<h2 id="account-lockout">Account lockout</h2>
+<p>Repeated failed sign-ins lock the account for a short, increasing window. The response
+tells the client how long to wait. A successful sign-in or an admin action clears it.</p>
+<h2 id="security-activity">Security activity</h2>
+<p><strong>Profile → Security → View activity</strong> lists recent security events: sign-ins, MFA
+changes, passkey changes, session revocations and step-up proofs. Each entry carries the
+time, the action and the trace ID, so it can be matched against server logs.</p>
+<h2 id="what-to-do">What to do</h2>
+<ul>
+<li>Turn on a passkey or an authenticator app before you enrol a device.</li>
+<li>Keep backup codes somewhere offline.</li>
+<li>Review sessions and security activity after any suspicious sign-in.</li>
+<li>Use a separate service account for automation; do not put a personal key in a script.
+See <a href="/documentation/api-access/">API access from any machine</a>.</li>
+<li>If your organization allows it, require MFA for every member in
+<strong>Administration → Authentication</strong>.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#sign-in">Sign-in</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#multi-factor-authentication">Multi-factor authentication</a></li><li><a href="#step-up">Step-up</a></li><li><a href="#password-and-email">Password and email</a></li><li><a href="#account-lockout">Account lockout</a></li><li><a href="#security-activity">Security activity</a></li><li><a href="#what-to-do">What to do</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/accounts/"><small>Previous</small><span>Accounts, organizations and sharing</span></a>
+  <a class="pager-next" href="/documentation/api-keys/"><small>Next</small><span>Personal API keys</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

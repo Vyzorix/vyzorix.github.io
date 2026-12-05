@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Updates and OTA · Vyzorix documentation</title>
+    <meta name="description" content="The agent is an app, and it is updated like one. The server tracks releases, pushes an update to a device or an organization, and records what happened." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/updates/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Updates and OTA · Vyzorix documentation" />
+    <meta property="og:description" content="The agent is an app, and it is updated like one. The server tracks releases, pushes an update to a device or an organization, and records what happened." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/updates/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/" aria-current="page">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Operations</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Updates and OTA</h1>
+    <p class="doc-meta">Operations · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The agent is an app, and it is updated like one. The server tracks releases, pushes an
+update to a device or an organization, and records what happened.</p>
+<h2 id="versions">Versions</h2>
+<p>Every agent release is a version with notes and compatibility information. The
+<strong>Updates → Versions</strong> tab lists them, and the <strong>Changelog</strong> tab shows what changed
+between two versions.</p>
+<p>A device reports the version it is running, so the overview can show how far the estate
+has drifted from the current release.</p>
+<h2 id="push-an-update">Push an update</h2>
+<p>A push targets a device or an organization. It moves through states:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">State</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Queued</strong></td>
+<td style="text-align:left">Accepted, not delivered yet.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>In progress</strong></td>
+<td style="text-align:left">Delivered, waiting for the device to install.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Completed</strong></td>
+<td style="text-align:left">The device reports the new version.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Failed</strong></td>
+<td style="text-align:left">The device reported a failure, with the reason.</td>
+</tr>
+</tbody>
+</table>
+<p>Only one push is active at a time for a target. Starting a second one is refused until
+the first finishes or is cancelled.</p>
+<h2 id="compatibility">Compatibility</h2>
+<p>A version declares what it can run on. A push to an incompatible device is refused, with
+the reason in the response, rather than installed and failing later.</p>
+<h2 id="what-the-device-does">What the device does</h2>
+<ol>
+<li>Receives the push over its connection, or wakes for it.</li>
+<li>Downloads the release.</li>
+<li>Verifies it before installing.</li>
+<li>Installs and restarts the agent.</li>
+<li>Reports the new version, or the failure.</li>
+</ol>
+<h2 id="rollout-notes">Rollout notes</h2>
+<ul>
+<li>Push to one device first, confirm it reports the new version, then push to the
+organization.</li>
+<li>A failed push leaves the device on its previous version.</li>
+<li>The push history keeps the per-device outcome, so a partial rollout is visible.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/android/">The Android service</a> — installing the agent in the first place.</li>
+<li><a href="/documentation/console/">Using the console</a> — the Updates tabs.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#versions">Versions</a></li><li><a href="#push-an-update">Push an update</a></li><li><a href="#compatibility">Compatibility</a></li><li><a href="#what-the-device-does">What the device does</a></li><li><a href="#rollout-notes">Rollout notes</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/alerting/"><small>Previous</small><span>Alerting</span></a>
+  <a class="pager-next" href="/documentation/commands/"><small>Next</small><span>Commands</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

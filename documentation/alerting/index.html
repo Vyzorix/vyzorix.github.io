@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alerting · Vyzorix documentation</title>
+    <meta name="description" content="Alerting watches the telemetry and tells the right person when something is wrong. It has four parts: rules, contact points, routing and on-call." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/alerting/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Alerting · Vyzorix documentation" />
+    <meta property="og:description" content="Alerting watches the telemetry and tells the right person when something is wrong. It has four parts: rules, contact points, routing and on-call." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/alerting/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/" aria-current="page">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Operations</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/members.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Alerting</h1>
+    <p class="doc-meta">Operations · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Alerting watches the telemetry and tells the right person when something is wrong. It has
+four parts: rules, contact points, routing and on-call.</p>
+<h2 id="rules">Rules</h2>
+<p>A rule has a metric, a condition, a severity and labels.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Kind</th>
+<th style="text-align:left">Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Threshold</strong></td>
+<td style="text-align:left">A metric crosses a value, such as battery below 15% or thermal above a limit.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SLO</strong></td>
+<td style="text-align:left">A success or reporting rate misses a target over a window.</td>
+</tr>
+</tbody>
+</table>
+<p>A rule can group its instances:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"><code>group_by</code></th>
+<th style="text-align:left">Instances per</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>auto</code></td>
+<td style="text-align:left">The metric's natural grouping.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>estate</code></td>
+<td style="text-align:left">One instance for the whole organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>device_class</code></td>
+<td style="text-align:left">One per device class.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>device_id</code></td>
+<td style="text-align:left">One per device.</td>
+</tr>
+</tbody>
+</table>
+<p>Each rule names its severity, which routing uses to decide who is told.</p>
+<h2 id="contact-points">Contact points</h2>
+<p>A contact point is a destination:</p>
+<ul>
+<li><strong>Email</strong></li>
+<li><strong>Webhook</strong></li>
+<li><strong>Slack</strong></li>
+<li><strong>PagerDuty</strong> (OAuth)</li>
+<li><strong>Opsgenie</strong></li>
+</ul>
+<p>A contact point can be shared by several rules. Delivery history shows what was sent and
+whether it arrived.</p>
+<h2 id="routing">Routing</h2>
+<p>Routing matches a rule's labels and severity to a contact point. A rule with no match
+still fires and appears in the console; it just does not page anyone.</p>
+<h2 id="on-call-and-escalation">On-call and escalation</h2>
+<p>An escalation policy says who is told first, after how long, and who is next. An on-call
+schedule says which person is current. Together they decide the path from &quot;a rule fired&quot;
+to &quot;the right person was woken&quot;.</p>
+<h2 id="silences-and-acknowledgement">Silences and acknowledgement</h2>
+<ul>
+<li><strong>Acknowledge</strong> an instance to say a person has seen it. It stops escalating.</li>
+<li><strong>Silence</strong> matching instances for a window, with a reason. A silence is visible and
+expires; it is not a delete.</li>
+</ul>
+<h2 id="history-and-annotations">History and annotations</h2>
+<p><strong>History</strong> keeps resolved and past instances. An annotation marks a deploy, a change or
+an incident on the timeline, so a firing alert can be read next to what caused it.</p>
+<h2 id="the-alert-lifecycle">The alert lifecycle</h2>
+<ol>
+<li>A sample crosses a rule.</li>
+<li>An instance opens, with a severity and labels.</li>
+<li>Routing selects a contact point and an escalation policy.</li>
+<li>The on-call person is notified.</li>
+<li>Someone acknowledges, or the condition clears.</li>
+<li>The instance resolves and is kept in history.</li>
+</ol>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/telemetry/">Telemetry</a> — the samples rules read.</li>
+<li><a href="/documentation/console/">Using the console</a> — the Alerts tabs.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#rules">Rules</a></li><li><a href="#contact-points">Contact points</a></li><li><a href="#routing">Routing</a></li><li><a href="#on-call-and-escalation">On-call and escalation</a></li><li><a href="#silences-and-acknowledgement">Silences and acknowledgement</a></li><li><a href="#history-and-annotations">History and annotations</a></li><li><a href="#the-alert-lifecycle">The alert lifecycle</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/telemetry/"><small>Previous</small><span>Telemetry</span></a>
+  <a class="pager-next" href="/documentation/updates/"><small>Next</small><span>Updates and OTA</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

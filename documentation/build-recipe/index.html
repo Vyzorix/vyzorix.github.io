@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The build recipe · Vyzorix documentation</title>
+    <meta name="description" content="A deploy needs an artifact: a tarball the device can fetch and unpack. vyzorix-builder produces it from a build recipe, vyzorix.build.toml, and vyzorix build renders the deploy…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/build-recipe/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The build recipe · Vyzorix documentation" />
+    <meta property="og:description" content="A deploy needs an artifact: a tarball the device can fetch and unpack. vyzorix-builder produces it from a build recipe, vyzorix.build.toml, and vyzorix build renders the deploy…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/build-recipe/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/" aria-current="page">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Tools</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/sources.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The build recipe</h1>
+    <p class="doc-meta">Tools · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>A deploy needs an artifact: a tarball the device can fetch and unpack. <code>vyzorix-builder</code>
+produces it from a <strong>build recipe</strong>, <code>vyzorix.build.toml</code>, and <code>vyzorix build</code> renders
+the deploy manifest from the result.</p>
+<p>The two files are separate on purpose:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">File</th>
+<th style="text-align:left">Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>vyzorix.build.toml</code></td>
+<td style="text-align:left"><strong>How</strong> to build the project.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>vyzorix.toml</code></td>
+<td style="text-align:left"><strong>What</strong> to deploy, with the artifact pinned by digest.</td>
+</tr>
+</tbody>
+</table>
+<p>You never type a digest by hand. The builder computes it and the CLI writes it into the
+manifest.</p>
+<h2 id="a-complete-recipe">A complete recipe</h2>
+<pre><code class="language-toml">[build]
+version = &quot;v1.2.0&quot;
+abi     = [&quot;arm64-v8a&quot;]      # omitted: resolved from --device
+suite   = &quot;bookworm&quot;         # the glibc floor the artifact must run against
+
+[[artifact]]
+app  = &quot;dashboard&quot;
+name = &quot;engine&quot;
+lang = &quot;cpp&quot;
+path = &quot;engine-c&quot;
+build = &quot;make&quot;
+cmd  = &quot;/home/apps/dashboard/engine/run.sh&quot;
+kind = &quot;dir&quot;
+
+  [artifact.cpp]
+  libs        = [&quot;libcurl&quot;, &quot;libsqlite3&quot;]
+  glibc_floor = &quot;2.36&quot;
+
+[[artifact]]
+app   = &quot;dashboard&quot;
+name  = &quot;console&quot;
+lang  = &quot;node-webroot&quot;
+path  = &quot;web&quot;
+build = &quot;npm ci &amp;&amp; npm run build&quot;
+dist  = &quot;dist&quot;
+kind  = &quot;webroot&quot;
+</code></pre>
+<h2 id="build"><code>[build]</code></h2>
+<p>Settings shared by every artifact.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>version</code></td>
+<td style="text-align:left">The artifact version; the <code>v&lt;version&gt;</code> part of every filename.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>abi</code></td>
+<td style="text-align:left">Target ABIs. Omitted, <code>vyzorix build --device</code> resolves them from the device.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>suite</code></td>
+<td style="text-align:left">The Debian release whose glibc the artifact must run against. Default <code>bookworm</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>os</code></td>
+<td style="text-align:left">The target OS ABI. Default <code>linux-android</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="artifact"><code>[[artifact]]</code></h2>
+<p>One artifact to build. Artifacts that share an <code>app</code> become one app in the manifest.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>app</code></td>
+<td style="text-align:left">The manifest app this artifact belongs to.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>name</code></td>
+<td style="text-align:left">The artifact name; unique within the app.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>lang</code></td>
+<td style="text-align:left">The runtime adapter (below).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>path</code></td>
+<td style="text-align:left">The project-relative source directory, used as the build context.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cmd</code></td>
+<td style="text-align:left">The entrypoint the device runs; becomes the manifest's <code>cmd</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kind</code></td>
+<td style="text-align:left"><code>dir</code> (default) or <code>webroot</code> for static files.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>build</code></td>
+<td style="text-align:left">A build command that replaces the adapter's default.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>dist</code></td>
+<td style="text-align:left">The built output directory, for <code>node-webroot</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>file</code></td>
+<td style="text-align:left">The Containerfile, for <code>lang = &quot;containerfile&quot;</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>out</code></td>
+<td style="text-align:left">The archive path inside the image, for <code>containerfile</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>arch</code></td>
+<td style="text-align:left">One ABI, when the artifact is single-architecture.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>port</code>, <code>expose</code>, <code>autostart</code>, <code>purge</code>, <code>pwa</code>, <code>env</code></td>
+<td style="text-align:left">App-level fields, copied to the manifest.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adapters">Adapters</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"><code>lang</code></th>
+<th style="text-align:left">Produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>golang</code></td>
+<td style="text-align:left">A static binary; nothing to resolve on the device.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>rust</code></td>
+<td style="text-align:left">A musl static binary.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cpp</code></td>
+<td style="text-align:left">A cross-compiled binary plus its shared-library closure, glibc floor asserted.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>node</code></td>
+<td style="text-align:left">A Node server plus production dependencies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>node-webroot</code></td>
+<td style="text-align:left">A static site, architecture-free.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>deno</code>, <code>bun</code></td>
+<td style="text-align:left">One self-contained binary.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>zig</code></td>
+<td style="text-align:left">A static binary via the Zig cross compiler.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>dotnet</code></td>
+<td style="text-align:left">A self-contained publish.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ruby</code>, <code>php</code>, <code>python</code></td>
+<td style="text-align:left">The app plus its runtime dependencies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>jvm</code></td>
+<td style="text-align:left">A GraalVM native image by default; <code>[artifact.opts] jvm = &quot;jar&quot;</code> for a fat jar.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>containerfile</code></td>
+<td style="text-align:left">Your own Containerfile, which must emit <code>/out/*.tar.gz</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-it">Run it</h2>
+<pre><code class="language-bash"># Build for a device, resolving the ABI from the server, and write the manifest.
+vyzorix build --device DEV --file vyzorix.build.toml --manifest-out vyzorix.toml
+
+# Build and deploy in one step.
+vyzorix deploy --device DEV --recipe vyzorix.build.toml --build
+</code></pre>
+<p>The builder must be installed and on <code>PATH</code>, or at <code>$VYZORIX_BUILDER</code>. See
+<a href="/documentation/builder/">The builder</a>.</p>
+<h2 id="what-the-cli-does-in-order">What the CLI does, in order</h2>
+<ol>
+<li>Reads the recipe and resolves the target ABIs (the recipe's <code>abi</code>, or the device's
+reported architecture).</li>
+<li>Validates the recipe against the server's published build schema.</li>
+<li>Delegates to the builder, which picks the adapter, builds in a pinned container,
+resolves the closure, asserts the glibc floor, writes a deterministic tarball and
+publishes it.</li>
+<li>Renders <code>vyzorix.toml</code> from the recipe, the result and the device.</li>
+<li>Hands the manifest to the normal validate → sign → apply deploy path.</li>
+</ol>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/builder/">The builder</a> — install, runtimes and publishing backends.</li>
+<li><a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> — the file this recipe produces.</li>
+<li><a href="/documentation/deploy/">Deploying an application</a> — what happens after the artifact exists.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#a-complete-recipe">A complete recipe</a></li><li><a href="#build">[build]</a></li><li><a href="#artifact">[[artifact]]</a></li><li><a href="#adapters">Adapters</a></li><li><a href="#run-it">Run it</a></li><li><a href="#what-the-cli-does-in-order">What the CLI does, in order</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/builder/"><small>Previous</small><span>The builder</span></a>
+  <a class="pager-next" href="/documentation/manifest/"><small>Next</small><span>The vyzorix.toml manifest</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

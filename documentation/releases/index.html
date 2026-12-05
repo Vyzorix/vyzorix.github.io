@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release notes · Vyzorix documentation</title>
+    <meta name="description" content="What has shipped, what version each piece is on, and what is still being built." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/releases/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Release notes · Vyzorix documentation" />
+    <meta property="og:description" content="What has shipped, what version each piece is on, and what is still being built." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/releases/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/" aria-current="page">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Reference</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/overview.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Release notes</h1>
+    <p class="doc-meta">Reference · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>What has shipped, what version each piece is on, and what is still being built.</p>
+<h2 id="current-versions">Current versions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Piece</th>
+<th style="text-align:left">Version</th>
+<th style="text-align:left">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Deploy CLI</td>
+<td style="text-align:left"><code>v0.1.2</code></td>
+<td style="text-align:left"><a href="https://github.com/Vyzorix/vyzorix-cli/releases"><code>vyzorix-cli</code> releases</a></td>
+</tr>
+<tr>
+<td style="text-align:left">Manifest spec</td>
+<td style="text-align:left"><code>v0.2.0</code></td>
+<td style="text-align:left"><a href="https://github.com/Vyzorix/vyzorix-spec"><code>vyzorix-spec</code></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Server</td>
+<td style="text-align:left"><code>app-v0.1.0</code></td>
+<td style="text-align:left"><a href="https://github.com/Vyzorix/vyzorix-server/releases"><code>vyzorix-server</code> releases</a></td>
+</tr>
+<tr>
+<td style="text-align:left">Builder</td>
+<td style="text-align:left">tracks <code>main</code></td>
+<td style="text-align:left"><a href="https://github.com/Vyzorix/vyzorix-builder"><code>vyzorix-builder</code></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Android agent</td>
+<td style="text-align:left">tagged builds</td>
+<td style="text-align:left"><a href="https://github.com/Vyzorix/vyzorix-android"><code>vyzorix-android</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Check what you have:</p>
+<pre><code class="language-bash">vyzorix version
+vyzorix-builder --version
+</code></pre>
+<p>The console shows the agent version a device reports under <strong>Devices → (device) →
+Overview</strong> and across the organization under <strong>Updates → Overview</strong>.</p>
+<h2 id="v010-the-first-developer-release">v0.1.0 — the first developer release</h2>
+<p>The first tagged release of the server, CLI, manifest spec, ARM64 builder and Android
+agent.</p>
+<h3 id="highlights">Highlights</h3>
+<ul>
+<li><strong>A single-binary Go server</strong> with REST, GraphQL and WebSocket APIs, SQLite by
+default and Turso as an optional backend.</li>
+<li><strong><code>vyzorix</code> deploy CLI</strong> for login, build, deploy, secrets and shell.</li>
+<li><strong>ARM64 artifact builder</strong> that cross-compiles, resolves the glibc floor, publishes a
+digest-pinned artifact and records its provenance.</li>
+<li><strong><code>vyzorix.toml</code> manifest spec</strong> shared by the CLI, builder and server.</li>
+<li><strong>Android agent</strong> with enrolment, signed commands, telemetry and a Debian container.</li>
+<li><strong>Organization-scoped access control</strong> with roles, resource grants, temporary
+elevations and an access audit.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>Device enrolment through the inbox approval and pairing-code flows.</li>
+<li>Per-device command signing, confirmation tokens, MFA and step-up.</li>
+<li>Telemetry, device logs, alert rules, silences, notification policies, escalation and
+on-call.</li>
+<li>Contact points for email, webhook, Slack, PagerDuty and Opsgenie.</li>
+<li>Deploy pipeline: manifest → CLI → ARM64 builder → artifact → rollout.</li>
+<li>Provisioning from GitHub, GitLab and generic git.</li>
+<li>Deployment guides for Docker Compose, Render and bare metal.</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li>Commands are verified on the device before execution.</li>
+<li>Sessions use encrypted cookies, MFA (TOTP, backup codes, passkeys) and step-up.</li>
+<li>API keys and service-account tokens carry <code>action:scope</code> permissions.</li>
+<li>Secrets are write-only and encrypted to the device.</li>
+</ul>
+<h2 id="console-status">Console status</h2>
+<p>Most console screens are live: devices, telemetry, updates, alerts, logs, permissions,
+users, service accounts, provisioning, API keys, profile and security.</p>
+<p>Three screens are still being built:</p>
+<ul>
+<li><strong>Home</strong> — the console landing dashboard.</li>
+<li><strong>Apps</strong> — the organization-wide app catalogue, deployed apps and exposure.</li>
+<li><strong>Terminal</strong> — the in-browser terminal. The terminal itself works through the API and
+the on-device CLI.</li>
+</ul>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>The REST and GraphQL surface may change before v1.0; pin a tag if you build against it.</li>
+<li>SQLite is the supported single-node backend; use Turso for a managed multi-instance
+setup.</li>
+<li>A <code>proot</code> container is a personal lab, not production infrastructure.</li>
+<li>The server repository becomes private after launch; clone or fork it while it is
+public.</li>
+</ul>
+<h2 id="release-process">Release process</h2>
+<p>Each repository tags its own releases and publishes notes on its GitHub releases page.
+The deploy CLI and builder are static binaries; the server is a Go binary plus the
+console. The Android agent ships as a sideload APK.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/cli/">The Vyzorix CLIs</a> — install and commands.</li>
+<li><a href="/documentation/builder/">The builder</a> — install and runtimes.</li>
+<li><a href="/documentation/android/">The Android service</a> — install the agent.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#current-versions">Current versions</a></li><li><a href="#v010-the-first-developer-release">v0.1.0 — the first developer release</a></li><li><a href="#console-status">Console status</a></li><li><a href="#known-limitations">Known limitations</a></li><li><a href="#release-process">Release process</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/troubleshooting/"><small>Previous</small><span>Troubleshooting</span></a>
+  <span></span>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

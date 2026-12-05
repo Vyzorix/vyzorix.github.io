@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal API keys · Vyzorix documentation</title>
+    <meta name="description" content="An API key lets a script or a tool act as you. It is a bearer credential with an explicit permission, a monthly quota and an optional expiry." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/api-keys/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Personal API keys · Vyzorix documentation" />
+    <meta property="og:description" content="An API key lets a script or a tool act as you. It is a bearer credential with an explicit permission, a monthly quota and an optional expiry." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/api-keys/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/" aria-current="page">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Personal API keys</h1>
+    <p class="doc-meta">Server · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>An API key lets a script or a tool act as <strong>you</strong>. It is a bearer credential with an
+explicit permission, a monthly quota and an optional expiry.</p>
+<p>For automation that should not belong to a person, use a
+<a href="/documentation/api-access/">service account</a> instead. A personal key is for your own tooling; a
+service account survives you leaving and can be revoked without touching your account.</p>
+<h2 id="create-a-key">Create a key</h2>
+<p>Open <strong>Developer → API keys → Keys</strong>, choose <strong>Create key</strong>, and give it:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Name</strong></td>
+<td style="text-align:left">What the key is for, such as <code>laptop-cli</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Scope</strong></td>
+<td style="text-align:left">The permission the key carries, as <code>action:scope</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Expiry</strong></td>
+<td style="text-align:left">Optional. No expiry means it lives until revoked.</td>
+</tr>
+</tbody>
+</table>
+<p>The full key is shown <strong>once</strong>. Copy it into a secret manager; the server stores only a
+hash and a visible prefix.</p>
+<h2 id="scope">Scope</h2>
+<p>A scope is an <code>action:scope</code> pair, not a read/write/admin enum. Examples:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Scope</th>
+<th style="text-align:left">Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>devices.read:org:*</code></td>
+<td style="text-align:left">Read every device in the organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>devices.write:org:*</code></td>
+<td style="text-align:left">Create, update and delete devices.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>devices.shell.write:device:&lt;id&gt;</code></td>
+<td style="text-align:left">Open a shell on one device.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>telemetry.read:org:*</code></td>
+<td style="text-align:left">Read telemetry for the organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>deploy.write:device:&lt;id&gt;</code></td>
+<td style="text-align:left">Deploy to one device.</td>
+</tr>
+</tbody>
+</table>
+<p>Give a key the narrowest action and scope that does the job. A key scoped to one device
+cannot reach another, even if the request names it.</p>
+<h2 id="quota">Quota</h2>
+<p>Each key has a monthly request counter. When it is exhausted the API answers with a rate
+limit error until the period resets. The <strong>Usage</strong> tab shows the count and the last use.</p>
+<h2 id="step-up-exemption">Step-up exemption</h2>
+<p>Automation cannot answer a step-up challenge. A key can be marked <strong>step-up exempt</strong> so
+it can perform an action that would otherwise require a fresh proof. Use this sparingly,
+scope the key to the device it needs, and review its use in the audit trail.</p>
+<h2 id="rotate-and-revoke">Rotate and revoke</h2>
+<ul>
+<li><strong>Rotate</strong> replaces the secret and returns the new key once. The old secret stops
+working immediately.</li>
+<li><strong>Revoke</strong> deletes the key. A revoked key authenticates nothing.</li>
+</ul>
+<p>Rotate on a schedule, and immediately if a key may have leaked.</p>
+<h2 id="use-it">Use it</h2>
+<pre><code class="language-bash">export VYZORIX_API_KEY=&quot;vxyz_…&quot;
+
+curl -H &quot;Authorization: Bearer $VYZORIX_API_KEY&quot; \
+  https://your-server/v1/dashboard/devices
+</code></pre>
+<p>The deploy CLI accepts a key directly:</p>
+<pre><code class="language-bash">vyzorix login --server https://your-server --api-key &quot;$VYZORIX_API_KEY&quot;
+</code></pre>
+<h2 id="keys-versus-service-accounts">Keys versus service accounts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">Personal API key</th>
+<th style="text-align:left">Service account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Belongs to</td>
+<td style="text-align:left">a person</td>
+<td style="text-align:left">the organization</td>
+</tr>
+<tr>
+<td style="text-align:left">Survives the person leaving</td>
+<td style="text-align:left">no</td>
+<td style="text-align:left">yes</td>
+</tr>
+<tr>
+<td style="text-align:left">Typical use</td>
+<td style="text-align:left">your laptop, a one-off script</td>
+<td style="text-align:left">CI, a long-running integration</td>
+</tr>
+<tr>
+<td style="text-align:left">Tokens</td>
+<td style="text-align:left">one secret per key</td>
+<td style="text-align:left">several tokens per account</td>
+</tr>
+</tbody>
+</table>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#create-a-key">Create a key</a></li><li><a href="#scope">Scope</a></li><li><a href="#quota">Quota</a></li><li><a href="#step-up-exemption">Step-up exemption</a></li><li><a href="#rotate-and-revoke">Rotate and revoke</a></li><li><a href="#use-it">Use it</a></li><li><a href="#keys-versus-service-accounts">Keys versus service accounts</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/security/"><small>Previous</small><span>Account security</span></a>
+  <a class="pager-next" href="/documentation/deploy/"><small>Next</small><span>Deploying an application</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

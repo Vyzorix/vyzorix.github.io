@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Using the console · Vyzorix documentation</title>
+    <meta name="description" content="The console is the browser front end for your server. It is served at /app and talks to the same API as the CLI. This page walks the navigation and what each screen is for." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/console/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Using the console · Vyzorix documentation" />
+    <meta property="og:description" content="The console is the browser front end for your server. It is served at /app and talks to the same API as the CLI. This page walks the navigation and what each screen is for." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/console/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/" aria-current="page">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Start here</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Using the console</h1>
+    <p class="doc-meta">Start here · 5 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The console is the browser front end for your server. It is served at <code>/app</code> and talks
+to the same API as the CLI. This page walks the navigation and what each screen is for.</p>
+<blockquote>
+<p><strong>Status:</strong> most screens are live. The console <strong>Home</strong>, the standalone <strong>Apps</strong>
+screen and the <strong>Terminal</strong> screen are not available yet; they are called out below.
+The terminal itself works through the API and the on-device CLI — see
+<a href="/documentation/api-access/">API access from any machine</a>.</p>
+</blockquote>
+<h2 id="sign-in">Sign in</h2>
+<p>Open <code>https://your-server/app</code>. You can sign in with a password, with Google or GitHub
+if the server has OAuth configured, or with a passkey. If your organization requires
+MFA, you are sent to enrolment before the console opens.</p>
+<p>What you see is decided by your role and grants. A screen you cannot use is hidden, not
+shown and then refused.</p>
+<h2 id="the-navigation">The navigation</h2>
+<p>The sidebar has four sections:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Section</th>
+<th style="text-align:left">Screens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Devices</strong></td>
+<td style="text-align:left">Home, Devices, Apps, Telemetry</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Operations</strong></td>
+<td style="text-align:left">Updates, Alerts, Logs, Terminal</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Administration</strong></td>
+<td style="text-align:left">Provisioning, Permissions, Users and access, Authentication</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Developer</strong></td>
+<td style="text-align:left">API keys</td>
+</tr>
+</tbody>
+</table>
+<p>Profile and organization settings sit behind your avatar and the settings icon.</p>
+<h2 id="devices">Devices</h2>
+<p>The device list shows every device in the organization, its status, and when it was last
+seen. Filter by status, group or tag, and open a device for its detail.</p>
+<p>A device has up to eight tabs, each shown only if you hold the matching permission:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tab</th>
+<th style="text-align:left">What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Overview</strong></td>
+<td style="text-align:left">Identity, tier, version, connection state and the last command.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Commands</strong></td>
+<td style="text-align:left">Send a command and read the result of previous ones.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Logs</strong></td>
+<td style="text-align:left">The device's own log stream.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Metrics</strong></td>
+<td style="text-align:left">CPU, memory, battery, thermal, network and storage samples.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Telemetry</strong></td>
+<td style="text-align:left">The full telemetry history for this device.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Diagnostics</strong></td>
+<td style="text-align:left">Private device data, visible to the owner only.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Apps</strong></td>
+<td style="text-align:left">The applications installed in this device's container.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Settings</strong></td>
+<td style="text-align:left">Name, group, tags and thresholds for this device.</td>
+</tr>
+</tbody>
+</table>
+<p>Deregistered devices have their own list, so a removed device does not disappear without
+a trace.</p>
+<h2 id="telemetry">Telemetry</h2>
+<p>The organization view aggregates the latest sample from every device: health, load,
+battery and storage, with the devices that need attention first. Open a device to see its
+history. See <a href="/documentation/telemetry/">Telemetry</a>.</p>
+<h2 id="updates">Updates</h2>
+<p>Four tabs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tab</th>
+<th style="text-align:left">What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Overview</strong></td>
+<td style="text-align:left">The current agent version across the organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Versions</strong></td>
+<td style="text-align:left">Every known release, its notes and compatibility.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pushes</strong></td>
+<td style="text-align:left">A rollout in progress or completed, and its per-device status.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Changelog</strong></td>
+<td style="text-align:left">What changed between versions.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/documentation/updates/">Updates and OTA</a>.</p>
+<h2 id="alerts">Alerts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tab</th>
+<th style="text-align:left">What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Overview</strong></td>
+<td style="text-align:left">What is firing now, and the health of the alerting setup.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rules</strong></td>
+<td style="text-align:left">Threshold and SLO rules, their labels and severity.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Active</strong></td>
+<td style="text-align:left">Firing instances, with acknowledge and silence.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>History</strong></td>
+<td style="text-align:left">Resolved and past instances.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Contact points</strong></td>
+<td style="text-align:left">Where a notification can go.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Routing</strong></td>
+<td style="text-align:left">Which rule goes to which contact point.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>On-call</strong></td>
+<td style="text-align:left">Who is on call, and the escalation order.</td>
+</tr>
+</tbody>
+</table>
+<p>The last three tabs need the matching settings or alert permission. See
+<a href="/documentation/alerting/">Alerting</a>.</p>
+<h2 id="logs">Logs</h2>
+<p><strong>Entries</strong> is the searchable log stream; <strong>Volume</strong> charts log volume over time so a
+noisy device or app is obvious.</p>
+<h2 id="permissions">Permissions</h2>
+<p>The members screen lists everyone in the organization with their role and status. From
+here an admin invites a member, changes a role, adds a per-device grant, starts a
+temporary elevation, and removes a member. See <a href="/documentation/accounts/">Accounts and sharing</a>.</p>
+<h2 id="administration">Administration</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Screen</th>
+<th style="text-align:left">What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Provisioning</strong></td>
+<td style="text-align:left">Git connections, sources, resources, activity, scheduler and guides. See <a href="/documentation/provisioning/">Provision from git</a>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Users</strong></td>
+<td style="text-align:left">Organization members, their status and their account actions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Service accounts</strong></td>
+<td style="text-align:left">Non-human identities and their tokens. See <a href="/documentation/api-access/">API access</a>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Instance admins</strong></td>
+<td style="text-align:left">The people who administer the whole server, not one organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Authentication</strong></td>
+<td style="text-align:left">Sign-in policy for the organization, including whether MFA is required.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Default preferences</strong></td>
+<td style="text-align:left">The defaults a new member inherits: theme, time zone, date format, week start.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Settings</strong></td>
+<td style="text-align:left">Organization preferences, capabilities, membership policy, retention and notifications.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="developer">Developer</h2>
+<p><strong>API keys</strong> has two tabs: <strong>Keys</strong>, where you create, rotate and revoke personal keys,
+and <strong>Usage</strong>, where you see requests against the monthly quota. See
+<a href="/documentation/api-keys/">Personal API keys</a>.</p>
+<h2 id="profile">Profile</h2>
+<p>Your profile has four tabs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tab</th>
+<th style="text-align:left">What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Profile</strong></td>
+<td style="text-align:left">Your name, email, avatar and organization membership.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Preferences</strong></td>
+<td style="text-align:left">Theme, time zone, date format and week start.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Notifications</strong></td>
+<td style="text-align:left">Your own email, Slack and PagerDuty destinations.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Security</strong></td>
+<td style="text-align:left">Password, MFA, passkeys, sessions, known browsers and recent activity.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/documentation/security/">Account security</a>.</p>
+<h2 id="notifications">Notifications</h2>
+<p>The notifications screen lists device events you asked to be told about, and lets you
+choose which devices and which events reach you. Per-user delivery channels live under
+<strong>Profile → Notifications</strong>.</p>
+<h2 id="not-yet-available">Not yet available</h2>
+<p>Three screens are still being built:</p>
+<ul>
+<li><strong>Home</strong> — the console landing dashboard.</li>
+<li><strong>Apps</strong> — the standalone app catalogue, deployed apps and exposure view. The Apps
+tab on a device is available; the organization-wide screen is not.</li>
+<li><strong>Terminal</strong> — the in-browser terminal. The terminal itself works: the server exposes
+the session endpoint, and the on-device CLI works inside the container. See
+<a href="/documentation/api-access/">API access from any machine</a> and <a href="/documentation/android-usage/">Using a device</a>.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#sign-in">Sign in</a></li><li><a href="#the-navigation">The navigation</a></li><li><a href="#devices">Devices</a></li><li><a href="#telemetry">Telemetry</a></li><li><a href="#updates">Updates</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#logs">Logs</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#administration">Administration</a></li><li><a href="#developer">Developer</a></li><li><a href="#profile">Profile</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#not-yet-available">Not yet available</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/document-index/"><small>Previous</small><span>Document index</span></a>
+  <a class="pager-next" href="/documentation/glossary/"><small>Next</small><span>Glossary</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

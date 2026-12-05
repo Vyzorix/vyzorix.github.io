@@ -21,6 +21,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/console/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/glossary/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/server/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -36,7 +46,42 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/security/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/api-keys/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/deploy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/deploy-credentials-and-secrets/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/telemetry/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/alerting/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/updates/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/commands/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -66,6 +111,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/device-cli/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/cli/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -76,12 +126,27 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/build-recipe/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/manifest/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vyzorix.github.io/documentation/errors/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/troubleshooting/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/releases/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

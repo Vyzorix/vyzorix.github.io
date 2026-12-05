@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Troubleshooting · Vyzorix documentation</title>
+    <meta name="description" content="Start with the symptom, then the check. Most problems are one of: the phone is offline, the session lacks a permission, or the server cannot reach something it needs." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/troubleshooting/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Troubleshooting · Vyzorix documentation" />
+    <meta property="og:description" content="Start with the symptom, then the check. Most problems are one of: the phone is offline, the session lacks a permission, or the server cannot reach something it needs." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/troubleshooting/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/" aria-current="page">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Reference</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/browse.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Troubleshooting</h1>
+    <p class="doc-meta">Reference · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Start with the symptom, then the check. Most problems are one of: the phone is offline,
+the session lacks a permission, or the server cannot reach something it needs.</p>
+<h2 id="sign-in-and-account">Sign-in and account</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">&quot;Invalid credentials&quot;</td>
+<td style="text-align:left">The email is the one you were invited with. A wrong password and an unknown email look the same on purpose.</td>
+</tr>
+<tr>
+<td style="text-align:left">Locked out</td>
+<td style="text-align:left">Wait for the lockout window, or ask an admin to clear it. Repeated failures increase the wait.</td>
+</tr>
+<tr>
+<td style="text-align:left">MFA code rejected</td>
+<td style="text-align:left">The phone's clock is correct; TOTP is time-based. Use a backup code if the authenticator is lost.</td>
+</tr>
+<tr>
+<td style="text-align:left">Step-up keeps failing</td>
+<td style="text-align:left">Use a factor you have enrolled. An emailed code needs working email delivery on the server.</td>
+</tr>
+<tr>
+<td style="text-align:left">Invitation link does not work</td>
+<td style="text-align:left">Invitations expire. Ask an admin to send a new one.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="devices">Devices</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Device shows offline</td>
+<td style="text-align:left">The foreground-service notification is present, the phone has network, and it can reach the server over HTTPS.</td>
+</tr>
+<tr>
+<td style="text-align:left">Device disappears overnight</td>
+<td style="text-align:left">Battery optimisation is off, and &quot;pause app activity if unused&quot; is disabled.</td>
+</tr>
+<tr>
+<td style="text-align:left">Device never appears in the inbox</td>
+<td style="text-align:left">The pairing code expired; generate a new one on the device.</td>
+</tr>
+<tr>
+<td style="text-align:left">Wrong organization</td>
+<td style="text-align:left">A device belongs to one organization. Transfer it, or enrol it in the right one.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="terminal-and-container">Terminal and container</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Terminal disconnects</td>
+<td style="text-align:left">Reconnect; the shell is in <code>tmux</code> and reattaches.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;Command not found&quot;</td>
+<td style="text-align:left">The command is outside your session's scope, or the app is not installed. Run <code>vyzorix</code> to see what you may call.</td>
+</tr>
+<tr>
+<td style="text-align:left">Docker is missing</td>
+<td style="text-align:left">Run <code>vyzorix wruntime set docker=true</code> and wait for <code>ready</code>. Open a new terminal afterwards.</td>
+</tr>
+<tr>
+<td style="text-align:left">Container is slow or killed</td>
+<td style="text-align:left">A phone reclaims memory. Check telemetry; the container is a personal lab, not a server with an SLA.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build-and-deploy">Build and deploy</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>vyzorix build</code> says the builder is missing</td>
+<td style="text-align:left">Install <code>vyzorix-builder</code> and put it on <code>PATH</code>, or set <code>$VYZORIX_BUILDER</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left">Build fails on glibc</td>
+<td style="text-align:left">The artifact must run against the device's Debian suite. Set <code>suite</code> or the <code>glibc_floor</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left">Deploy refused by schema</td>
+<td style="text-align:left">The manifest is validated against the server's schema. Read the field path in the error.</td>
+</tr>
+<tr>
+<td style="text-align:left">Deploy refused by authorisation</td>
+<td style="text-align:left">Your role or grant does not cover that device. Ask an admin, or use a deploy credential.</td>
+</tr>
+<tr>
+<td style="text-align:left">Device does not apply the deploy</td>
+<td style="text-align:left">The device is offline, or the artifact URL is not reachable with a plain GET. Check the digest and the URL.</td>
+</tr>
+<tr>
+<td style="text-align:left">Digest mismatch</td>
+<td style="text-align:left">The published bytes changed. Rebuild and redeploy; never edit the digest by hand.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="provisioning">Provisioning</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Connection check fails</td>
+<td style="text-align:left">The token can read the repository, and the host is reachable from the server.</td>
+</tr>
+<tr>
+<td style="text-align:left">Source never syncs</td>
+<td style="text-align:left">The schedule is enabled, the branch exists, and the URL has no password in it.</td>
+</tr>
+<tr>
+<td style="text-align:left">Resource shows <strong>Drifted</strong></td>
+<td style="text-align:left">Something changed the device outside the source. Decide whether the repository or the device should change.</td>
+</tr>
+<tr>
+<td style="text-align:left">File is refused</td>
+<td style="text-align:left">The device id must match its folder, and <code>cmd</code> must live inside the app's folder.</td>
+</tr>
+<tr>
+<td style="text-align:left">Nothing installs</td>
+<td style="text-align:left">The artifacts must be built for the device's architecture first. See <a href="/documentation/builder/">The builder</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="telemetry-and-alerts">Telemetry and alerts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">A device has no telemetry</td>
+<td style="text-align:left">The agent is running and connected; the last-seen time tells you when it stopped.</td>
+</tr>
+<tr>
+<td style="text-align:left">An alert did not notify anyone</td>
+<td style="text-align:left">The rule has a matching route, the contact point is healthy, and no silence covers it.</td>
+</tr>
+<tr>
+<td style="text-align:left">Too many alerts</td>
+<td style="text-align:left">Group by <code>device_id</code> or <code>device_class</code>, raise the threshold, or add a silence with a reason.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api">API</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>401</code></td>
+<td style="text-align:left">The token is missing, expired or revoked.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>403</code></td>
+<td style="text-align:left">The token's scope does not cover the action or the resource.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>429</code></td>
+<td style="text-align:left">The monthly quota or a rate limit is exhausted; read <code>retry_after</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left">CORS error in the browser</td>
+<td style="text-align:left"><code>ALLOWED_ORIGINS</code> on the server must match the console origin.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>docs_url</code> 404</td>
+<td style="text-align:left">The documentation site was rebuilt; use the error code index.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="server">Server</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">The server will not start</td>
+<td style="text-align:left"><code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>SESSION_SECRET</code> and <code>ALLOWED_ORIGINS</code> are set.</td>
+</tr>
+<tr>
+<td style="text-align:left">Everyone is signed out</td>
+<td style="text-align:left">The session secret changed. Sessions are encrypted with it.</td>
+</tr>
+<tr>
+<td style="text-align:left">The console cannot reach the API</td>
+<td style="text-align:left">The reverse proxy forwards the API path, and TLS is valid.</td>
+</tr>
+<tr>
+<td style="text-align:left">Disk grows</td>
+<td style="text-align:left">Telemetry retention and log retention are configured; prune or export.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="still-stuck">Still stuck</h2>
+<p>Open an issue on the relevant repository with the trace ID from the error response. It
+matches the server log entry for that request.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#sign-in-and-account">Sign-in and account</a></li><li><a href="#devices">Devices</a></li><li><a href="#terminal-and-container">Terminal and container</a></li><li><a href="#build-and-deploy">Build and deploy</a></li><li><a href="#provisioning">Provisioning</a></li><li><a href="#telemetry-and-alerts">Telemetry and alerts</a></li><li><a href="#api">API</a></li><li><a href="#server">Server</a></li><li><a href="#still-stuck">Still stuck</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/errors/"><small>Previous</small><span>Error codes</span></a>
+  <a class="pager-next" href="/documentation/releases/"><small>Next</small><span>Release notes</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
