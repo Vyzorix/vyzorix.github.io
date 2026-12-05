@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Provision from your own git repository · Vyzorix documentation</title>
+    <meta name="description" content="Provisioning installs and updates applications inside a device's container from a git repository you already control. Instead of opening a shell and copying files in, you…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/provisioning/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Provision from your own git repository · Vyzorix documentation" />
+    <meta property="og:description" content="Provisioning installs and updates applications inside a device's container from a git repository you already control. Instead of opening a shell and copying files in, you…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/provisioning/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/" aria-current="page">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Automation</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/scheduler.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Provision from your own git repository</h1>
+    <p class="doc-meta">Automation · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Provisioning installs and updates applications inside a device's container from a git
+repository you already control. Instead of opening a shell and copying files in, you
+describe each device's apps in a file, and Vyzorix applies it.</p>
+<p>It works with <strong>GitHub</strong>, <strong>GitLab</strong>, and any <strong>generic git</strong> host reachable over HTTPS
+or SSH. The repository stays yours; Vyzorix reads one branch of it on a schedule.</p>
+<h2 id="the-idea-in-one-paragraph">The idea in one paragraph</h2>
+<p>A <strong>connection</strong> is a stored git credential for one host. A <strong>source</strong> is one branch of
+one repository, read on a schedule. A <strong>resource</strong> is one file in that branch, for one
+device. The file declares the apps that device's container should run. Vyzorix previews
+the change, installs it, and tells you when a device no longer matches.</p>
+<h2 id="what-the-repository-looks-like">What the repository looks like</h2>
+<pre><code class="language-text">devices/
+  living-room/
+    vyzorix.toml      # the apps the living-room container should run
+  workshop/
+    vyzorix.toml
+</code></pre>
+<p>The folder name is the device id. Each device file is one resource, and each <code>[[app]]</code>
+block inside it is one application.</p>
+<h2 id="set-it-up-in-four-steps">Set it up in four steps</h2>
+<h3 id="1-add-a-connection">1. Add a connection</h3>
+<p>In the console, open <strong>Provisioning → Connections</strong> and add one:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Name</strong></td>
+<td style="text-align:left">A label you recognise, such as <code>GitHub — platform team</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Provider</strong></td>
+<td style="text-align:left">GitHub, GitLab, or Generic git.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Host</strong></td>
+<td style="text-align:left">Where the provider lives, such as <code>github.com</code> or <code>gitlab.com</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Token</strong></td>
+<td style="text-align:left">A token that can read the repository. It is write-only: saved once and never shown again.</td>
+</tr>
+</tbody>
+</table>
+<p>Vyzorix checks that it can reach the host and authenticate before you rely on it. A
+failed check is shown with the reason so you can fix the token.</p>
+<p>Reading is all an install needs. <strong>Write access</strong> is off by default; turn it on only if
+you intend to edit device files from the console.</p>
+<h3 id="2-add-a-source">2. Add a source</h3>
+<p>Open <strong>Provisioning → Sources</strong> and add one branch:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>URL</strong></td>
+<td style="text-align:left">The git URL, over HTTPS or SSH. Do not put a password in the URL.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Branch</strong></td>
+<td style="text-align:left">The one branch this source tracks.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Path</strong></td>
+<td style="text-align:left">A subfolder to read, or <code>/</code> for the whole repository.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Credential</strong></td>
+<td style="text-align:left">The connection from step 1.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sync interval</strong></td>
+<td style="text-align:left">How often to check for changes. The minimum is 60 seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>One branch per source. Tracking a second branch means adding a second source, which
+keeps &quot;last synced&quot; unambiguous.</p>
+<h3 id="3-preview">3. Preview</h3>
+<p>Before the first sync, ask what a sync would change. The preview reads the repository,
+compares it to what is already installed, and reports the result without touching a
+device or a container.</p>
+<p>Each file comes back as an install, an update, a skip, or a failure with the reason.</p>
+<h3 id="4-sync-and-watch-for-drift">4. Sync and watch for drift</h3>
+<p>Run a sync, or let the schedule run it. Every sync produces a job with one row per file,
+so a single broken file fails on its own and the rest still go ahead.</p>
+<p>Each resource then shows a state:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">State</th>
+<th style="text-align:left">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Applied</strong></td>
+<td style="text-align:left">The device is running the applications at the version this source signed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Awaiting device</strong></td>
+<td style="text-align:left">The install is signed and stored; the device has not confirmed it yet.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Drifted</strong></td>
+<td style="text-align:left">Something changed the device after this source installed it.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Missing</strong></td>
+<td style="text-align:left">The file was removed from the repository. The apps keep running; nothing is wiped.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Failed</strong></td>
+<td style="text-align:left">The last install failed, and the reason is shown.</td>
+</tr>
+</tbody>
+</table>
+<p>Drift is the state to watch: it means the container no longer matches your repository.
+Vyzorix shows it rather than silently correcting it, so you decide which side should
+change.</p>
+<h2 id="permissions">Permissions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Permission</th>
+<th style="text-align:left">What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>provisioning.read</code></td>
+<td style="text-align:left">View connections, sources, resources, jobs and history.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>provisioning.write</code></td>
+<td style="text-align:left">Create, edit and delete them, and run syncs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>device.deploy</code></td>
+<td style="text-align:left">The capability that lets an install reach a device's container.</td>
+</tr>
+</tbody>
+</table>
+<p>Both provisioning permissions are granted to admins by default, because a source can
+install applications on any device in the organization. A stored token is never returned
+to any caller.</p>
+<h2 id="webhooks-optional">Webhooks (optional)</h2>
+<p>If your git host can reach your Vyzorix instance, a push can trigger a sync immediately.
+Give the source a webhook secret; the provider signs each push with it, and Vyzorix
+verifies the signature before doing anything. If your instance is behind a firewall,
+leave webhooks off — the schedule still works.</p>
+<h2 id="secrets">Secrets</h2>
+<p>A device file names the secrets an app needs; it never contains their values. Set each
+value separately in the console. Vyzorix encrypts it to the device's key, and the device
+fetches it only if its current configuration names that key.</p>
+<h2 id="full-reference">Full reference</h2>
+<p>The device file is the same manifest a CLI deploy uses:
+<a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a>. For the CLI path, see
+<a href="/documentation/deploy/">Deploying an application</a>.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li><li><a href="#what-the-repository-looks-like">What the repository looks like</a></li><li><a href="#set-it-up-in-four-steps">Set it up in four steps</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#webhooks-optional">Webhooks (optional)</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#full-reference">Full reference</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/deploy/"><small>Previous</small><span>Deploying an application</span></a>
+  <a class="pager-next" href="/documentation/api-access/"><small>Next</small><span>API access from any machine</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

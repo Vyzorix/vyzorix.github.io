@@ -32,7 +32,7 @@
     <div class="wrap docs-layout">
       <aside class="sidebar" aria-label="Documentation">
         <a class="sidebar-home" href="/documentation/">All documentation</a>
-        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/" aria-current="page">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/" aria-current="page">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
       </aside>
       <main class="doc-main">
 <nav class="crumbs" aria-label="Breadcrumb">
@@ -89,6 +89,11 @@ to that device, compiles the manifest into a signed document, and stores the cur
 and last-good versions. Device-scoped deploy credentials let CI deploy without a user
 session, and secrets travel over an encrypted channel.</p>
 <p>See <a href="/documentation/deploy/">Deploying an application</a>.</p>
+<h3 id="provisioning">Provisioning</h3>
+<p>Install and update applications from a git repository — GitHub, GitLab, or any git
+host — instead of opening a shell. A source tracks one branch on a schedule, and each
+device's file declares what its container should run.</p>
+<p>See <a href="/documentation/provisioning/">Provision from your own git repository</a>.</p>
 <h3 id="accounts-and-access">Accounts and access</h3>
 <p>Organizations, roles, invitation-only membership, resource-level grants, temporary
 elevations, API keys, service accounts, and a full access audit.</p>
@@ -123,6 +128,8 @@ January 2027.</p>
 <p>Every error response carries a machine-readable <code>code</code>, a human-readable message, a
 <code>trace_id</code> that matches the <code>X-Trace-ID</code> response header, and a <code>docs_url</code> that points
 at the page for that code. See <a href="/documentation/errors/">Error codes</a>.</p>
+<p>Machine clients authenticate with a service account token and can reach the API from
+any machine. See <a href="/documentation/api-access/">API access from any machine</a>.</p>
 <h2 id="running-it">Running it</h2>
 <p>See <a href="/documentation/self-hosting/">Self-hosting</a> for requirements, configuration and first-run
 steps.</p>

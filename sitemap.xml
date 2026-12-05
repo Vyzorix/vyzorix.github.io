@@ -41,6 +41,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/provisioning/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/api-access/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/android/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

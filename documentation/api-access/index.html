@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API access from any machine · Vyzorix documentation</title>
+    <meta name="description" content="You can reach your devices from any machine — a laptop, a CI runner, a small server — with a service account and an API token. No browser, no session, no SSH." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/api-access/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="API access from any machine · Vyzorix documentation" />
+    <meta property="og:description" content="You can reach your devices from any machine — a laptop, a CI runner, a small server — with a service account and an API token. No browser, no session, no SSH." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/api-access/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/" aria-current="page">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Automation</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>API access from any machine</h1>
+    <p class="doc-meta">Automation · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>You can reach your devices from any machine — a laptop, a CI runner, a small server —
+with a service account and an API token. No browser, no session, no SSH.</p>
+<h2 id="why-a-service-account">Why a service account</h2>
+<p>A service account is a non-human identity in one organization. It has its own tokens,
+its own role, and no link to a person. When a token leaks you rotate it without touching
+anyone's account; when someone leaves, the automation keeps running.</p>
+<h2 id="1-create-the-service-account">1. Create the service account</h2>
+<p>In the console, open <strong>Members → Service accounts</strong> and create one. Choose the smallest
+role that does the job:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Role</th>
+<th style="text-align:left">What it can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>viewer</code></td>
+<td style="text-align:left">Read devices, telemetry and status.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>operator</code></td>
+<td style="text-align:left">Read, run commands, and open a terminal where granted.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>admin</code></td>
+<td style="text-align:left">Read and write every resource, but no delete.</td>
+</tr>
+</tbody>
+</table>
+<p>Add a grant when the automation only needs one device. A token is the account's role
+plus its grants, resolved by the same evaluator a person's role uses.</p>
+<h2 id="2-mint-a-token">2. Mint a token</h2>
+<p>Create a token on the service account and choose:</p>
+<ul>
+<li>a <strong>basic role</strong> (<code>viewer</code>, <code>operator</code> or <code>admin</code>);</li>
+<li>optional <strong>fixed-role grants</strong>, each at its own scope;</li>
+<li>an optional <strong>expiry</strong>.</li>
+</ul>
+<p>The full key is shown <strong>once</strong>. Store it in a secret manager, not in a shell history.
+If you lose it, rotate — you cannot read it back.</p>
+<h2 id="3-call-the-api">3. Call the API</h2>
+<p>Send the key as a bearer token:</p>
+<pre><code class="language-bash">export VYZORIX_TOKEN=&quot;vxyz_sa_…&quot;
+
+curl -H &quot;Authorization: Bearer $VYZORIX_TOKEN&quot; \
+  https://your-server/v1/dashboard/devices
+</code></pre>
+<p>Useful endpoints from any machine:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">What</th>
+<th style="text-align:left">Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">List devices</td>
+<td style="text-align:left"><code>GET /v1/dashboard/devices</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Latest telemetry for a device</td>
+<td style="text-align:left"><code>GET /v1/telemetry/latest/&lt;device-id&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Organization telemetry</td>
+<td style="text-align:left"><code>GET /v1/telemetry/estate</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Terminal (WebSocket)</td>
+<td style="text-align:left"><code>GET /v1/dashboard/device/&lt;device-id&gt;/terminal</code></td>
+</tr>
+</tbody>
+</table>
+<p>The deploy CLI accepts the same credential:</p>
+<pre><code class="language-bash">vyzorix login --server https://your-server --api-key &quot;$VYZORIX_TOKEN&quot;
+vyzorix deploy --device &lt;device-id&gt;
+</code></pre>
+<h2 id="scopes-and-least-privilege">Scopes and least privilege</h2>
+<p>A token's role is a default, and a grant can widen it for one resource and one scope.
+Give a token <code>devices.read</code> across the organization and <code>devices.shell.write</code> on one
+device, rather than an admin role everywhere.</p>
+<p>API keys carry an explicit <code>action:scope</code> permission, a monthly quota, and an optional
+step-up exemption. Prefer one token per integration: revoking one then does not disturb
+the others.</p>
+<h2 id="high-risk-actions">High-risk actions</h2>
+<p>Opening a shell and other critical actions still go through the confirmation and
+step-up path, even for automation. If a job must perform one, use a token with step-up
+exemption, scope it to the device it needs, and review its use in the audit trail.</p>
+<h2 id="securing-your-account">Securing your account</h2>
+<ul>
+<li><strong>Turn on MFA.</strong> Add a passkey or an authenticator app. Step-up then protects
+sensitive actions with a fresh proof.</li>
+<li><strong>Keep roles small.</strong> Use <code>viewer</code> or <code>operator</code> for day-to-day work, and <code>admin</code> only
+when you must change the organization.</li>
+<li><strong>Scope machine credentials.</strong> One service account and one token per integration, with
+the narrowest role and grant that works.</li>
+<li><strong>Rotate and expire.</strong> Rotate tokens on a schedule, set an expiry where you can, and
+revoke a token the moment it is no longer needed.</li>
+<li><strong>Watch sessions.</strong> Review active sessions and revoke any you do not recognise.</li>
+<li><strong>Read the audit trail.</strong> Every sign-in, membership change, command, deploy and token
+event is recorded with the actor, the target and the trace ID.</li>
+<li><strong>Serve it over TLS.</strong> Put the server behind a reverse proxy, and set <code>ALLOWED_ORIGINS</code>
+to your console origin rather than <code>*</code>.</li>
+</ul>
+<h2 id="revoke">Revoke</h2>
+<p>Disable the service account, or revoke one token, from the console. A revoked token
+authenticates nothing immediately; the rest of the account's tokens keep working until
+you revoke them too.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#why-a-service-account">Why a service account</a></li><li><a href="#1-create-the-service-account">1. Create the service account</a></li><li><a href="#2-mint-a-token">2. Mint a token</a></li><li><a href="#3-call-the-api">3. Call the API</a></li><li><a href="#scopes-and-least-privilege">Scopes and least privilege</a></li><li><a href="#high-risk-actions">High-risk actions</a></li><li><a href="#securing-your-account">Securing your account</a></li><li><a href="#revoke">Revoke</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/provisioning/"><small>Previous</small><span>Provision from your own git repository</span></a>
+  <a class="pager-next" href="/documentation/android/"><small>Next</small><span>The Android service</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

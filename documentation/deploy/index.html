@@ -32,7 +32,7 @@
     <div class="wrap docs-layout">
       <aside class="sidebar" aria-label="Documentation">
         <a class="sidebar-home" href="/documentation/">All documentation</a>
-        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/" aria-current="page">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/" aria-current="page">Deploying an application</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
       </aside>
       <main class="doc-main">
 <nav class="crumbs" aria-label="Breadcrumb">
@@ -106,6 +106,10 @@ secret is never written into the manifest or into the signed config.</p>
 <h2 id="rollback">Rollback</h2>
 <p>The server keeps the last good version. If a deploy fails at the device, the previous
 version keeps running. Re-deploying an earlier manifest restores it.</p>
+<h2 id="provision-from-git-instead">Provision from git instead</h2>
+<p>If you would rather keep the manifest in a repository than run the CLI, provisioning
+reads <code>devices/&lt;device-id&gt;/vyzorix.toml</code> from GitHub, GitLab or any git host on a
+schedule. See <a href="/documentation/provisioning/">Provision from your own git repository</a>.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="/documentation/cli/">The Vyzorix CLIs</a> — <code>login</code>, <code>build</code>, <code>deploy</code>, <code>secrets</code>.</li>
@@ -113,11 +117,11 @@ version keeps running. Re-deploying an earlier manifest restores it.</p>
 <li><a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> — every field.</li>
 </ul>
 </article>
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-manifest">The manifest</a></li><li><a href="#what-happens">What happens</a></li><li><a href="#one-device-per-deploy">One device per deploy</a></li><li><a href="#credentials-for-ci">Credentials for CI</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#rollback">Rollback</a></li><li><a href="#related">Related</a></li></ul></aside>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-manifest">The manifest</a></li><li><a href="#what-happens">What happens</a></li><li><a href="#one-device-per-deploy">One device per deploy</a></li><li><a href="#credentials-for-ci">Credentials for CI</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#rollback">Rollback</a></li><li><a href="#provision-from-git-instead">Provision from git instead</a></li><li><a href="#related">Related</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/accounts/"><small>Previous</small><span>Accounts, organizations and sharing</span></a>
-  <a class="pager-next" href="/documentation/android/"><small>Next</small><span>The Android service</span></a>
+  <a class="pager-next" href="/documentation/provisioning/"><small>Next</small><span>Provision from your own git repository</span></a>
 </nav></main>
     </div>
     <footer class="site-footer">
