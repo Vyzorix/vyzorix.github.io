@@ -44,7 +44,7 @@
   <img class="doc-art" src="/documentation/assets/illustrations/activity.svg" alt="" aria-hidden="true" width="200" height="200" />
   <div class="doc-hero-copy">
     <h1>Using a device</h1>
-    <p class="doc-meta">Android · 3 min read</p>
+    <p class="doc-meta">Android · 4 min read</p>
   </div>
 </header>
 <div class="doc-body">
@@ -80,23 +80,54 @@ app-create myapp         # scaffold a new app folder
 <p>A deploy creates or updates the app for you. The supervisor restarts an app that
 exits, and <code>autostart</code> brings it up with the container.</p>
 <h2 id="docker">Docker</h2>
-<p>Docker is not bundled; the device installs it on demand when you ask for it:</p>
-<pre><code class="language-bash">vyzorix container_runtime_set runtime=runsc docker=true
-vyzorix container_runtime          # poll until provisioning.state is &quot;ready&quot;
+<p>Docker is not bundled. The device downloads the runtime and the engine on demand and
+installs them into the container:</p>
+<pre><code class="language-bash"># 1. Ask for the runsc runtime with Docker. Docker needs runsc.
+vyzorix wruntime set runtime=runsc docker=true
+
+# 2. Poll the provisioning state.
+vyzorix wruntime
+# {&quot;state&quot;:&quot;ready&quot;,&quot;step&quot;:&quot;ready&quot;,&quot;done&quot;:[&quot;rootfs&quot;,&quot;runsc&quot;,&quot;docker&quot;,&quot;settings&quot;],...}
 </code></pre>
-<p>When it is ready, open a new terminal (an existing shell keeps the runtime it started
-with) and use <code>docker</code> as usual.</p>
+<p>When <code>state</code> is <code>ready</code>, open a new terminal — a shell that is already open keeps the
+runtime it started with — and use <code>docker</code> as usual:</p>
+<pre><code class="language-bash">docker ps
+docker run --rm --network=host busybox echo ok
+</code></pre>
+<p>Turn it off with <code>vyzorix wruntime set docker=false</code>. A debug build with no release URL
+or checksums reports <code>provisioningSupported: false</code> and cannot fetch the assets.</p>
+<h2 id="wireless-debugging-tier-2">Wireless debugging (tier 2)</h2>
+<p>The second tier is the device's own <code>adb shell</code>, reached over Wireless debugging. It is
+not root: it runs as uid 2000, which reaches <code>pm</code>, <code>am</code>, <code>dumpsys</code> and logcat, but not
+<code>/data</code> or the app's private tree.</p>
+<ol>
+<li>On the phone, enable <strong>Developer options</strong> and <strong>Wireless debugging</strong>.</li>
+<li>Open <strong>Pair device with pairing code</strong> and read the six-digit code.</li>
+<li>Start pairing from a terminal:</li>
+</ol>
+<pre><code class="language-bash">vyzorix wdbg set enabled=true code=123456
+
+# The device finds the pairing and connect ports over mDNS, pairs, connects and
+# verifies. Poll until ready:
+vyzorix wdbg shell
+# {&quot;ready&quot;:true,&quot;tier&quot;:2,&quot;provisioning&quot;:{&quot;state&quot;:&quot;ready&quot;,...}}
+</code></pre>
+<p>If mDNS cannot find the phone, pass the pairing host explicitly:
+<code>vyzorix wdbg set enabled=true code=123456 host=&lt;ip&gt;</code>.</p>
+<p>Turn it off with <code>vyzorix wdbg set enabled=false</code>. The pairing key is kept, so a later
+re-enable needs no code. Once ready, shell-level commands run through the device shell
+instead of the app's own shell.</p>
 <h2 id="usb">USB</h2>
 <p>A phone can act as a USB host for devices attached to it. The bridge exposes the
 attached hardware to the container:</p>
-<pre><code class="language-bash">vyzorix usb_state           # what is attached, with ids and permission state
-vyzorix usb_attach &lt;name&gt;   # open a device and hold it for the container
-vyzorix usb_detach &lt;name&gt;   # release it
-vyzorix usb_descriptors &lt;name&gt;
-vyzorix usb_control_transfer ...
-vyzorix usb_bulk ...
+<pre><code class="language-bash">vyzorix usb state           # what is attached, with ids and permission state
+vyzorix usb attach &lt;name&gt;   # open a device and hold it for the container
+vyzorix usb detach &lt;name&gt;   # release it
+vyzorix usb desc &lt;name&gt;
+vyzorix usb ctrl ...
+vyzorix usb bulk ...
 </code></pre>
-<p><code>usb_attach</code> and the transfer calls are write operations; they need the appropriate
+<p><code>usb attach</code> and the transfer calls are write operations; they need the appropriate
 grant. A kernel driver may need to be detached before an interface can be claimed.</p>
 <h2 id="telemetry">Telemetry</h2>
 <p>The agent reports CPU, memory, battery, thermal, network, storage and per-app usage
@@ -129,7 +160,11 @@ grants allow, and you can revoke access without re-enrolling the phone.</p>
 </tr>
 <tr>
 <td style="text-align:left">Docker is missing</td>
-<td style="text-align:left">Run <code>vyzorix container_runtime_set docker=true</code> and wait for <code>ready</code>.</td>
+<td style="text-align:left">Run <code>vyzorix wruntime set runtime=runsc docker=true</code> and poll <code>vyzorix wruntime</code> until <code>ready</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left">Wireless debugging will not pair</td>
+<td style="text-align:left">Enable Developer options → Wireless debugging, read a fresh code, and pass it with <code>vyzorix wdbg set enabled=true code=…</code> (add <code>host=</code> if mDNS fails).</td>
 </tr>
 <tr>
 <td style="text-align:left">A command is refused</td>
@@ -138,7 +173,7 @@ grants allow, and you can revoke access without re-enrolling the phone.</p>
 </tbody>
 </table>
 </article>
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-terminal">The terminal</a></li><li><a href="#the-on-device-cli">The on-device CLI</a></li><li><a href="#applications">Applications</a></li><li><a href="#docker">Docker</a></li><li><a href="#usb">USB</a></li><li><a href="#telemetry">Telemetry</a></li><li><a href="#sharing">Sharing</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-terminal">The terminal</a></li><li><a href="#the-on-device-cli">The on-device CLI</a></li><li><a href="#applications">Applications</a></li><li><a href="#docker">Docker</a></li><li><a href="#wireless-debugging-tier-2">Wireless debugging (tier 2)</a></li><li><a href="#usb">USB</a></li><li><a href="#telemetry">Telemetry</a></li><li><a href="#sharing">Sharing</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/android/"><small>Previous</small><span>The Android service</span></a>

@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Commands · Vyzorix documentation</title>
-    <meta name="description" content="A command asks one device to do one thing: report its status, wake up, check for an update, reboot, reset. Every command is signed, and the dangerous ones are gated." />
+    <meta name="description" content="A command asks one device to do one thing: report its status, wake up, or check for an update. Every command is signed, and the dangerous ones are gated." />
     <link rel="canonical" href="https://vyzorix.github.io/documentation/commands/" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <meta name="theme-color" content="#be123c" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Vyzorix" />
     <meta property="og:title" content="Commands · Vyzorix documentation" />
-    <meta property="og:description" content="A command asks one device to do one thing: report its status, wake up, check for an update, reboot, reset. Every command is signed, and the dangerous ones are gated." />
+    <meta property="og:description" content="A command asks one device to do one thing: report its status, wake up, or check for an update. Every command is signed, and the dangerous ones are gated." />
     <meta property="og:url" content="https://vyzorix.github.io/documentation/commands/" />
     <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,8 +48,10 @@
   </div>
 </header>
 <div class="doc-body">
-  <article class="prose"><p>A command asks one device to do one thing: report its status, wake up, check for an
-update, reboot, reset. Every command is signed, and the dangerous ones are gated.</p>
+  <article class="prose"><p>A command asks one device to do one thing: report its status, wake up, or check for an
+update. Every command is signed, and the dangerous ones are gated.</p>
+<p>The agent defines which commands exist. The console and the API only offer the commands
+a device supports.</p>
 <h2 id="what-happens-to-a-command">What happens to a command</h2>
 <ol>
 <li><strong>You send it</strong> from the device's <strong>Commands</strong> tab, or over the API.</li>
@@ -90,12 +92,12 @@ push wake-up if the device was offline.</li>
 <tr>
 <td style="text-align:left"><code>high</code></td>
 <td style="text-align:left">System configuration or organization-wide impact.</td>
-<td style="text-align:left"><code>device.reboot</code></td>
+<td style="text-align:left">Reserved for sensitive operations.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>critical</code></td>
 <td style="text-align:left">Destructive and irreversible.</td>
-<td style="text-align:left"><code>device.factory_reset</code></td>
+<td style="text-align:left">Reserved for the most sensitive operations.</td>
 </tr>
 </tbody>
 </table>

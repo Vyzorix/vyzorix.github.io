@@ -127,7 +127,11 @@ the session lacks a permission, or the server cannot reach something it needs.</
 </tr>
 <tr>
 <td style="text-align:left">Docker is missing</td>
-<td style="text-align:left">Run <code>vyzorix wruntime set docker=true</code> and wait for <code>ready</code>. Open a new terminal afterwards.</td>
+<td style="text-align:left">Run <code>vyzorix wruntime set runtime=runsc docker=true</code>, poll <code>vyzorix wruntime</code> until <code>ready</code>, then open a new terminal.</td>
+</tr>
+<tr>
+<td style="text-align:left">Wireless debugging will not pair</td>
+<td style="text-align:left">Enable Developer options → Wireless debugging, read a fresh code, and run <code>vyzorix wdbg set enabled=true code=…</code>; add <code>host=</code> if mDNS fails.</td>
 </tr>
 <tr>
 <td style="text-align:left">Container is slow or killed</td>
