@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-audit-entry">The audit Entry</a></li><li><a href="#actions-that-get-audited">Actions that get audited</a></li><li><a href="#how-it-writes">How it writes</a></li><li><a href="#command-execution-audit">Command execution audit</a></li><li><a href="#login-audit">Login audit</a></li><li><a href="#database-columns">Database columns</a></li><li><a href="#pii-in-audit-entries">PII in audit entries</a></li><li><a href="#what-was-fixed">What was fixed</a></li></ul></aside>
   <article class="prose"><p>Every security-relevant action gets an audit entry. The entries live in the <code>audit_logs</code> SQLite table and carry enough context to answer &quot;who did what, when, from where, and what changed.&quot;</p>
 <h2 id="the-audit-entry">The audit Entry</h2>
 <p>Defined in <code>internal/audit/audit_repository.go</code>:</p>
@@ -235,6 +234,7 @@ safe on a partially-applied database.</p>
 </li>
 </ol>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-audit-entry">The audit Entry</a></li><li><a href="#actions-that-get-audited">Actions that get audited</a></li><li><a href="#how-it-writes">How it writes</a></li><li><a href="#command-execution-audit">Command execution audit</a></li><li><a href="#login-audit">Login audit</a></li><li><a href="#database-columns">Database columns</a></li><li><a href="#pii-in-audit-entries">PII in audit entries</a></li><li><a href="#what-was-fixed">What was fixed</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/risk-and-confirmation/"><small>Previous</small><span>Risk Classification &amp; Confirmation Flow</span></a>

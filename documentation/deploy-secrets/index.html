@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-problem-this-solves">1. The problem this solves</a></li><li><a href="#2-the-rule">2. The rule</a></li><li><a href="#3-the-journey-of-one-secret">3. The journey of one secret</a></li><li><a href="#4-which-key-and-why-not-the-identity-key">4. Which key, and why not the identity key</a></li><li><a href="#5-what-lands-on-disk">5. What lands on disk</a></li><li><a href="#6-rotation-and-the-failures-that-matter">6. Rotation, and the failures that matter</a></li><li><a href="#7-the-commands-and-the-endpoints">7. The commands and the endpoints</a></li><li><a href="#8-what-this-protects-and-what-it-does-not">8. What this protects, and what it does not</a></li><li><a href="#9-the-limits-stated-plainly">9. The limits, stated plainly</a></li></ul></aside>
   <article class="prose"><p><strong>Status:</strong> shipped on both sides. Server: <code>apps/api/internal/deploy/vyzorix_deploy_secrets.go</code>
 and the secret store. Device: <code>cloud-connector/.../secret/</code> and the <code>.env</code> write in
 <code>DeployApplier</code>.
@@ -224,6 +223,7 @@ device re-enrolls and the user re-sets the secret.</li>
 secret it does not have will not be started with the variable absent.</li>
 </ul>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-problem-this-solves">1. The problem this solves</a></li><li><a href="#2-the-rule">2. The rule</a></li><li><a href="#3-the-journey-of-one-secret">3. The journey of one secret</a></li><li><a href="#4-which-key-and-why-not-the-identity-key">4. Which key, and why not the identity key</a></li><li><a href="#5-what-lands-on-disk">5. What lands on disk</a></li><li><a href="#6-rotation-and-the-failures-that-matter">6. Rotation, and the failures that matter</a></li><li><a href="#7-the-commands-and-the-endpoints">7. The commands and the endpoints</a></li><li><a href="#8-what-this-protects-and-what-it-does-not">8. What this protects, and what it does not</a></li><li><a href="#9-the-limits-stated-plainly">9. The limits, stated plainly</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/deploy-credentials/"><small>Previous</small><span>Deploy credentials — CI without a user</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-hub">The Hub</a></li><li><a href="#clients">Clients</a></li><li><a href="#message-routing">Message routing</a></li><li><a href="#command-delivery">Command delivery</a></li><li><a href="#message-queue">Message queue</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#dashboard-broadcasting">Dashboard broadcasting</a></li><li><a href="#latency-tracking">Latency tracking</a></li><li><a href="#hub-metrics">Hub metrics</a></li><li><a href="#connection-status">Connection status</a></li><li><a href="#websocket-authentication">WebSocket authentication</a></li><li><a href="#compression">Compression</a></li></ul></aside>
   <article class="prose"><p>The WebSocket layer is the realtime backbone of Vyzorix. Devices use it to receive commands and send telemetry. Dashboards use it to monitor devices live. This document covers the Hub, clients, message routing, the message queue, rate limiting, and how everything fits together.</p>
 <h2 id="the-hub">The Hub</h2>
 <p>The <code>Hub</code> in <code>internal/ws/hub.go</code> is a singleton that manages all WebSocket connections. It runs a single goroutine (<code>hub.Run</code>) that processes events from four channels:</p>
@@ -361,6 +360,7 @@
 </ul>
 <p>Compression reduces bandwidth for telemetry-heavy connections but adds CPU overhead. The threshold prevents compressing small messages where the overhead exceeds the savings.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-hub">The Hub</a></li><li><a href="#clients">Clients</a></li><li><a href="#message-routing">Message routing</a></li><li><a href="#command-delivery">Command delivery</a></li><li><a href="#message-queue">Message queue</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#dashboard-broadcasting">Dashboard broadcasting</a></li><li><a href="#latency-tracking">Latency tracking</a></li><li><a href="#hub-metrics">Hub metrics</a></li><li><a href="#connection-status">Connection status</a></li><li><a href="#websocket-authentication">WebSocket authentication</a></li><li><a href="#compression">Compression</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/realtime-communication/"><small>Previous</small><span>Realtime Communication</span></a>

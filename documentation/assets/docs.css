@@ -42,7 +42,10 @@ a { color: inherit; }
 
 .docs-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
 
-.sidebar { position: sticky; top: 82px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 8px; }
+.sidebar { position: sticky; top: 82px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
 .sidebar-home { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); }
 .sidebar-home:hover { color: var(--accent-soft); }
 .nav-group { margin-bottom: 20px; }

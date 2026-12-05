@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#how-the-trace-id-flows">How the trace ID flows</a></li><li><a href="#where-it-shows-up">Where it shows up</a></li><li><a href="#getting-the-trace-id-in-handlers">Getting the trace ID in handlers</a></li><li><a href="#what-was-unified">What was unified</a></li><li><a href="#the-fallback-trace-id-generator">The fallback trace ID generator</a></li></ul></aside>
   <article class="prose"><p>Every HTTP request gets a trace ID. It shows up in the response headers, in the structured logs, and in audit entries. You can join all three with a single value.</p>
 <h2 id="how-the-trace-id-flows">How the trace ID flows</h2>
 <ol>
@@ -90,6 +89,7 @@ X-Response-Time: 1.2ms
 <h2 id="the-fallback-trace-id-generator">The fallback trace ID generator</h2>
 <p>If <code>crypto/rand</code> fails (essentially impossible on supported platforms), there's a fallback generator that mixes <code>time.Now().UnixNano()</code> with a process-wide atomic counter and hashes it with FNV-1a. It's tested for uniqueness across 1,000 rapid calls. In practice this path never runs.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#how-the-trace-id-flows">How the trace ID flows</a></li><li><a href="#where-it-shows-up">Where it shows up</a></li><li><a href="#getting-the-trace-id-in-handlers">Getting the trace ID in handlers</a></li><li><a href="#what-was-unified">What was unified</a></li><li><a href="#the-fallback-trace-id-generator">The fallback trace ID generator</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/usage-stats/"><small>Previous</small><span>Usage Stats</span></a>

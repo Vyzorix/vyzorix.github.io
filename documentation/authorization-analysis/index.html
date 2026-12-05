@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#issue-1-graphql-sendcommand-bypasses-the-risk-gate-entirely-critical">Issue 1 — GraphQL sendCommand bypasses the risk gate entirely (CRITICAL)</a></li><li><a href="#issue-2-device-transfer-route-has-no-authorization-high">Issue 2 — Device transfer route has no authorization (HIGH)</a></li><li><a href="#issue-3-no-per-device-authorization-within-an-org-high">Issue 3 — No per-device authorization within an org (HIGH)</a></li><li><a href="#issue-4-authorization-is-role-tier-only-not-scoped-per-resource-medium">Issue 4 — Authorization is role-tier only, not scoped per resource (MEDIUM)</a></li><li><a href="#issue-5-no-teams-intra-org-partitioning-medium">Issue 5 — No teams / intra-org partitioning (MEDIUM)</a></li><li><a href="#issue-6-org-context-is-client-header-driven-per-request-medium-not-a-hole">Issue 6 — Org context is client-header-driven per request (MEDIUM, not a hole)</a></li><li><a href="#issue-7-no-role-gate-on-the-command-execution-path-medium">Issue 7 — No role gate on the command execution path (MEDIUM)</a></li><li><a href="#fix-priority">Fix priority</a></li><li><a href="#implementation-status">Implementation status</a></li></ul></aside>
   <article class="prose"><p>Code-level review of the vyzorix organization/authorization model, comparing
 what the code actually does against a scoped-permission model. Each
 issue includes the exact evidence (file + line) and the best fix.</p>
@@ -233,6 +232,7 @@ rejecting a conflicting client header/query with 400 (mirrors a
 validated org-switch, not a per-request header override).</li>
 </ul>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#issue-1-graphql-sendcommand-bypasses-the-risk-gate-entirely-critical">Issue 1 — GraphQL sendCommand bypasses the risk gate entirely (CRITICAL)</a></li><li><a href="#issue-2-device-transfer-route-has-no-authorization-high">Issue 2 — Device transfer route has no authorization (HIGH)</a></li><li><a href="#issue-3-no-per-device-authorization-within-an-org-high">Issue 3 — No per-device authorization within an org (HIGH)</a></li><li><a href="#issue-4-authorization-is-role-tier-only-not-scoped-per-resource-medium">Issue 4 — Authorization is role-tier only, not scoped per resource (MEDIUM)</a></li><li><a href="#issue-5-no-teams-intra-org-partitioning-medium">Issue 5 — No teams / intra-org partitioning (MEDIUM)</a></li><li><a href="#issue-6-org-context-is-client-header-driven-per-request-medium-not-a-hole">Issue 6 — Org context is client-header-driven per request (MEDIUM, not a hole)</a></li><li><a href="#issue-7-no-role-gate-on-the-command-execution-path-medium">Issue 7 — No role gate on the command execution path (MEDIUM)</a></li><li><a href="#fix-priority">Fix priority</a></li><li><a href="#implementation-status">Implementation status</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/service-accounts/"><small>Previous</small><span>Service Accounts</span></a>

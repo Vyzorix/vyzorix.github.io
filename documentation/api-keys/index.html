@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#key-structure">Key structure</a></li><li><a href="#creating-and-managing-keys">Creating and managing keys</a></li><li><a href="#using-a-key">Using a key</a></li><li><a href="#authorization-not-method-matching">Authorization, not method matching</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#service-accounts">Service accounts</a></li><li><a href="#super-admin-key-management">Super-admin key management</a></li><li><a href="#audit">Audit</a></li></ul></aside>
   <article class="prose"><p>API keys are for service-to-service authentication: CLI tools, automation
 scripts and integrations that call the API without a browser session.</p>
 <h2 id="key-structure">Key structure</h2>
@@ -192,6 +191,7 @@ and are resolved by the same middleware; they are not user API keys.</p>
 <code>api_key_revoked</code>, <code>api_key_rotated</code>, and <code>api_key_failed</code> for a failed
 authentication attempt (prefix and reason, never the secret).</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#key-structure">Key structure</a></li><li><a href="#creating-and-managing-keys">Creating and managing keys</a></li><li><a href="#using-a-key">Using a key</a></li><li><a href="#authorization-not-method-matching">Authorization, not method matching</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#service-accounts">Service accounts</a></li><li><a href="#super-admin-key-management">Super-admin key management</a></li><li><a href="#audit">Audit</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/authentication/"><small>Previous</small><span>Authentication &amp; Sessions</span></a>

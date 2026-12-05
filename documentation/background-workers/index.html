@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#registered-services">Registered services</a></li><li><a href="#what-each-one-protects">What each one protects</a></li><li><a href="#worker-lifecycle">Worker lifecycle</a></li></ul></aside>
   <article class="prose"><p>The server runs several background workers that handle periodic tasks. They are
 registered with the <a href="/documentation/service-lifecycle/">service lifecycle registry</a>, start at
 boot in dependency order, and stop in reverse order on shutdown.</p>
@@ -154,6 +153,7 @@ prevents a half-written cleanup during shutdown.</p>
 <p><code>Manager.Health()</code> reports a boolean per service. <code>GET /healthz</code> (protected by
 the server access token) returns the map and answers <code>503</code> with <code>status: degraded</code> when any worker is unhealthy; <code>/health</code> stays a public, minimal check.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#registered-services">Registered services</a></li><li><a href="#what-each-one-protects">What each one protects</a></li><li><a href="#worker-lifecycle">Worker lifecycle</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/caching/"><small>Previous</small><span>Caching</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-two-filesystems">1. The two filesystems</a></li><li><a href="#2-the-host-side-under-files">2. The host side, under files/</a></li><li><a href="#3-what-is-bound-and-where-it-appears-inside">3. What is bound, and where it appears inside</a></li><li><a href="#4-what-each-container-side-folder-is-for">4. What each container-side folder is for</a></li><li><a href="#5-what-is-never-bound-and-the-second-check">5. What is never bound, and the second check</a></li><li><a href="#6-a-bind-cannot-grant-more-than-the-app-already-has">6. A bind cannot grant more than the app already has</a></li><li><a href="#7-the-rootfs-and-the-two-things-that-look-like-bugs">7. The rootfs, and the two things that look like bugs</a></li><li><a href="#8-sizes-and-the-storage-check">8. Sizes and the storage check</a></li><li><a href="#9-quick-reference-where-do-i-put-a-file">9. Quick reference: where do I put a file?</a></li></ul></aside>
   <article class="prose"><p><strong>Status:</strong> shipped. The bind list is <code>ProotLauncher.binds()</code> in
 <code>android-core/.../container/ProotLauncher.kt</code>; the host paths are under the app's private
 storage. This document is the map.
@@ -382,6 +381,7 @@ has room without asking <code>StatFs</code> — a phone's free space is not the 
 </tbody>
 </table>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-two-filesystems">1. The two filesystems</a></li><li><a href="#2-the-host-side-under-files">2. The host side, under files/</a></li><li><a href="#3-what-is-bound-and-where-it-appears-inside">3. What is bound, and where it appears inside</a></li><li><a href="#4-what-each-container-side-folder-is-for">4. What each container-side folder is for</a></li><li><a href="#5-what-is-never-bound-and-the-second-check">5. What is never bound, and the second check</a></li><li><a href="#6-a-bind-cannot-grant-more-than-the-app-already-has">6. A bind cannot grant more than the app already has</a></li><li><a href="#7-the-rootfs-and-the-two-things-that-look-like-bugs">7. The rootfs, and the two things that look like bugs</a></li><li><a href="#8-sizes-and-the-storage-check">8. Sizes and the storage check</a></li><li><a href="#9-quick-reference-where-do-i-put-a-file">9. Quick reference: where do I put a file?</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/update-system/"><small>Previous</small><span>Update System</span></a>

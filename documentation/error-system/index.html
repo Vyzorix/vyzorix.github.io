@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-response-shape">The response shape</a></li><li><a href="#the-three-ways-to-return-an-error">The three ways to return an error</a></li><li><a href="#error-codes">Error codes</a></li><li><a href="#the-error-middleware">The error middleware</a></li><li><a href="#factory-functions">Factory functions</a></li><li><a href="#what-was-removed">What was removed</a></li></ul></aside>
   <article class="prose"><p>Every API response that represents an error uses the same JSON shape. There are no exceptions to this. If you're writing a handler and you need to return an error, you have three options, and all three produce the identical response body.</p>
 <h2 id="the-response-shape">The response shape</h2>
 <pre><code class="language-json">{
@@ -192,6 +191,7 @@ apperrors.ErrInternal(&quot;database connection failed&quot;)       // INTERNAL_
 </ul>
 <p>Every error response in the server now goes through one of the three paths above. There are no <code>gin.H{&quot;error&quot;: ...}</code> calls left anywhere in the codebase.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-response-shape">The response shape</a></li><li><a href="#the-three-ways-to-return-an-error">The three ways to return an error</a></li><li><a href="#error-codes">Error codes</a></li><li><a href="#the-error-middleware">The error middleware</a></li><li><a href="#factory-functions">Factory functions</a></li><li><a href="#what-was-removed">What was removed</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/error-codes/"><small>Previous</small><span>Error Code Reference</span></a>

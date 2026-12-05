@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#command-lifecycle">Command lifecycle</a></li><li><a href="#creating-a-command">Creating a command</a></li><li><a href="#command-signing">Command signing</a></li><li><a href="#delivery-websocket-vs-fcm">Delivery: WebSocket vs FCM</a></li><li><a href="#command-outbox">Command outbox</a></li><li><a href="#command-status">Command status</a></li><li><a href="#command-retry">Command retry</a></li><li><a href="#command-cancellation">Command cancellation</a></li><li><a href="#pending-commands">Pending commands</a></li><li><a href="#risk-integration">Risk integration</a></li><li><a href="#audit-integration">Audit integration</a></li></ul></aside>
   <article class="prose"><p>Commands are how the server tells a device to do something — check for updates, wake up, reboot, factory reset. The command system handles creation, signing, delivery, retries, and status tracking.</p>
 <h2 id="command-lifecycle">Command lifecycle</h2>
 <p>A command goes through these states (defined in <code>internal/domain/command/command_entity.go</code>):</p>
@@ -120,6 +119,7 @@ delivered → cancelled
 <h2 id="audit-integration">Audit integration</h2>
 <p>Every command execution attempt — whether it succeeds, is blocked, or fails — generates an audit entry. The audit includes the command name, device, risk tier, result, and the state transition (e.g., pending → delivered). See <a href="/documentation/audit-system/">Audit System</a> for details.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#command-lifecycle">Command lifecycle</a></li><li><a href="#creating-a-command">Creating a command</a></li><li><a href="#command-signing">Command signing</a></li><li><a href="#delivery-websocket-vs-fcm">Delivery: WebSocket vs FCM</a></li><li><a href="#command-outbox">Command outbox</a></li><li><a href="#command-status">Command status</a></li><li><a href="#command-retry">Command retry</a></li><li><a href="#command-cancellation">Command cancellation</a></li><li><a href="#pending-commands">Pending commands</a></li><li><a href="#risk-integration">Risk integration</a></li><li><a href="#audit-integration">Audit integration</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/device-commands-and-signing/"><small>Previous</small><span>Commands, and the three signing domains</span></a>

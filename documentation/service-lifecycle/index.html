@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#what-a-background-service-is">What a background service is</a></li><li><a href="#registration-and-ordering">Registration and ordering</a></li><li><a href="#graceful-shutdown">Graceful shutdown</a></li><li><a href="#health">Health</a></li><li><a href="#whats-registered">What's registered</a></li></ul></aside>
   <article class="prose"><p>The server runs more than it serves. Behind the HTTP layer there are background
 services — workers that clean up deleted devices, retry failed pushes, evaluate
 alert rules, collect usage stats. Each of them starts at boot and needs to stop
@@ -164,6 +163,7 @@ it still answers HTTP.</p>
 <p>Each of these takes the server lock before it runs, so a second instance never
 runs the same worker at the same time.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-a-background-service-is">What a background service is</a></li><li><a href="#registration-and-ordering">Registration and ordering</a></li><li><a href="#graceful-shutdown">Graceful shutdown</a></li><li><a href="#health">Health</a></li><li><a href="#whats-registered">What's registered</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/background-workers/"><small>Previous</small><span>Background Workers</span></a>

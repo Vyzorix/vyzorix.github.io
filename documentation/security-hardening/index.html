@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#dependency-vulnerabilities">Dependency vulnerabilities</a></li><li><a href="#cors">CORS</a></li><li><a href="#session-cookies">Session cookies</a></li><li><a href="#pii-in-logs">PII in logs</a></li><li><a href="#security-headers">Security headers</a></li><li><a href="#http-method-restrictions">HTTP method restrictions</a></li><li><a href="#request-deadlines-and-slow-clients">Request deadlines and slow clients</a></li><li><a href="#replay-protection">Replay protection</a></li><li><a href="#what-the-security-scan-found">What the security scan found</a></li><li><a href="#what-you-need-to-do-in-production">What you need to do in production</a></li></ul></aside>
   <article class="prose"><p>This covers what was done, what was tested, and what you need to do in production.</p>
 <h2 id="dependency-vulnerabilities">Dependency vulnerabilities</h2>
 <p>Ran <code>govulncheck</code> against the codebase. Found 28 vulnerabilities across the Go standard library and three dependencies. Fixed all of them:</p>
@@ -160,6 +159,7 @@
 <li>Set <code>AUTH_RATE_LIMIT_MIN</code> and <code>RATE_LIMIT_PER_MIN</code> to reasonable values (10 and 60 respectively)</li>
 </ol>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#dependency-vulnerabilities">Dependency vulnerabilities</a></li><li><a href="#cors">CORS</a></li><li><a href="#session-cookies">Session cookies</a></li><li><a href="#pii-in-logs">PII in logs</a></li><li><a href="#security-headers">Security headers</a></li><li><a href="#http-method-restrictions">HTTP method restrictions</a></li><li><a href="#request-deadlines-and-slow-clients">Request deadlines and slow clients</a></li><li><a href="#replay-protection">Replay protection</a></li><li><a href="#what-the-security-scan-found">What the security scan found</a></li><li><a href="#what-you-need-to-do-in-production">What you need to do in production</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/service-lifecycle/"><small>Previous</small><span>Service Lifecycle</span></a>

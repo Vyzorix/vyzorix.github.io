@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#risk-tiers">Risk tiers</a></li><li><a href="#how-authorization-works">How authorization works</a></li><li><a href="#the-confirmation-token-flow">The confirmation token flow</a></li><li><a href="#mfa-verification">MFA verification</a></li><li><a href="#audit-trail">Audit trail</a></li><li><a href="#database-schema">Database schema</a></li><li><a href="#what-was-removed">What was removed</a></li></ul></aside>
   <article class="prose"><p>Not all commands are equal. Rebooting a device is riskier than checking its status. Factory resetting one is catastrophic. The risk system classifies commands into tiers and gates the dangerous ones behind a confirmation flow.</p>
 <h2 id="risk-tiers">Risk tiers</h2>
 <p>Five tiers, lowest to highest:</p>
@@ -182,6 +181,7 @@ Content-Type: application/json
 <h2 id="what-was-removed">What was removed</h2>
 <p>The <code>domain/threat/</code> package is deleted. It had threat detection types (<code>ThreatType</code>, <code>Severity</code>, <code>ThreatAction</code>) that overlapped with the risk system's <code>RiskTier</code> and <code>Decision</code> but had zero callers anywhere in the codebase. The risk catalog and evaluator replace it with a concrete, wired-in system that actually runs on every command.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#risk-tiers">Risk tiers</a></li><li><a href="#how-authorization-works">How authorization works</a></li><li><a href="#the-confirmation-token-flow">The confirmation token flow</a></li><li><a href="#mfa-verification">MFA verification</a></li><li><a href="#audit-trail">Audit trail</a></li><li><a href="#database-schema">Database schema</a></li><li><a href="#what-was-removed">What was removed</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/authorization-analysis/"><small>Previous</small><span>Authorization Model: Code-Verified Issues &amp; Fixes</span></a>

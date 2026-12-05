@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#authentication-security">Authentication &amp; Security</a></li><li><a href="#devices-commands">Devices &amp; Commands</a></li><li><a href="#architecture-infrastructure">Architecture &amp; Infrastructure</a></li><li><a href="#organizations">Organizations</a></li><li><a href="#alerting-notifications">Alerting &amp; Notifications</a></li><li><a href="#deployment">Deployment</a></li></ul></aside>
   <article class="prose"><p>Terms used throughout the Vyzorix codebase and documentation. Organized by domain.</p>
 <h2 id="authentication-security">Authentication &amp; Security</h2>
 <p><strong>Argon2id</strong> — The password hashing algorithm used for user passwords and API key storage. Parameters: 64 MB memory, 3 iterations, 4 parallelism, 16-byte salt, 32-byte key. The hash format is <code>$argon2id$v=19$m=65536,t=3,p=4$&lt;salt&gt;$&lt;hash&gt;</code> with raw base64 encoding.</p>
@@ -123,6 +122,7 @@
 <p><strong>Turso</strong> — A managed libSQL (SQLite-compatible) database service. Used in production when <code>DATABASE_BACKEND=turso</code>. Provides distributed SQLite with a primary/replica model. Credentials via <code>TURSO_DB_URL</code> and <code>TURSO_AUTH_TOKEN</code>.</p>
 <p><strong>WAL Mode</strong> — Write-Ahead Logging mode in SQLite. Enables concurrent readers and a single writer. Required for transactional DDL (the migration fix). Configured via <code>?_journal_mode=WAL</code> in the connection string.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#authentication-security">Authentication &amp; Security</a></li><li><a href="#devices-commands">Devices &amp; Commands</a></li><li><a href="#architecture-infrastructure">Architecture &amp; Infrastructure</a></li><li><a href="#organizations">Organizations</a></li><li><a href="#alerting-notifications">Alerting &amp; Notifications</a></li><li><a href="#deployment">Deployment</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/document-index/"><small>Previous</small><span>Document Index</span></a>

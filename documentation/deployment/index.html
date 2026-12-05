@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#render-managed-no-nginx-needed">Render (managed — no Nginx needed)</a></li><li><a href="#vps-with-docker-compose-nginx">VPS with Docker Compose + Nginx</a></li><li><a href="#vps-bare-metal-no-docker-systemd">VPS bare metal (no Docker, systemd)</a></li><li><a href="#nginx-config">Nginx config</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#sqlite-vs-turso">SQLite vs Turso</a></li></ul></aside>
   <article class="prose"><h2 id="render-managed-no-nginx-needed">Render (managed — no Nginx needed)</h2>
 <p>Render handles TLS, HTTP/2, and health checks. You don't need Nginx.</p>
 <ol>
@@ -356,6 +355,7 @@ and the two settings that will bite (<code>BIND_ADDR</code> and <code>PROXY_SESS
 <p>Migrations run automatically on both backends. <code>migrations.Run(db)</code> works on
 any <code>*sql.DB</code> connection; see <a href="/documentation/database-migrations/">Database Migrations</a>.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#render-managed-no-nginx-needed">Render (managed — no Nginx needed)</a></li><li><a href="#vps-with-docker-compose-nginx">VPS with Docker Compose + Nginx</a></li><li><a href="#vps-bare-metal-no-docker-systemd">VPS bare metal (no Docker, systemd)</a></li><li><a href="#nginx-config">Nginx config</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#sqlite-vs-turso">SQLite vs Turso</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/deploy-build/"><small>Previous</small><span>Building artifacts for deploy</span></a>

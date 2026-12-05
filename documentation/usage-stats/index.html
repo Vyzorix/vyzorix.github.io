@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#what-the-snapshot-holds">What the snapshot holds</a></li><li><a href="#how-its-collected">How it's collected</a></li><li><a href="#where-it-surfaces">Where it surfaces</a></li><li><a href="#why-its-cheap-and-safe">Why it's cheap and safe</a></li></ul></aside>
   <article class="prose"><p>The server keeps a small, periodic snapshot of itself — how many devices,
 users, organizations, alert rules, contact points, and annotations exist, and
 which feature toggles are on. It's self-telemetry: the platform measuring its own
@@ -141,6 +140,7 @@ than computed per request, the cost never lands on a user's request path.</p>
 <p>The build version that accompanies it flows from the binary via <code>-ldflags -X main.Version</code> — there's no hardcoded stamp to forget to bump, so the version in
 the snapshot is always the version that's actually running.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-the-snapshot-holds">What the snapshot holds</a></li><li><a href="#how-its-collected">How it's collected</a></li><li><a href="#where-it-surfaces">Where it surfaces</a></li><li><a href="#why-its-cheap-and-safe">Why it's cheap and safe</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/metrics/"><small>Previous</small><span>Metrics</span></a>

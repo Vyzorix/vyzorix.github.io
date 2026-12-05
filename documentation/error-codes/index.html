@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#authentication-codes-auth_">Authentication codes (AUTH)</a></li><li><a href="#step-up-codes-step_up_">Step-up codes (STEPUP)</a></li><li><a href="#authorization-codes-authz_">Authorization codes (AUTHZ)</a></li><li><a href="#resource-codes-resource_">Resource codes (RESOURCE)</a></li><li><a href="#validation-codes-validation_">Validation codes (VALIDATION)</a></li><li><a href="#rate-limiting-codes-rate_limit_">Rate limiting codes (RATELIMIT)</a></li><li><a href="#security-codes-security_">Security codes (SECURITY)</a></li><li><a href="#device-codes-device_">Device codes (DEVICE)</a></li><li><a href="#organization-codes-org_">Organization codes (ORG)</a></li><li><a href="#update-codes-update_">Update codes (UPDATE)</a></li><li><a href="#internal-codes-internal_">Internal codes (INTERNAL)</a></li><li><a href="#retryability">Retryability</a></li></ul></aside>
   <article class="prose"><p>Every error code the server can return, what it means, when it fires, and what the HTTP status is. Clients should switch on the <code>code</code> string, not the HTTP status or the message text.</p>
 <h2 id="authentication-codes-auth_">Authentication codes (AUTH_*)</h2>
 <p>All return HTTP 401.</p>
@@ -211,6 +210,7 @@ factor is enrolled.</p>
 </ul>
 <p>Clients should implement exponential backoff when retrying these codes. All other codes are not retryable — retrying will produce the same result.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#authentication-codes-auth_">Authentication codes (AUTH)</a></li><li><a href="#step-up-codes-step_up_">Step-up codes (STEPUP)</a></li><li><a href="#authorization-codes-authz_">Authorization codes (AUTHZ)</a></li><li><a href="#resource-codes-resource_">Resource codes (RESOURCE)</a></li><li><a href="#validation-codes-validation_">Validation codes (VALIDATION)</a></li><li><a href="#rate-limiting-codes-rate_limit_">Rate limiting codes (RATELIMIT)</a></li><li><a href="#security-codes-security_">Security codes (SECURITY)</a></li><li><a href="#device-codes-device_">Device codes (DEVICE)</a></li><li><a href="#organization-codes-org_">Organization codes (ORG)</a></li><li><a href="#update-codes-update_">Update codes (UPDATE)</a></li><li><a href="#internal-codes-internal_">Internal codes (INTERNAL)</a></li><li><a href="#retryability">Retryability</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/graphql-api/"><small>Previous</small><span>GraphQL API</span></a>

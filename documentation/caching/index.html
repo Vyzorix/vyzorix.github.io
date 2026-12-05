@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-it">The shape of it</a></li><li><a href="#what-its-for">What it's for</a></li><li><a href="#hit-and-miss-metrics">Hit and miss metrics</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#why-in-memory-not-redis">Why in-memory, not Redis</a></li></ul></aside>
   <article class="prose"><p>Some answers are expensive to compute and don't change between two requests a
 second apart. The dashboard's aggregate stats, a telemetry-history query, the
 result of a cross-resource search — recomputing them on every keystroke is waste.
@@ -143,6 +142,7 @@ process restarts, the cache is empty and the next request simply pays full price
 once. That keeps the design honest: the cache is an optimization, never a source
 of truth, and losing it is never a correctness problem.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-it">The shape of it</a></li><li><a href="#what-its-for">What it's for</a></li><li><a href="#hit-and-miss-metrics">Hit and miss metrics</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#why-in-memory-not-redis">Why in-memory, not Redis</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/log-redaction/"><small>Previous</small><span>Log Redaction</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#websocket-connections">WebSocket connections</a></li><li><a href="#message-routing">Message routing</a></li><li><a href="#dashboard-broadcasting">Dashboard broadcasting</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#command-delivery-over-websocket">Command delivery over WebSocket</a></li><li><a href="#fcm-fallback">FCM fallback</a></li><li><a href="#telemetry">Telemetry</a></li></ul></aside>
   <article class="prose"><p>The server maintains persistent WebSocket connections with devices and pushes data to dashboards in realtime. This covers how connections work, what flows over them, and how the server handles disconnections.</p>
 <h2 id="websocket-connections">WebSocket connections</h2>
 <p>Devices connect via <code>GET /v1/device/:imei/stream</code>. The connection is upgraded to WebSocket and registered with the <code>Hub</code> — a central connection manager in <code>internal/ws/hub.go</code>.</p>
@@ -93,6 +92,7 @@
 <p>These are stored in the <code>device_telemetry</code> table and queryable via <code>GET /v1/devices/:imei/telemetry</code>. The dashboard shows them in realtime via the WebSocket broadcast.</p>
 <p>Telemetry also feeds into threshold alerts — if a device's battery drops below a configured threshold, the server generates a device event.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#websocket-connections">WebSocket connections</a></li><li><a href="#message-routing">Message routing</a></li><li><a href="#dashboard-broadcasting">Dashboard broadcasting</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#command-delivery-over-websocket">Command delivery over WebSocket</a></li><li><a href="#fcm-fallback">FCM fallback</a></li><li><a href="#telemetry">Telemetry</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/error-system/"><small>Previous</small><span>Error System</span></a>

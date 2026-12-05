@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#where-its-used">Where it's used</a></li><li><a href="#what-it-catches">What it catches</a></li><li><a href="#what-was-fixed">What was fixed</a></li></ul></aside>
   <article class="prose"><p>Logs should never contain passwords, API keys, JWTs, or email addresses. The redaction system makes sure of that.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>There's a <code>Redactor</code> in <code>internal/infrastructure/redaction/redact.go</code>. It takes a string and returns a sanitized version. The default instance is <code>redaction.DefaultRedactor</code>, which is configured with all pattern types enabled.</p>
@@ -101,6 +100,7 @@ Output: &quot;[PRIVATE_KEY:REDACTED]&quot;
 <p>The original implementation had a <code>SanitizeForLog</code> function that was supposed to sanitize log entries, but it had a bug: it only copied a fixed allowlist of fields (<code>trace_id</code>, <code>level</code>, <code>message</code>, <code>user_id</code>, <code>org_id</code>, <code>action</code>, <code>duration</code>, <code>status</code>, <code>metadata</code>). Fields like <code>path</code>, <code>method</code>, <code>error_message</code>, and <code>actor_id</code> were silently dropped. The function was deleted entirely, and all call sites were rewritten to log fields directly via <code>slog.String(...)</code> / <code>slog.Any(...)</code> with redaction applied only to the error message (the only field that could contain sensitive data).</p>
 <p>The email pattern was added after discovering that <code>admin@vyzorix.test</code> was appearing in log output. The existing patterns only caught <code>password=</code>, <code>api_key=</code>, <code>bearer </code> — none of which match a bare email address.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#where-its-used">Where it's used</a></li><li><a href="#what-it-catches">What it catches</a></li><li><a href="#what-was-fixed">What was fixed</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/tracing/"><small>Previous</small><span>Tracing &amp; Log Correlation</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-problem-and-the-two-ideas">1. The problem, and the two ideas</a></li><li><a href="#2-the-path-a-keystroke-takes">2. The path a keystroke takes</a></li><li><a href="#3-the-pty-is-allocated-outside-and-the-fd-is-the-capability">3. The PTY is allocated outside, and the fd is the capability</a></li><li><a href="#4-detach-and-reattach-a-shell-that-outlives-the-socket">4. Detach and reattach — a shell that outlives the socket</a></li><li><a href="#5-flow-control">5. Flow control</a></li><li><a href="#6-what-the-shell-sees">6. What the shell sees</a></li><li><a href="#7-access-and-the-two-things-that-gate-a-terminal">7. Access, and the two things that gate a terminal</a></li><li><a href="#8-the-limits">8. The limits</a></li></ul></aside>
   <article class="prose"><p><strong>Status:</strong> shipped. Device: <code>cloud-connector/.../terminal/TerminalRelay.kt</code>,
 <code>.../cloud/PtyFrame.kt</code>, the PTY broker in <code>android-core/.../capability/</code>, and the
 session API in <code>android-core/.../bridge/apis/SessionApi.kt</code>. Server: the terminal route
@@ -190,6 +189,7 @@ detaches), but not a session close. <code>tmux</code> ships in the extended tier
 device TTL and the server idle TTL both bound it.</li>
 </ul>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-problem-and-the-two-ideas">1. The problem, and the two ideas</a></li><li><a href="#2-the-path-a-keystroke-takes">2. The path a keystroke takes</a></li><li><a href="#3-the-pty-is-allocated-outside-and-the-fd-is-the-capability">3. The PTY is allocated outside, and the fd is the capability</a></li><li><a href="#4-detach-and-reattach-a-shell-that-outlives-the-socket">4. Detach and reattach — a shell that outlives the socket</a></li><li><a href="#5-flow-control">5. Flow control</a></li><li><a href="#6-what-the-shell-sees">6. What the shell sees</a></li><li><a href="#7-access-and-the-two-things-that-gate-a-terminal">7. Access, and the two things that gate a terminal</a></li><li><a href="#8-the-limits">8. The limits</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/container-android-apis/"><small>Previous</small><span>The bridge — reaching Android from inside the container</span></a>

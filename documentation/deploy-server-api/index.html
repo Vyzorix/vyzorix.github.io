@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-groups-and-who-may-call-what">1. The groups, and who may call what</a></li><li><a href="#2-deploying">2. Deploying</a></li><li><a href="#3-identity">3. Identity</a></li><li><a href="#4-reading-the-current-config">4. Reading the current config</a></li><li><a href="#5-the-manifest-schema-public">5. The manifest schema (public)</a></li><li><a href="#6-the-device-fetches-its-own-secret">6. The device fetches its own secret</a></li><li><a href="#7-the-routes-that-are-not-deploy-routes-but-complete-the-picture">7. The routes that are not deploy routes but complete the picture</a></li><li><a href="#8-wire-shapes">8. Wire shapes</a></li></ul></aside>
   <article class="prose"><p><strong>Status:</strong> shipped. Handlers live in <code>apps/api/internal/api/handlers/deploy/</code>, the
 domain in <code>apps/api/internal/deploy/</code>, and the routes are registered in
 <code>apps/api/internal/api/server_routes.go</code> (<code>setupDeployRoutes</code>).
@@ -275,6 +274,7 @@ the server. See <code>DEPLOY_SECRETS.md</code>.</p>
 (§10 of <code>DEPLOY_PIPELINE.md</code>), and a <code>detail</code> that names the app or artifact. The
 server's handler routes on <code>type</code> and records the applied version on success.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#1-the-groups-and-who-may-call-what">1. The groups, and who may call what</a></li><li><a href="#2-deploying">2. Deploying</a></li><li><a href="#3-identity">3. Identity</a></li><li><a href="#4-reading-the-current-config">4. Reading the current config</a></li><li><a href="#5-the-manifest-schema-public">5. The manifest schema (public)</a></li><li><a href="#6-the-device-fetches-its-own-secret">6. The device fetches its own secret</a></li><li><a href="#7-the-routes-that-are-not-deploy-routes-but-complete-the-picture">7. The routes that are not deploy routes but complete the picture</a></li><li><a href="#8-wire-shapes">8. Wire shapes</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/cli-reference/"><small>Previous</small><span>vyzorix — the command-line tool</span></a>

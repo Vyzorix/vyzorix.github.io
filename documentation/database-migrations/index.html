@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-a-step">The shape of a step</a></li><li><a href="#how-they-run">How they run</a></li><li><a href="#why-transactions-matter">Why transactions matter</a></li><li><a href="#shared-guards">Shared guards</a></li><li><a href="#the-table-rebuild-pattern">The table-rebuild pattern</a></li><li><a href="#adding-a-migration">Adding a migration</a></li></ul></aside>
   <article class="prose"><p>Migrations run at startup. The server refuses to start if one fails.</p>
 <p>The schema is <strong>grouped by domain</strong>, not spread across numbered files. Each
 domain owns one file under <code>internal/infrastructure/storage/migrations/</code> and
@@ -145,6 +144,7 @@ the new shape back.</li>
 <p>Never edit an applied step in place: deployed databases will not run it again.
 Add a new step instead.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-a-step">The shape of a step</a></li><li><a href="#how-they-run">How they run</a></li><li><a href="#why-transactions-matter">Why transactions matter</a></li><li><a href="#shared-guards">Shared guards</a></li><li><a href="#the-table-rebuild-pattern">The table-rebuild pattern</a></li><li><a href="#adding-a-migration">Adding a migration</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/security-hardening/"><small>Previous</small><span>Security Hardening</span></a>

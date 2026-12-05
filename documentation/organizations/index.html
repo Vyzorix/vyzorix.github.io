@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-model">The model</a></li><li><a href="#roles">Roles</a></li><li><a href="#organization-context-middleware">Organization context middleware</a></li><li><a href="#membership-middleware">Membership middleware</a></li><li><a href="#selecting-an-organization">Selecting an organization</a></li><li><a href="#invitations">Invitations</a></li><li><a href="#organization-settings">Organization settings</a></li><li><a href="#device-ownership">Device ownership</a></li><li><a href="#transfer">Transfer</a></li><li><a href="#api-key-scoping">API key scoping</a></li></ul></aside>
   <article class="prose"><p>The server is multi-tenant. Every resource (devices, commands, updates, API keys) belongs to an organization. Operators are global identities that belong to one or more organizations with scoped roles.</p>
 <h2 id="the-model">The model</h2>
 <ul>
@@ -145,6 +144,7 @@ the org ID from the context.</p>
 <h2 id="api-key-scoping">API key scoping</h2>
 <p>API keys are scoped to an organization. The <code>TenantAPIKeyAuth</code> middleware sets both the user ID and org ID in the context. An API key carries <code>action:scope</code> permission strings, which determine what operations it can perform within that org.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-model">The model</a></li><li><a href="#roles">Roles</a></li><li><a href="#organization-context-middleware">Organization context middleware</a></li><li><a href="#membership-middleware">Membership middleware</a></li><li><a href="#selecting-an-organization">Selecting an organization</a></li><li><a href="#invitations">Invitations</a></li><li><a href="#organization-settings">Organization settings</a></li><li><a href="#device-ownership">Device ownership</a></li><li><a href="#transfer">Transfer</a></li><li><a href="#api-key-scoping">API key scoping</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/api-keys/"><small>Previous</small><span>API Key System</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#endpoint">Endpoint</a></li><li><a href="#auth">Auth</a></li><li><a href="#schema">Schema</a></li><li><a href="#resolvers">Resolvers</a></li><li><a href="#introspection">Introspection</a></li><li><a href="#rate-limiting">Rate limiting</a></li></ul></aside>
   <article class="prose"><p>The server has a GraphQL endpoint alongside the REST API. It's used by the dashboard for complex queries that would require multiple REST calls.</p>
 <h2 id="endpoint">Endpoint</h2>
 <p><code>POST /:org/graphql</code> (and <code>GET</code>) — the org ID is in the URL path, not the
@@ -111,6 +110,7 @@ description (the generator output is checked for this in review).</p>
 <h2 id="rate-limiting">Rate limiting</h2>
 <p>GraphQL routes are rate-limited via the same <code>authLimiter</code> middleware as REST routes. Complex queries (deeply nested, multiple selections) are bounded by the GraphQL depth limit configured in the schema.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#endpoint">Endpoint</a></li><li><a href="#auth">Auth</a></li><li><a href="#schema">Schema</a></li><li><a href="#resolvers">Resolvers</a></li><li><a href="#introspection">Introspection</a></li><li><a href="#rate-limiting">Rate limiting</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/config-versioning/"><small>Previous</small><span>Config Versioning</span></a>

@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-it">The shape of it</a></li><li><a href="#the-key-is-shown-once">The key is shown once</a></li><li><a href="#managing-service-accounts-over-rest">Managing service accounts over REST</a></li><li><a href="#how-a-token-authenticates-a-request">How a token authenticates a request</a></li><li><a href="#rotation-expiry-and-leak-scanning">Rotation, expiry and leak scanning</a></li><li><a href="#why-this-exists-next-to-user-api-keys">Why this exists next to user API keys</a></li></ul></aside>
   <article class="prose"><p>A service account is an identity for automation. It is not a person — it is a
 name your scripts, CI pipelines and integrations authenticate as. It lives in one
 organization, holds its own tokens, and carries the same <code>action:scope</code>
@@ -241,6 +240,7 @@ revocation messy, audit confusing, and offboarding dangerous.</p>
 rotation, separate audit. A token's <code>last_used_at</code> tells you when the automation
 last ran; revoking it tells you it will not run again.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-shape-of-it">The shape of it</a></li><li><a href="#the-key-is-shown-once">The key is shown once</a></li><li><a href="#managing-service-accounts-over-rest">Managing service accounts over REST</a></li><li><a href="#how-a-token-authenticates-a-request">How a token authenticates a request</a></li><li><a href="#rotation-expiry-and-leak-scanning">Rotation, expiry and leak scanning</a></li><li><a href="#why-this-exists-next-to-user-api-keys">Why this exists next to user API keys</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/organizations/"><small>Previous</small><span>Organizations &amp; Multi-Tenancy</span></a>

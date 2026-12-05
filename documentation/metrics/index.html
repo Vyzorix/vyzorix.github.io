@@ -48,7 +48,6 @@
   </div>
 </header>
 <div class="doc-body">
-  <aside class="toc"><span>On this page</span><ul><li><a href="#http">HTTP</a></li><li><a href="#authentication-and-sessions">Authentication and sessions</a></li><li><a href="#commands">Commands</a></li><li><a href="#platform">Platform</a></li><li><a href="#cache">Cache</a></li><li><a href="#scraping">Scraping</a></li><li><a href="#why-these-metrics-and-not-more">Why these metrics and not more</a></li><li><a href="#profiling-pprof">Profiling (pprof)</a></li></ul></aside>
   <article class="prose"><p>The server exposes Prometheus metrics at <code>/metrics</code>. Everything that matters to
 running the thing in production — request rates and latencies, login outcomes,
 command throughput, session counts, feature-toggle state — is a labeled series
@@ -302,6 +301,7 @@ curl -b cookies.txt 'http://localhost:3000/v1/admin/pprof/goroutine?debug=1'
 <code>-header 'Cookie: vyz_session=...'</code>), or capture with <code>curl</code> first and run pprof
 against the saved file.</p>
 </article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#http">HTTP</a></li><li><a href="#authentication-and-sessions">Authentication and sessions</a></li><li><a href="#commands">Commands</a></li><li><a href="#platform">Platform</a></li><li><a href="#cache">Cache</a></li><li><a href="#scraping">Scraping</a></li><li><a href="#why-these-metrics-and-not-more">Why these metrics and not more</a></li><li><a href="#profiling-pprof">Profiling (pprof)</a></li></ul></aside>
 </div>
 <nav class="pager" aria-label="Previous and next">
   <a class="pager-prev" href="/documentation/annotations/"><small>Previous</small><span>Annotations</span></a>
