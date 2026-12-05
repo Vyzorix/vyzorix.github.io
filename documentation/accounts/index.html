@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accounts, organizations and sharing · Vyzorix documentation</title>
+    <meta name="description" content="A Vyzorix server can host more than one person and more than one set of devices. The unit is the organization: devices, commands, updates, API keys and telemetry all belong to one." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/accounts/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Accounts, organizations and sharing · Vyzorix documentation" />
+    <meta property="og:description" content="A Vyzorix server can host more than one person and more than one set of devices. The unit is the organization: devices, commands, updates, API keys and telemetry all belong to one." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/accounts/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/" aria-current="page">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/access.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Accounts, organizations and sharing</h1>
+    <p class="doc-meta">Server · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>A Vyzorix server can host more than one person and more than one set of devices. The
+unit is the <strong>organization</strong>: devices, commands, updates, API keys and telemetry all
+belong to one.</p>
+<h2 id="membership-is-invitation-only">Membership is invitation-only</h2>
+<p>Public registration and OAuth can create an <em>account</em>, but an account becomes a
+<em>member</em> of an organization only by accepting an invitation. There is no open join.</p>
+<ol>
+<li>An admin invites an email address and chooses a role.</li>
+<li>The invitee receives a link with a token.</li>
+<li>Accepting creates the membership. Rejecting leaves the account outside the
+organization.</li>
+<li>Invitations expire if they are not accepted.</li>
+</ol>
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Role</th>
+<th style="text-align:left">What it can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>super_admin</code></td>
+<td style="text-align:left">Everything, including deletes, member management and organization transfer.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>admin</code></td>
+<td style="text-align:left">Read and write every resource, but no delete.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>operator</code></td>
+<td style="text-align:left">Read-only across every resource.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>viewer</code></td>
+<td style="text-align:left">Read-only on safe resources; critical and privacy-specific resources are withheld.</td>
+</tr>
+</tbody>
+</table>
+<p>Delete is the organization owner's authority. A role is a default, not a ceiling:
+a <strong>grant</strong> can widen it for one resource and one scope, so a member can hold
+<code>devices.read</code> across the organization and <code>devices.shell.write</code> on a single device.</p>
+<p>Temporary elevation raises a role for a bounded time and records why. Every change to
+access lands in the audit trail.</p>
+<h2 id="sharing-a-device">Sharing a device</h2>
+<p>You do not have to be the only user of a phone.</p>
+<ol>
+<li>Open the organization's members page and invite the person by email.</li>
+<li>Choose the role they should have across the organization.</li>
+<li>If they only need one device, keep the organization role small and add a grant for
+that device.</li>
+<li>They sign in, accept, and see only what the role and grants allow.</li>
+<li>Revoke the membership or the grant at any time. The device stays enrolled.</li>
+</ol>
+<p>The owner keeps the final say: a device you share is still your device.</p>
+<h2 id="api-keys">API keys</h2>
+<p>API keys are for scripts and integrations that act as a person. A key carries a
+scope:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Scope</th>
+<th style="text-align:left">Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>read</code></td>
+<td style="text-align:left">GET, HEAD</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>write</code></td>
+<td style="text-align:left">GET, POST, PATCH, HEAD</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>admin</code></td>
+<td style="text-align:left">All methods</td>
+</tr>
+</tbody>
+</table>
+<p>Keys can be rotated and revoked, have a monthly request quota, and are listed with
+their last use. A key is shown once, at creation.</p>
+<h2 id="service-accounts">Service accounts</h2>
+<p>A service account is a non-human identity for automation. It belongs to an
+organization, acts with a chosen basic role, and carries its own scoped, rotatable
+tokens. Use one for CI or a long-running integration instead of a person's API key.</p>
+<h2 id="audit">Audit</h2>
+<p>Every privileged action — sign-in, membership change, grant, key creation, command,
+deploy, settings change — is recorded with the actor, the action, the target, the
+result and the trace ID. The console exposes the audit trail per organization and per
+security activity.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#membership-is-invitation-only">Membership is invitation-only</a></li><li><a href="#roles">Roles</a></li><li><a href="#sharing-a-device">Sharing a device</a></li><li><a href="#api-keys">API keys</a></li><li><a href="#service-accounts">Service accounts</a></li><li><a href="#audit">Audit</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/self-hosting/"><small>Previous</small><span>Self-hosting the server</span></a>
+  <a class="pager-next" href="/documentation/deploy/"><small>Next</small><span>Deploying an application</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

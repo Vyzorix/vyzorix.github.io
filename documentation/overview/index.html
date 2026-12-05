@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What Vyzorix is · Vyzorix documentation</title>
+    <meta name="description" content="Vyzorix turns an Android phone you already own into a personal Linux server you can reach from anywhere. The phone runs a small Debian userspace, a headless agent holds one…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/overview/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="What Vyzorix is · Vyzorix documentation" />
+    <meta property="og:description" content="Vyzorix turns an Android phone you already own into a personal Linux server you can reach from anywhere. The phone runs a small Debian userspace, a headless agent holds one…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/overview/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/" aria-current="page">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Start here</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/overview.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>What Vyzorix is</h1>
+    <p class="doc-meta">Start here · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Vyzorix turns an Android phone you already own into a personal Linux server you can
+reach from anywhere. The phone runs a small Debian userspace, a headless agent holds
+one connection to a server you run, and that server gives you a terminal, a live view
+of the device, and a way to deploy your own applications to it.</p>
+<p>It is built for <strong>one to five devices</strong> — an old handset in a drawer, a spare phone, a
+couple of test units — not for large estates and not for company-owned phones.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li><strong>A real Linux shell on the phone.</strong> A Debian userspace under <code>proot</code>, reachable from
+any browser, with <code>tmux</code> so a dropped connection does not kill your work.</li>
+<li><strong>Your own applications.</strong> Deploy a binary, a static site, or a container through a
+manifest; the device verifies and installs it atomically.</li>
+<li><strong>The phone's own APIs as commands.</strong> Camera, battery, Wi-Fi, sensors and more, from
+inside the container, through the on-device <code>vyzorix</code> CLI.</li>
+<li><strong>Telemetry and alerts.</strong> CPU, memory, battery, thermal, network and storage, with
+alert rules, silences, escalation and on-call routing.</li>
+<li><strong>Sharing with permissions.</strong> Invite another person, give them only what they need
+on one device, and revoke it at any time.</li>
+<li><strong>No vendor cloud.</strong> The server, the console, the CLI and the builder are yours.</li>
+</ul>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>Not an MDM or an IT management tool.</strong> Vyzorix does not manage company phones,
+enforce policy, or lock a handset down. It gives you a Linux box on hardware you
+already have.</li>
+<li><strong>Not production infrastructure.</strong> The container is a <code>proot</code> userspace inside an
+app. It does not have the isolation, the resource guarantees, or the availability of
+a real server or VM. Treat it as a personal lab, a home server, or a place to run
+side projects.</li>
+<li><strong>Not a device farm.</strong> There is no bulk fleet orchestration. One manifest targets
+one device, by design.</li>
+</ul>
+<h2 id="the-pieces">The pieces</h2>
+<pre><code class="language-text">  vyzorix.toml            vyzorix CLI              vyzorix-builder
+  (the manifest)  ──▶     (login, deploy)   ──▶    (ARM64 + OCI)
+                                                        │
+                                                        ▼
+                                              Vyzorix server (Go)
+                                       REST · GraphQL · WebSocket · SQLite/Turso
+                                                        │
+                              ┌─────────────────────────┼─────────────────────────┐
+                              ▼                         ▼                         ▼
+                       Android devices           Web console                Alerts &amp; audit
+                    (agent + app container)      (/app)              telemetry · logs · paging
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Piece</th>
+<th style="text-align:left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Server</strong></td>
+<td style="text-align:left">The control plane you run: API, console, telemetry, alerts, deploy signing.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Android agent</strong></td>
+<td style="text-align:left">The app on the phone: the Debian container, the terminal and the device APIs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Deploy CLI</strong></td>
+<td style="text-align:left"><code>vyzorix</code> on your machine: login, build, deploy, secrets.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>On-device CLI</strong></td>
+<td style="text-align:left"><code>vyzorix</code> inside the container: the phone's APIs as commands.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Builder</strong></td>
+<td style="text-align:left">Turns a project into a digest-pinned artifact the device can fetch.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Spec</strong></td>
+<td style="text-align:left">The shared <code>vyzorix.toml</code> schema, so the CLI and server cannot drift.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-a-change-reaches-a-phone">How a change reaches a phone</h2>
+<ol>
+<li>You write a <code>vyzorix.toml</code> that says what should run on one device.</li>
+<li>The CLI validates it against your server's schema and uploads it.</li>
+<li>The server checks that you may deploy to that device, compiles the manifest, signs
+it, and keeps the previous version.</li>
+<li>The device verifies the signature offline, fetches the artifacts it names, checks
+each digest, and installs them atomically.</li>
+<li>If anything fails, nothing changes.</li>
+</ol>
+<p>The phone can be offline for days and still behave correctly, because the authority to
+run something travels with the signed document rather than being re-checked against a
+server the phone may not be able to reach.</p>
+<h2 id="status">Status</h2>
+<p>The server, the deploy CLI, the ARM64 builder and the Android agent are available now.
+The web console launches in <strong>January 2027</strong>. Until then, the REST API and the CLI are
+the supported surfaces.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-you-get">What you get</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#the-pieces">The pieces</a></li><li><a href="#how-a-change-reaches-a-phone">How a change reaches a phone</a></li><li><a href="#status">Status</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <span></span>
+  <a class="pager-next" href="/documentation/document-index/"><small>Next</small><span>Document index</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

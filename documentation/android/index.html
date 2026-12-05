@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Android service · Vyzorix documentation</title>
+    <meta name="description" content="The Vyzorix agent is a headless Android app. It runs a Debian userspace inside proot, keeps one connection to your server, and exposes a terminal, the device's own APIs and an…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/android/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The Android service · Vyzorix documentation" />
+    <meta property="og:description" content="The Vyzorix agent is a headless Android app. It runs a Debian userspace inside proot, keeps one connection to your server, and exposes a terminal, the device's own APIs and an…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/android/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/" aria-current="page">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Android</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/resources.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The Android service</h1>
+    <p class="doc-meta">Android · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The Vyzorix agent is a headless Android app. It runs a Debian userspace inside
+<code>proot</code>, keeps one connection to your server, and exposes a terminal, the device's own
+APIs and an app runtime.</p>
+<p>This page covers installing it and bringing a device online. For day-to-day use, see
+<a href="/documentation/android-usage/">Using a device</a>.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Requirement</th>
+<th style="text-align:left">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Android</td>
+<td style="text-align:left">8.0 (API 26) or newer</td>
+</tr>
+<tr>
+<td style="text-align:left">Root</td>
+<td style="text-align:left">Not required. A rooted phone unlocks the optional third tier.</td>
+</tr>
+<tr>
+<td style="text-align:left">Install</td>
+<td style="text-align:left">Sideload only. The app targets API 28 because newer Android versions block executing binaries from app storage.</td>
+</tr>
+<tr>
+<td style="text-align:left">Network</td>
+<td style="text-align:left">The phone needs to reach your server over HTTPS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="install">Install</h2>
+<ol>
+<li>Download the latest agent APK from the device repository's releases.</li>
+<li>Allow installation from your browser or file manager, and open the APK.</li>
+<li>Launch the app once. It starts its foreground service and shows a notification.</li>
+<li>Grant the permissions it asks for:
+<ul>
+<li><strong>Notifications</strong> — required for the foreground service.</li>
+<li><strong>Battery optimisation exemption</strong> — strongly recommended, so Android does not
+stop the container when the screen is off.</li>
+<li><strong>Usage access</strong> and <strong>accessibility</strong> — optional, only for the features that use
+them (per-app usage and some device actions).</li>
+</ul>
+</li>
+<li>Keep the app installed and running. There is no launcher UI to speak of; the
+server is the interface.</li>
+</ol>
+<h2 id="bring-the-device-online">Bring the device online</h2>
+<p>A fresh device has no identity. It generates a keypair and shows a short pairing code
+in its notification.</p>
+<ol>
+<li>Open the console's device inbox.</li>
+<li>Choose <strong>Add device</strong> and type the pairing code.</li>
+<li>Confirm the device is yours and pick the organization.</li>
+<li>The device receives its configuration over the connection it already holds and
+starts running.</li>
+</ol>
+<p>No secret crosses the wire: the pairing code is a rendezvous, and the device proves
+possession of its key by signature.</p>
+<h2 id="tiers">Tiers</h2>
+<p>A device reports a capability class. The server uses it to cap what any session may do.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tier</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1 — unrooted</strong></td>
+<td style="text-align:left">The app and its container only.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2 — shell</strong></td>
+<td style="text-align:left">Wireless debugging is paired, so a shell is available.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3 — rooted</strong></td>
+<td style="text-align:left">Root is available. Optional, and never assumed.</td>
+</tr>
+</tbody>
+</table>
+<p>A device self-reports its tier. The server never raises the cap on that report.</p>
+<h2 id="keeping-it-alive">Keeping it alive</h2>
+<ul>
+<li>Leave the foreground-service notification in place. Android uses it to keep the
+process alive.</li>
+<li>Exempt the app from battery optimisation.</li>
+<li>On aggressive vendor builds, also disable &quot;pause app activity if unused&quot; and allow
+autostart.</li>
+<li>The container survives a dropped connection; the terminal uses <code>tmux</code> and
+reattaches.</li>
+</ul>
+<h2 id="updates">Updates</h2>
+<p>The server tracks agent releases and can push an OTA update. A device reports its
+version and update status, and a rollout can be scoped to one device or an
+organization.</p>
+<h2 id="what-the-agent-does-not-do">What the agent does not do</h2>
+<ul>
+<li>It does not decide what to run. It verifies a signed document and reports back.</li>
+<li>It does not expose the phone to the internet by itself. The one outbound connection
+is to your server.</li>
+<li>It does not require root, and it does not hide what it does: every privileged action
+is visible in the console and the audit trail.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#requirements">Requirements</a></li><li><a href="#install">Install</a></li><li><a href="#bring-the-device-online">Bring the device online</a></li><li><a href="#tiers">Tiers</a></li><li><a href="#keeping-it-alive">Keeping it alive</a></li><li><a href="#updates">Updates</a></li><li><a href="#what-the-agent-does-not-do">What the agent does not do</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/deploy/"><small>Previous</small><span>Deploying an application</span></a>
+  <a class="pager-next" href="/documentation/android-usage/"><small>Next</small><span>Using a device</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

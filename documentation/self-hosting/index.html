@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Self-hosting the server · Vyzorix documentation</title>
+    <meta name="description" content="You can run the server and the web console yourself, from this repository, with SQLite or Turso. This page is the short path; the full setup guide is in the repository." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/self-hosting/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Self-hosting the server · Vyzorix documentation" />
+    <meta property="og:description" content="You can run the server and the web console yourself, from this repository, with SQLite or Turso. This page is the short path; the full setup guide is in the repository." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/self-hosting/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/" aria-current="page">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/credentials.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Self-hosting the server</h1>
+    <p class="doc-meta">Server · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>You can run the server and the web console yourself, from this repository, with SQLite
+or Turso. This page is the short path; the full setup guide is in the repository.</p>
+<blockquote>
+<p><strong>After launch, the server repository becomes private.</strong> Clone or fork
+<code>vyzorix-server</code> while it is public if you want to self-host from source.
+Self-hosting the server and console will remain supported, but the source will no
+longer be open.</p>
+</blockquote>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Go 1.27 or newer</li>
+<li>Node 22 and pnpm (to build the console)</li>
+<li>SQLite, or a Turso database if you want a managed one</li>
+<li>A reverse proxy with TLS for anything reachable from the internet</li>
+</ul>
+<h2 id="quick-start-from-source">Quick start from source</h2>
+<pre><code class="language-bash">git clone https://github.com/Vyzorix/vyzorix-server.git
+cd vyzorix-server/apps/api
+make all      # install dependencies, build the server and the console
+make run      # start the server
+</code></pre>
+<p>The server listens on <code>PORT</code> (default <code>3000</code>).</p>
+<h2 id="docker-compose">Docker Compose</h2>
+<pre><code class="language-bash">git clone https://github.com/Vyzorix/vyzorix-server.git
+cd vyzorix-server
+cp .env.example .env
+docker compose up
+</code></pre>
+<p>The API listens on <code>http://localhost:3000</code>. The console is served at <code>/app</code>.</p>
+<h2 id="configuration">Configuration</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Variable</th>
+<th style="text-align:left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>DATABASE_URL</code></td>
+<td style="text-align:left">SQLite path or Turso URL.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>JWT_SECRET</code></td>
+<td style="text-align:left">32+ characters. Signs sessions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SESSION_SECRET</code></td>
+<td style="text-align:left">32+ characters. Encrypts session cookies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SERVER_API_TOKEN</code></td>
+<td style="text-align:left">Protects <code>/healthz</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>API_KEY_*</code></td>
+<td style="text-align:left">At least one bootstrap API key.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ALLOWED_ORIGINS</code></td>
+<td style="text-align:left">Your console origin. Empty means fail-closed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>VYZORIX_DOCS_BASE_URL</code></td>
+<td style="text-align:left">Base for error <code>docs_url</code> links.</td>
+</tr>
+</tbody>
+</table>
+<p>See the repository's <code>.env.example</code> and <code>SETUP-GUIDE.md</code> for the full list, including
+OAuth, email and paging providers.</p>
+<h2 id="first-run">First run</h2>
+<ol>
+<li>Start the server with a database and the required secrets.</li>
+<li>Create the first organization and its owner (the boot seed, or the first sign-in).</li>
+<li>Sign in to the console, or use the API with a bootstrap key.</li>
+<li>Install the Android agent and enrol a device — see <a href="/documentation/android/">The Android service</a>.</li>
+</ol>
+<h2 id="before-you-expose-it">Before you expose it</h2>
+<ul>
+<li>Put it behind a reverse proxy with TLS.</li>
+<li>Set <code>ALLOWED_ORIGINS</code> to the console origin, not <code>*</code>.</li>
+<li>Keep the secrets out of source control.</li>
+<li>Back up the database.</li>
+</ul>
+<h2 id="a-note-on-production">A note on production</h2>
+<p>Vyzorix is a personal tool. The server is small and understandable on purpose, but it
+is not a hardened multi-tenant platform for untrusted users. If you need that, use a
+platform built for it.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#requirements">Requirements</a></li><li><a href="#quick-start-from-source">Quick start from source</a></li><li><a href="#docker-compose">Docker Compose</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#first-run">First run</a></li><li><a href="#before-you-expose-it">Before you expose it</a></li><li><a href="#a-note-on-production">A note on production</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/server/"><small>Previous</small><span>The server</span></a>
+  <a class="pager-next" href="/documentation/accounts/"><small>Next</small><span>Accounts, organizations and sharing</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

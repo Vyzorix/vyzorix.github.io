@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Debian container · Vyzorix documentation</title>
+    <meta name="description" content="The phone runs a small Debian userspace under proot. It is a real filesystem and a real shell, but it is not a virtual machine: proot presents a root filesystem and fakes…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/container/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The Debian container · Vyzorix documentation" />
+    <meta property="og:description" content="The phone runs a small Debian userspace under proot. It is a real filesystem and a real shell, but it is not a virtual machine: proot presents a root filesystem and fakes…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/container/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/" aria-current="page">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Android</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/scheduler.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The Debian container</h1>
+    <p class="doc-meta">Android · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The phone runs a small Debian userspace under <code>proot</code>. It is a real filesystem and a
+real shell, but it is not a virtual machine: <code>proot</code> presents a root filesystem and
+fakes userspace root, without changing the real uid or adding kernel isolation.</p>
+<p>That trade-off is the point. It runs on an unrooted phone, needs no kernel module, and
+still gives you apt, a shell, and your own binaries.</p>
+<h2 id="what-is-inside">What is inside</h2>
+<pre><code class="language-text">/home/apps/&lt;name&gt;/        one folder per deployed app
+/usr/local/bin/vyzorix    the on-device CLI
+/usr/local/bin/app-*      the app management commands
+/opt/                     writable space for your own software
+/etc/vyzorix/             configuration
+</code></pre>
+<p>The writable overlay (<code>/usr/local</code>, <code>/opt</code>, <code>/etc/vyzorix</code>) survives a rootfs
+replacement, so upgrading the container does not erase your apps or configuration.</p>
+<h2 id="the-terminal">The terminal</h2>
+<p>A terminal is a PTY on the device wrapped in a Debian login shell and streamed to the
+browser. It runs inside <code>tmux</code>, so a dropped connection leaves the session alive and a
+reconnect reattaches to it.</p>
+<h2 id="android-apis-from-inside">Android APIs from inside</h2>
+<p>The container reaches the phone through a local socket and a small client called
+<code>android-bin</code>. One binary, one name per API:</p>
+<pre><code class="language-bash">android-bin battery
+android-bin camera ...
+</code></pre>
+<p><code>vyzorix</code> is the friendlier front door: it resolves the names, groups them, and shows
+only what the session may call. The device's API catalogue is the authority — an API
+absent from it is unreachable to every role.</p>
+<h2 id="the-app-runtime">The app runtime</h2>
+<p>A supervisor inside the container starts apps, restarts them when they exit, and
+exposes them through a small proxy. <code>apps.json</code> records what should run; the <code>app-*</code>
+commands and a deploy both edit it.</p>
+<p>An app is a folder under <code>/home/apps/&lt;name&gt;</code> with a command, optional environment,
+optional secrets, and an optional port. <code>autostart</code> brings it up with the container.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>No kernel isolation.</strong> A <code>proot</code> container is a userspace view, not a sandbox with
+its own kernel. Run code you trust.</li>
+<li><strong>No systemd.</strong> The supervisor is the process manager; there is no init system.</li>
+<li><strong>One user.</strong> The container is yours. It is not a multi-user host.</li>
+<li><strong>Phone hardware.</strong> CPU, memory and storage are a phone's, and Android may reclaim
+them. The container is a personal lab, not a server with an SLA.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-is-inside">What is inside</a></li><li><a href="#the-terminal">The terminal</a></li><li><a href="#android-apis-from-inside">Android APIs from inside</a></li><li><a href="#the-app-runtime">The app runtime</a></li><li><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/android-usage/"><small>Previous</small><span>Using a device</span></a>
+  <a class="pager-next" href="/documentation/cli/"><small>Next</small><span>The Vyzorix CLIs</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

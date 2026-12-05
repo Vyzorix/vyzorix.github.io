@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Vyzorix CLIs · Vyzorix documentation</title>
+    <meta name="description" content="There are two tools called vyzorix, and the names matter." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/cli/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The Vyzorix CLIs · Vyzorix documentation" />
+    <meta property="og:description" content="There are two tools called vyzorix, and the names matter." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/cli/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/" aria-current="page">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Tools</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/serviceAccounts.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The Vyzorix CLIs</h1>
+    <p class="doc-meta">Tools · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>There are two tools called <code>vyzorix</code>, and the names matter.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">CLI</th>
+<th style="text-align:left">Runs on</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Deploy CLI</strong></td>
+<td style="text-align:left">Your machine or CI</td>
+<td style="text-align:left"><code>login</code>, <code>build</code>, <code>deploy</code>, <code>secrets</code> — pushes a manifest to a device.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>On-device CLI</strong></td>
+<td style="text-align:left">The phone, inside the container</td>
+<td style="text-align:left">The phone's own APIs as commands: <code>battery</code>, <code>camera</code>, <code>wifi</code>, …</td>
+</tr>
+</tbody>
+</table>
+<p>The deploy CLI ships in <a href="https://github.com/Vyzorix/vyzorix-cli"><code>vyzorix-cli</code></a>. The
+on-device CLI ships with the Android agent.</p>
+<h2 id="install-the-deploy-cli">Install the deploy CLI</h2>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Vyzorix/vyzorix-cli/main/install.sh | sh
+</code></pre>
+<p>Or with Go 1.27+:</p>
+<pre><code class="language-bash">go install github.com/Vyzorix/vyzorix-cli/cmd/vyzorix@latest
+</code></pre>
+<p>Both put <code>vyzorix</code> on your <code>PATH</code>. Set <code>PREFIX</code> to change the script's target, or
+<code>VYZORIX_VERSION</code> to pin a release.</p>
+<h2 id="sign-in">Sign in</h2>
+<pre><code class="language-bash">vyzorix login --server https://your-server --api-key KEY [--org ORG]
+</code></pre>
+<p><code>login</code> proves the credential against the server before saving anything. It stores the
+server, organization and credential in <code>~/.config/vyzorix/config.toml</code> (mode <code>0600</code>),
+so later commands need only the device. A flag or an environment variable overrides a
+saved value.</p>
+<p>Use <code>--deploy-credential</code> instead of <code>--api-key</code> when you have a device-scoped CI
+token.</p>
+<pre><code class="language-bash">vyzorix whoami [--device DEV]   # who the server thinks you are, and the device tier
+vyzorix logout                  # remove the saved config
+</code></pre>
+<h2 id="deploy">Deploy</h2>
+<pre><code class="language-bash">vyzorix deploy --device DEV [--org ORG] [--file vyzorix.toml] [--dry-run] [--build]
+</code></pre>
+<ul>
+<li><code>--dry-run</code> compiles and authorises, but delivers nothing.</li>
+<li><code>--build</code> runs <code>vyzorix build</code> first and deploys the result.</li>
+</ul>
+<h2 id="build">Build</h2>
+<pre><code class="language-bash">vyzorix build --device DEV [--file vyzorix.build.toml] [--manifest-out vyzorix.toml]
+</code></pre>
+<p><code>build</code> reads a build recipe, resolves the target architecture from the device,
+delegates to <a href="https://github.com/Vyzorix/vyzorix-builder"><code>vyzorix-builder</code></a>, and
+renders the <code>vyzorix.toml</code> manifest from what the builder produced. See
+<a href="/documentation/builder/">The builder</a>.</p>
+<h2 id="secrets">Secrets</h2>
+<pre><code class="language-bash">vyzorix secrets set   --device DEV &lt;app&gt; KEY=VALUE
+vyzorix secrets list  --device DEV &lt;app&gt;
+vyzorix secrets unset --device DEV &lt;app&gt; KEY
+</code></pre>
+<p>Secret values are stored encrypted and delivered over an encrypted channel. They are
+never written into the manifest.</p>
+<h2 id="other-commands">Other commands</h2>
+<pre><code class="language-bash">vyzorix docker ...          # drive the container runtime on a device
+vyzorix shell --device DEV  # pair once with a code, then open a shell
+vyzorix instance-role ...   # instance administration (server admins)
+vyzorix instance-admins ...
+vyzorix version
+</code></pre>
+<h2 id="environment-variables">Environment variables</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Variable</th>
+<th style="text-align:left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>VYZORIX_SERVER</code></td>
+<td style="text-align:left">Server base URL.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>VYZORIX_ORG</code></td>
+<td style="text-align:left">Organization id.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>VYZORIX_API_KEY</code></td>
+<td style="text-align:left">User API key.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>VYZORIX_DEPLOY_CREDENTIAL</code></td>
+<td style="text-align:left">Device-scoped CI token.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>VYZORIX_BUILDER</code></td>
+<td style="text-align:left">Path to the builder binary.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exit-codes">Exit codes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Code</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>0</code></td>
+<td style="text-align:left">Success.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>1</code></td>
+<td style="text-align:left">The server refused. Its reason is printed verbatim.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>2</code></td>
+<td style="text-align:left">Usage error, or the command never reached the server.</td>
+</tr>
+</tbody>
+</table>
+<p>The distinction matters in CI: <code>1</code> is a policy answer, <code>2</code> is a broken invocation or
+an unreachable server.</p>
+<h2 id="the-on-device-cli">The on-device CLI</h2>
+<p>Inside a device's terminal:</p>
+<pre><code class="language-bash">vyzorix                 # who you are, and the commands you may run
+vyzorix whoami
+vyzorix battery
+vyzorix camera --help
+</code></pre>
+<p>It prints JSON, exits non-zero on failure, and shows only the commands the session may
+call. See <a href="/documentation/android-usage/">Using a device</a> and the device repository's
+<a href="https://github.com/Vyzorix/vyzorix-android/blob/main/doc/CLI.md"><code>doc/CLI.md</code></a>.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#install-the-deploy-cli">Install the deploy CLI</a></li><li><a href="#sign-in">Sign in</a></li><li><a href="#deploy">Deploy</a></li><li><a href="#build">Build</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#other-commands">Other commands</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#exit-codes">Exit codes</a></li><li><a href="#the-on-device-cli">The on-device CLI</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/container/"><small>Previous</small><span>The Debian container</span></a>
+  <a class="pager-next" href="/documentation/builder/"><small>Next</small><span>The builder</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

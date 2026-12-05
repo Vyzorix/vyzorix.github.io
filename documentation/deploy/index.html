@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deploying an application · Vyzorix documentation</title>
+    <meta name="description" content="A deploy starts with a manifest and ends with a running app on one device. The manifest is the source of truth: the CLI, the builder and the server all read the same document,…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/deploy/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Deploying an application · Vyzorix documentation" />
+    <meta property="og:description" content="A deploy starts with a manifest and ends with a running app on one device. The manifest is the source of truth: the CLI, the builder and the server all read the same document,…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/deploy/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/" aria-current="page">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/sources.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Deploying an application</h1>
+    <p class="doc-meta">Server · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>A deploy starts with a manifest and ends with a running app on one device. The
+manifest is the source of truth: the CLI, the builder and the server all read the same
+document, and nothing runs that the manifest does not declare.</p>
+<h2 id="the-manifest">The manifest</h2>
+<p><code>vyzorix.toml</code> declares one device and the apps that should run on it:</p>
+<pre><code class="language-toml">[device]
+id  = &quot;dev-0001&quot;
+org = &quot;org-dev-0001&quot;
+
+[[app]]
+name      = &quot;dashboard&quot;
+cmd       = &quot;/home/apps/dashboard/run&quot;
+port      = 8080
+autostart = true
+expose    = &quot;loopback&quot;
+
+  [app.env]
+  PORT = &quot;8080&quot;
+
+  [app.secrets]
+  DATABASE_URL = &quot;&quot;
+
+  [[app.artifact]]
+  name   = &quot;bundle&quot;
+  url    = &quot;https://example.com/dashboard-1.4.0.tar.gz&quot;
+  sha256 = &quot;…&quot;
+</code></pre>
+<p>Every field is documented in <a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a>.</p>
+<h2 id="what-happens">What happens</h2>
+<ol>
+<li><strong>You write the manifest.</strong> One device, one or more apps.</li>
+<li><strong>The CLI validates it locally</strong> against your server's published schema, so a typo
+is caught before anything is uploaded.</li>
+<li><strong>The server authorises the deploy.</strong> It checks that you may deploy to that device,
+in that organization, with your role and grants.</li>
+<li><strong>The server compiles and signs.</strong> The manifest becomes a signed document. The
+server keeps the current version and the last good one.</li>
+<li><strong>The device verifies offline.</strong> It checks the signature with the key it already
+trusts, then fetches the artifacts the document names.</li>
+<li><strong>The device checks every digest and installs atomically.</strong> A failed download or a
+digest mismatch changes nothing.</li>
+<li><strong>The app starts</strong> under the container's supervisor, which restarts it if it exits.</li>
+</ol>
+<p>If the device is offline, the deploy waits. The phone does not need to reach the server
+to know what to run; it needs the signed document and the bytes.</p>
+<h2 id="one-device-per-deploy">One device per deploy</h2>
+<p>A manifest targets one device. Deploying to a second phone is a second manifest and a
+second deploy. This is deliberate: it keeps a failure small and the state obvious.</p>
+<h2 id="credentials-for-ci">Credentials for CI</h2>
+<p>A <strong>deploy credential</strong> is a device-scoped token that lets a pipeline deploy without a
+person's session. Scope it to one device; if it leaks, the blast radius is that device.</p>
+<h2 id="secrets">Secrets</h2>
+<p>An app can declare the secret names it needs. Values are set separately with
+<code>vyzorix secrets set</code>, stored encrypted, and delivered over an encrypted channel. A
+secret is never written into the manifest or into the signed config.</p>
+<h2 id="rollback">Rollback</h2>
+<p>The server keeps the last good version. If a deploy fails at the device, the previous
+version keeps running. Re-deploying an earlier manifest restores it.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/cli/">The Vyzorix CLIs</a> — <code>login</code>, <code>build</code>, <code>deploy</code>, <code>secrets</code>.</li>
+<li><a href="/documentation/builder/">The builder</a> — producing the artifact the manifest references.</li>
+<li><a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> — every field.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#the-manifest">The manifest</a></li><li><a href="#what-happens">What happens</a></li><li><a href="#one-device-per-deploy">One device per deploy</a></li><li><a href="#credentials-for-ci">Credentials for CI</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#rollback">Rollback</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/accounts/"><small>Previous</small><span>Accounts, organizations and sharing</span></a>
+  <a class="pager-next" href="/documentation/android/"><small>Next</small><span>The Android service</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

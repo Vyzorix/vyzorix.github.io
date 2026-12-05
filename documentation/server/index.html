@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The server · Vyzorix documentation</title>
+    <meta name="description" content="The Vyzorix server is the control plane you run. It registers devices, dispatches signed commands, collects telemetry, raises alerts, serves OTA updates, and compiles and signs…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/server/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The server · Vyzorix documentation" />
+    <meta property="og:description" content="The Vyzorix server is the control plane you run. It registers devices, dispatches signed commands, collects telemetry, raises alerts, serves OTA updates, and compiles and signs…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/server/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/" aria-current="page">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The server</h1>
+    <p class="doc-meta">Server · 3 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>The Vyzorix server is the control plane you run. It registers devices, dispatches
+signed commands, collects telemetry, raises alerts, serves OTA updates, and compiles
+and signs deploys. It exposes a REST API, a GraphQL API and a WebSocket stream, and it
+serves the web console.</p>
+<p>It is one Go binary with SQLite, or Turso when you want a managed database. It is
+designed to run on a small host behind a reverse proxy.</p>
+<h2 id="features">Features</h2>
+<h3 id="devices">Devices</h3>
+<ul>
+<li><strong>Enrolment by approval.</strong> A new device appears in an inbox; a member approves it,
+and the device receives its configuration over the connection it already holds.</li>
+<li><strong>Pairing-code enrolment.</strong> A fresh device shows a short code; you type it into the
+console and the device is yours.</li>
+<li><strong>Tiers.</strong> A device reports its capability class — unrooted, shell, or rooted — and
+the server uses it to cap what any session may do.</li>
+<li><strong>Groups, tags and thresholds.</strong> Keep devices organised and keep per-device settings
+in one place.</li>
+</ul>
+<h3 id="terminal">Terminal</h3>
+<p>Open a shell into a device from the console. The session is scoped to the person who
+opened it: the server resolves their role, the device's tier, and any per-device grant,
+and the device enforces the result. An empty resolution is a refusal, never a full
+grant.</p>
+<h3 id="commands">Commands</h3>
+<p>Every command is signed per device and verified by the device before it acts. High-risk
+actions additionally require a confirmation token, MFA, or a fresh step-up proof. A
+command that is refused leaves no partial state behind.</p>
+<h3 id="telemetry-and-alerts">Telemetry and alerts</h3>
+<p>CPU, memory, battery, thermal, network, storage and per-app usage feed dashboards and
+logs. Alert rules can be threshold-based or SLO-based, with silences,
+acknowledgement, escalation policies, on-call schedules, and delivery to email,
+webhook, Slack, PagerDuty or Opsgenie.</p>
+<h3 id="updates">Updates</h3>
+<p>The server tracks agent releases and pushes OTA updates to devices. A device reports
+its version and status; a rollout can be scoped to a device or an organization.</p>
+<h3 id="deploy">Deploy</h3>
+<p>The deploy plane validates a <code>vyzorix.toml</code> manifest, checks that the caller may deploy
+to that device, compiles the manifest into a signed document, and stores the current
+and last-good versions. Device-scoped deploy credentials let CI deploy without a user
+session, and secrets travel over an encrypted channel.</p>
+<p>See <a href="/documentation/deploy/">Deploying an application</a>.</p>
+<h3 id="accounts-and-access">Accounts and access</h3>
+<p>Organizations, roles, invitation-only membership, resource-level grants, temporary
+elevations, API keys, service accounts, and a full access audit.</p>
+<p>See <a href="/documentation/accounts/">Accounts and sharing</a>.</p>
+<h2 id="the-console">The console</h2>
+<p>The web console is the browser front end for the same API: devices, terminal,
+telemetry, alerts, deploys, updates, members, API keys and settings. It launches in
+January 2027.</p>
+<h2 id="the-api">The API</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Surface</th>
+<th style="text-align:left">Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>REST</strong></td>
+<td style="text-align:left">Everything the console and the CLI do.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GraphQL</strong></td>
+<td style="text-align:left">Read-heavy dashboards and clients that want one round trip.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>WebSocket</strong></td>
+<td style="text-align:left">Device connections, terminal streams, and live console updates.</td>
+</tr>
+</tbody>
+</table>
+<p>Every error response carries a machine-readable <code>code</code>, a human-readable message, a
+<code>trace_id</code> that matches the <code>X-Trace-ID</code> response header, and a <code>docs_url</code> that points
+at the page for that code. See <a href="/documentation/errors/">Error codes</a>.</p>
+<h2 id="running-it">Running it</h2>
+<p>See <a href="/documentation/self-hosting/">Self-hosting</a> for requirements, configuration and first-run
+steps.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#features">Features</a></li><li><a href="#the-console">The console</a></li><li><a href="#the-api">The API</a></li><li><a href="#running-it">Running it</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/document-index/"><small>Previous</small><span>Document index</span></a>
+  <a class="pager-next" href="/documentation/self-hosting/"><small>Next</small><span>Self-hosting the server</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

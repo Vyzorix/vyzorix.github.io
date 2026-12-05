@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The builder · Vyzorix documentation</title>
+    <meta name="description" content="vyzorix-builder turns a project and a build recipe into the digest-pinned artifacts a deploy manifest references: tarballs at a public HTTPS URL, pinned by sha256, tagged by…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/builder/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The builder · Vyzorix documentation" />
+    <meta property="og:description" content="vyzorix-builder turns a project and a build recipe into the digest-pinned artifacts a deploy manifest references: tarballs at a public HTTPS URL, pinned by sha256, tagged by…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/builder/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/" aria-current="page">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Tools</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The builder</h1>
+    <p class="doc-meta">Tools · 2 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p><code>vyzorix-builder</code> turns a project and a build recipe into the digest-pinned artifacts a
+deploy manifest references: tarballs at a public HTTPS URL, pinned by <code>sha256</code>, tagged
+by architecture and kind.</p>
+<p>It is the producer half of the pipeline. It never touches a device; the device applies
+what the server signs.</p>
+<h2 id="install">Install</h2>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Vyzorix/vyzorix-builder/main/install.sh | sh
+</code></pre>
+<p>The script verifies the download against the release's <code>SHA256SUMS</code> and checks that
+Docker is present, because builds run in containers. Set <code>PREFIX</code> to change the install
+directory, or <code>VYZORIX_BUILDER_VERSION</code> to pin a release.</p>
+<h2 id="one-command-per-runtime">One command per runtime</h2>
+<p>Point it at a project and get an artifact plus the manifest block to paste:</p>
+<pre><code class="language-bash">vyzorix-builder golang --project . --app myapp
+vyzorix-builder python --project . --app myapp
+vyzorix-builder rust   --project . --app myapp
+</code></pre>
+<p>Run <code>vyzorix-builder</code> with no arguments for the full list.</p>
+<h2 id="runtimes">Runtimes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Runtime</th>
+<th style="text-align:left">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>golang</code>, <code>rust</code>, <code>zig</code>, <code>deno</code>, <code>bun</code>, <code>dotnet</code>, <code>jvm</code></td>
+<td style="text-align:left">A self-contained binary.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>python</code>, <code>ruby</code>, <code>php</code>, <code>node</code></td>
+<td style="text-align:left">The app plus its runtime.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>node-webroot</code></td>
+<td style="text-align:left">Static files, no runtime.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>containerfile</code></td>
+<td style="text-align:left">Anything else, through your own Containerfile.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plan-build-publish">Plan, build, publish</h2>
+<p><code>vyzorix build</code> drives the builder over a JSON stdin/stdout protocol. The same three
+commands are available directly:</p>
+<pre><code class="language-bash">vyzorix-builder plan    &lt; request.json   # what a build would do; runs no Docker
+vyzorix-builder build   &lt; request.json   # build and publish every artifact
+vyzorix-builder publish &lt; request.json   # publish files that already exist
+</code></pre>
+<p>A <code>build</code> or <code>plan</code> request carries the recipe, <code>projectDir</code>, <code>abis</code> and a <code>publish</code>
+block. A <code>publish</code> request carries an <code>artifacts</code> list instead of a recipe.</p>
+<p>Exit codes: <code>0</code> success, <code>1</code> a refusal, <code>2</code> a usage or local failure.</p>
+<h2 id="publishing">Publishing</h2>
+<p>Three backends, chosen by <code>publish.backend</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Backend</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>composite</code> (recommended)</td>
+<td style="text-align:left">Bytes to a device store (a plain, credentialless URL); the build record to GHCR.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ghcr</code></td>
+<td style="text-align:left">The artifact as an OCI blob plus a tagged image. Needs <code>packages:write</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>object</code></td>
+<td style="text-align:left">An S3/R2 public prefix.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>local</code></td>
+<td style="text-align:left">Dev and dry runs only; the device cannot fetch a <code>file://</code> URL.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why composite is the default recommendation.</strong> A GHCR blob URL is not a
+device-fetchable URL: an unauthenticated GET gets a <code>401</code> challenge even for a public
+package, and the redirected CDN URL expires in minutes. The device fetches with a plain
+GET and no credential, so its URL must be an object store. GHCR stays as the
+human-browsable record of the build.</p>
+<p>Before it reports success, the builder fetches what it published and checks the
+<code>sha256</code>, so a URL serving the wrong bytes is refused here rather than discovered on
+the device.</p>
+<h2 id="build-recipe">Build recipe</h2>
+<p><code>vyzorix build</code> reads <code>vyzorix.build.toml</code>, resolves the target architecture from the
+device, calls the builder, and writes the <code>vyzorix.toml</code> manifest. See
+<a href="/documentation/manifest/">The <code>vyzorix.toml</code> manifest</a> and the
+<a href="https://github.com/Vyzorix/vyzorix-spec"><code>vyzorix-spec</code></a> schema for the recipe fields.</p>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#install">Install</a></li><li><a href="#one-command-per-runtime">One command per runtime</a></li><li><a href="#runtimes">Runtimes</a></li><li><a href="#plan-build-publish">Plan, build, publish</a></li><li><a href="#publishing">Publishing</a></li><li><a href="#build-recipe">Build recipe</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/cli/"><small>Previous</small><span>The Vyzorix CLIs</span></a>
+  <a class="pager-next" href="/documentation/manifest/"><small>Next</small><span>The vyzorix.toml manifest</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

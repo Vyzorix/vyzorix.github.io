@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The vyzorix.toml manifest · Vyzorix documentation</title>
+    <meta name="description" content="vyzorix.toml is the file you write to say what should run on one device. It is the source of truth for the CLI, the builder and the server: if a value is not in the manifest,…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/manifest/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The vyzorix.toml manifest · Vyzorix documentation" />
+    <meta property="og:description" content="vyzorix.toml is the file you write to say what should run on one device. It is the source of truth for the CLI, the builder and the server: if a value is not in the manifest,…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/manifest/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/" aria-current="page">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Reference</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/providers.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The vyzorix.toml manifest</h1>
+    <p class="doc-meta">Reference · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p><code>vyzorix.toml</code> is the file you write to say what should run on one device. It is the
+source of truth for the CLI, the builder and the server: if a value is not in the
+manifest, it does not exist.</p>
+<p>One manifest targets <strong>one device</strong>. A second phone is a second manifest and a second
+deploy.</p>
+<h2 id="a-complete-example">A complete example</h2>
+<pre><code class="language-toml">[device]
+id   = &quot;dev-0001&quot;
+org  = &quot;org-dev-0001&quot;
+name = &quot;kitchen phone&quot;
+
+[[app]]
+name      = &quot;dashboard&quot;
+cmd       = &quot;/home/apps/dashboard/run&quot;
+port      = 8080
+autostart = true
+expose    = &quot;loopback&quot;
+
+  [app.env]
+  PORT = &quot;8080&quot;
+
+  [app.secrets]
+  DATABASE_URL = &quot;&quot;
+
+  [[app.artifact]]
+  name   = &quot;bundle&quot;
+  url    = &quot;https://example.com/dashboard-1.4.0.tar.gz&quot;
+  sha256 = &quot;9f2c…64-hex-characters…&quot;
+  arch   = &quot;arm64-v8a&quot;
+  kind   = &quot;dir&quot;
+</code></pre>
+<h2 id="device"><code>[device]</code></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Type</th>
+<th style="text-align:left">Required</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>id</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">The target device. It must belong to your organization.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>org</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">Checked against the organization you are deploying in.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>name</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">no</td>
+<td style="text-align:left">Display only. Defaults to the server's name for the device.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="app"><code>[[app]]</code></h2>
+<p>One block per app. Order is significant: it is the order the device applies.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Type</th>
+<th style="text-align:left">Default</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>name</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>[a-z0-9-]{1,32}</code>, unique in the file. Becomes the folder name and the registry key.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cmd</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">What to run. See <a href="#the-cmd-rule">The <code>cmd</code> rule</a>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>port</code></td>
+<td style="text-align:left">int</td>
+<td style="text-align:left">none</td>
+<td style="text-align:left">1–65535. Required when <code>expose</code> is not <code>loopback</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>autostart</code></td>
+<td style="text-align:left">bool</td>
+<td style="text-align:left"><code>true</code></td>
+<td style="text-align:left">Whether the supervisor starts it with the container.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>expose</code></td>
+<td style="text-align:left">enum</td>
+<td style="text-align:left"><code>loopback</code></td>
+<td style="text-align:left"><code>loopback</code>, <code>lan</code> or <code>cloud</code>. <code>cloud</code> is refused in v1.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>purge</code></td>
+<td style="text-align:left">bool</td>
+<td style="text-align:left"><code>false</code></td>
+<td style="text-align:left">The only thing that deletes an app's data.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>env</code></td>
+<td style="text-align:left">table</td>
+<td style="text-align:left"><code>{}</code></td>
+<td style="text-align:left">Configuration only. A value that looks like a secret is refused.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>secrets</code></td>
+<td style="text-align:left">table</td>
+<td style="text-align:left"><code>{}</code></td>
+<td style="text-align:left">Secret <strong>names</strong>; every value must be the empty string.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pwa</code></td>
+<td style="text-align:left">bool or table</td>
+<td style="text-align:left"><code>false</code></td>
+<td style="text-align:left">Generate a web-app manifest for a webroot.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appenv-and-appsecrets"><code>[app.env]</code> and <code>[app.secrets]</code></h2>
+<p><code>env</code> holds ordinary configuration. <code>secrets</code> holds names only; the values are set
+separately with <code>vyzorix secrets set</code> and delivered over an encrypted channel. A secret
+is never written into the manifest or the signed config.</p>
+<h2 id="appartifact"><code>[[app.artifact]]</code></h2>
+<p>An artifact is a referenced, digest-pinned blob the app is built from.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Type</th>
+<th style="text-align:left">Required</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>name</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">Unique within the app per <code>arch</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>url</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left"><code>https</code> only, literal, no template variables.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sha256</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">64 hex characters. Mandatory.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>arch</code></td>
+<td style="text-align:left">enum</td>
+<td style="text-align:left">no</td>
+<td style="text-align:left"><code>arm64-v8a</code>, <code>armeabi-v7a</code> or <code>x86_64</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>size</code></td>
+<td style="text-align:left">int</td>
+<td style="text-align:left">no</td>
+<td style="text-align:left">Informational. A mismatch is not an error.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kind</code></td>
+<td style="text-align:left">enum</td>
+<td style="text-align:left"><code>dir</code></td>
+<td style="text-align:left"><code>dir</code>, or <code>webroot</code> for static files.</td>
+</tr>
+</tbody>
+</table>
+<p>The digest is mandatory because the device fetches the bytes itself. A signature proves
+who asked for the deploy; the digest proves the bytes are the ones that were asked for.</p>
+<h2 id="the-cmd-rule">The <code>cmd</code> rule</h2>
+<p><code>cmd</code> must resolve to a real file inside the app's own directory, and it is executed
+without a shell:</p>
+<ol>
+<li>It must be absolute and start with <code>/home/apps/&lt;app.name&gt;/</code>.</li>
+<li>It must contain no shell metacharacters.</li>
+<li>After resolving symlinks, it must still be inside the app's directory.</li>
+<li>It must exist and be executable when the device applies the config.</li>
+</ol>
+<p>A manifest that could name any command would be remote code execution with a signature.
+The rule is checked when the server compiles the manifest and again when the device
+applies it.</p>
+<h2 id="expose-and-port"><code>expose</code> and <code>port</code></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"><code>expose</code></th>
+<th style="text-align:left">Meaning</th>
+<th style="text-align:left">Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>loopback</code></td>
+<td style="text-align:left">Reachable only from the device. The default.</td>
+<td style="text-align:left">nothing</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>lan</code></td>
+<td style="text-align:left">Reachable from the local network.</td>
+<td style="text-align:left">a <code>port</code>, and a token</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cloud</code></td>
+<td style="text-align:left">Reachable through the cloud relay.</td>
+<td style="text-align:left">refused in v1</td>
+</tr>
+</tbody>
+</table>
+<p><code>port</code> is the port the app listens on inside the container.</p>
+<h2 id="what-the-manifest-is-not">What the manifest is not</h2>
+<ul>
+<li><strong>Not a fleet description.</strong> One manifest, one device.</li>
+<li><strong>Not a shell script.</strong> It declares; the device enforces.</li>
+<li><strong>Not the build recipe.</strong> <code>vyzorix.build.toml</code> describes how to produce an artifact;
+the manifest references the result by URL and digest.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#a-complete-example">A complete example</a></li><li><a href="#device">[device]</a></li><li><a href="#app">[[app]]</a></li><li><a href="#appenv-and-appsecrets">[app.env] and [app.secrets]</a></li><li><a href="#appartifact">[[app.artifact]]</a></li><li><a href="#the-cmd-rule">The cmd rule</a></li><li><a href="#expose-and-port">expose and port</a></li><li><a href="#what-the-manifest-is-not">What the manifest is not</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/builder/"><small>Previous</small><span>The builder</span></a>
+  <a class="pager-next" href="/documentation/errors/"><small>Next</small><span>Error codes</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
