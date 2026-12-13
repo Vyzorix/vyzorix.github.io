@@ -92,6 +92,11 @@ you do not recognise. Revoking a session takes effect on the next request.</p>
 </table>
 <p>Enrol from <strong>Profile → Security</strong>. Store backup codes offline; each works once. If you
 lose every factor, an organization admin can help you recover access.</p>
+<p>After a successful code, the browser is <strong>trusted for 30 days</strong> (the
+<code>trusted_browser_days</code> preference, 1–3650), so the same browser is not asked again.
+Signing in with an SSO provider — Google, GitHub or an organisation's OIDC — is
+treated as the second factor; a deployment that wants the app code after SSO too can
+set <code>MFA_TRUST_SSO=false</code> on the server.</p>
 <h2 id="step-up">Step-up</h2>
 <p>Some actions are sensitive enough to ask for a fresh proof even when you are already
 signed in: opening a shell, a destructive command, changing security settings. This is
