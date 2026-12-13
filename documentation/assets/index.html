@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assets and installs · Vyzorix documentation</title>
+    <meta name="description" content="Vyzorix publishes every piece the phone runs as a release: the agent app, the Debian userspace, the on-device CLI, the wireless-debugging client, Docker, gVisor and the…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/assets/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Assets and installs · Vyzorix documentation" />
+    <meta property="og:description" content="Vyzorix publishes every piece the phone runs as a release: the agent app, the Debian userspace, the on-device CLI, the wireless-debugging client, Docker, gVisor and the…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/assets/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/sso/">Organisation SSO with OpenID Connect</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/assets/" aria-current="page">Assets and installs</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Marketing</span><ul><li><a href="/documentation/marketing-facebook/">Publishing to a Facebook Page</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li><li><a href="/documentation/terminal/">The terminal</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Operations</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/resources.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Assets and installs</h1>
+    <p class="doc-meta">Operations · 4 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Vyzorix publishes every piece the phone runs as a release: the agent app, the Debian
+userspace, the on-device CLI, the wireless-debugging client, Docker, gVisor and the
+builder. The <strong>Assets</strong> page is where you read what is published, see what a device
+already has, and install it.</p>
+<p>Open <strong>Assets</strong> under <strong>Operations</strong>.</p>
+<h2 id="what-you-see">What you see</h2>
+<p>Everything is grouped by release, newest first. Each card is one piece, with:</p>
+<ul>
+<li>the kind of piece it is, and the architecture it runs on;</li>
+<li>its size, and its checksum (click to copy);</li>
+<li>a status for the device you selected: <strong>Installed</strong>, <strong>Installed: version</strong>,
+<strong>Not installed</strong>, or <strong>Installing…</strong>;</li>
+<li><strong>Push to device</strong>, <strong>Download</strong>, and the release's changelog.</li>
+</ul>
+<p>Choose the device at the top with the searchable picker. The filters narrow by kind,
+architecture and channel (stable or prerelease); the search box narrows by name. Each
+card also says how many devices in your estate already have that piece and how many are
+behind it, and the summary strip shows the versions the selected device has per kind.</p>
+<h2 id="the-kinds-of-piece">The kinds of piece</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Kind</th>
+<th style="text-align:left">What it is</th>
+<th style="text-align:left">What installing it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>App</strong></td>
+<td style="text-align:left">The Android agent</td>
+<td style="text-align:left">The phone asks you to confirm</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CLI</strong></td>
+<td style="text-align:left">The on-device commands</td>
+<td style="text-align:left">Adds them to the container</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ADB</strong></td>
+<td style="text-align:left">The wireless-debugging client</td>
+<td style="text-align:left">Adds it to the container</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Docker</strong></td>
+<td style="text-align:left">The Docker-compatible engine</td>
+<td style="text-align:left">Adds it to the container</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>gVisor</strong></td>
+<td style="text-align:left">The sandboxed runtime</td>
+<td style="text-align:left">Adds it to the container</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Container tier</strong></td>
+<td style="text-align:left">The userspace plus the container engines</td>
+<td style="text-align:left">Replaces the container's runtime tier</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rootfs</strong></td>
+<td style="text-align:left">The Debian userspace</td>
+<td style="text-align:left">Replaces the container's base system</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Builder</strong></td>
+<td style="text-align:left">The deploy builder</td>
+<td style="text-align:left">Adds it to the container</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Template</strong></td>
+<td style="text-align:left">A working example you can copy</td>
+<td style="text-align:left">Nothing is installed; use it as a starting point</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Manifest</strong></td>
+<td style="text-align:left">The version and checksum notes</td>
+<td style="text-align:left">Nothing is installed; reference only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="install-a-piece">Install a piece</h2>
+<ol>
+<li>Choose the device at the top.</li>
+<li>Find the piece and select <strong>Push to device</strong>.</li>
+<li>A confirmation sheet shows the target, the checksum, what the device has now, and a
+warning if the piece is built for a different architecture.</li>
+<li>Confirm. The phone downloads it, checks it is the published copy, and installs it.</li>
+<li>The card shows <strong>Installing…</strong> until the phone reports it is done, then
+<strong>Installed</strong>.</li>
+</ol>
+<p>A large piece takes a while. You can follow it in the phone's notification, and pause
+and resume it there. A paused download keeps what it has already fetched.</p>
+<h2 id="changelog-and-the-devices-copy">Changelog and the device's copy</h2>
+<p>Each card has a <strong>Changelog</strong> button. It opens the release notes, plus a short summary:
+what the device has now, what this release carries, and whether the checksum changes.</p>
+<h2 id="storage">Storage</h2>
+<p>Some pieces are large once unpacked, and the card shows the download size rather than
+the space they take on the phone.</p>
+<ul>
+<li>The Debian userspace takes about 145 MB.</li>
+<li>The optional tooling tier takes about 108 MB.</li>
+<li>The Docker engine and gVisor add more.</li>
+</ul>
+<p>The full container tier with Docker and gVisor can take <strong>900 MB or more</strong> before any
+images. Android counts that space as this app's data, so the phone's storage screen shows
+the agent using a large amount. Check free space before you push, and remove the
+container tier if you no longer need it.</p>
+<h2 id="why-it-is-safe">Why it is safe</h2>
+<ul>
+<li><strong>The phone checks the copy.</strong> Every piece has a checksum, and the phone refuses
+anything that does not match.</li>
+<li><strong>The phone downloads it itself.</strong> Nothing large passes through your server.</li>
+<li><strong>A good copy is not downloaded again.</strong> If the phone already has the same piece and
+it still works, the install is skipped.</li>
+<li><strong>The app still asks you.</strong> Android does not let an app install an app silently, so
+the last step is your tap.</li>
+</ul>
+<h2 id="what-the-console-knows">What the console knows</h2>
+<p>After an install, and whenever the phone connects, it tells the console what it has.
+The status on each card comes from the phone, not from a guess. If a piece is removed,
+it stops showing as installed.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul>
+<li><strong>A card stays Not installed.</strong> The phone may be offline, or it refused the copy.
+Open its notification for the reason.</li>
+<li><strong>The page cannot read the releases.</strong> It keeps the last list it read. Try Refresh
+when the network is back.</li>
+<li><strong>A card shows Installed: an older version.</strong> The phone has a different copy; install
+the newer one to update it.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/updates/">Updates and OTA</a> — the app's own update path.</li>
+<li><a href="/documentation/container/">The Debian container</a> — the userspace, Docker and gVisor.</li>
+<li><a href="/documentation/android-usage/">Using a device</a> — the terminal, apps, USB and telemetry.</li>
+<li><a href="/documentation/builder/">The builder</a> — how releases are produced.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-you-see">What you see</a></li><li><a href="#the-kinds-of-piece">The kinds of piece</a></li><li><a href="#install-a-piece">Install a piece</a></li><li><a href="#changelog-and-the-devices-copy">Changelog and the device's copy</a></li><li><a href="#storage">Storage</a></li><li><a href="#why-it-is-safe">Why it is safe</a></li><li><a href="#what-the-console-knows">What the console knows</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/updates/"><small>Previous</small><span>Updates and OTA</span></a>
+  <a class="pager-next" href="/documentation/commands/"><small>Next</small><span>Commands</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

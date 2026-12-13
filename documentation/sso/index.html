@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Organisation SSO with OpenID Connect · Vyzorix documentation</title>
+    <meta name="description" content="An organisation can let its own identity provider sign people in. This is per-organisation SSO over OpenID Connect (OIDC): each organisation points at its own issuer, registers…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/sso/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Organisation SSO with OpenID Connect · Vyzorix documentation" />
+    <meta property="og:description" content="An organisation can let its own identity provider sign people in. This is per-organisation SSO over OpenID Connect (OIDC): each organisation points at its own issuer, registers…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/sso/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/sso/" aria-current="page">Organisation SSO with OpenID Connect</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/assets/">Assets and installs</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Marketing</span><ul><li><a href="/documentation/marketing-facebook/">Publishing to a Facebook Page</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li><li><a href="/documentation/terminal/">The terminal</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Server</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/mfa.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Organisation SSO with OpenID Connect</h1>
+    <p class="doc-meta">Server · 10 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>An organisation can let its own identity provider sign people in. This is
+per-organisation SSO over OpenID Connect (OIDC): each organisation points at its
+own issuer, registers its own client, and decides who may use it. It is separate
+from the deployment-wide Google and GitHub sign-in that the server may offer.</p>
+<p>This page covers what SSO does, how to configure it in the console, the sign-in
+flow, the API, and the security rules that apply.</p>
+<h2 id="what-it-is-and-what-it-is-not">What it is, and what it is not</h2>
+<ul>
+<li><strong>It is</strong> authorization code flow with PKCE against one OIDC issuer per
+organisation.</li>
+<li><strong>It is</strong> optional. An organisation with no configuration simply does not show
+an SSO button.</li>
+<li><strong>It is not</strong> SAML. Only OIDC discovery is supported.</li>
+<li><strong>It is not</strong> SCIM or directory sync. Accounts are created or matched when a
+person signs in, not ahead of time.</li>
+<li><strong>It is not</strong> group or role mapping. Every new member gets the configured
+default role; existing members keep the role they have.</li>
+<li><strong>It is not</strong> a per-user setting. SSO belongs to the organisation.</li>
+</ul>
+<h2 id="who-can-configure-it">Who can configure it</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Action</th>
+<th style="text-align:left">Required permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Read the configuration</td>
+<td style="text-align:left"><code>settings.read</code> on <code>org:*</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Save, test or delete it</td>
+<td style="text-align:left"><code>settings.write</code> on <code>org:*</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the fixed roles, <code>admin</code> and above hold <code>settings.write</code>; <code>viewer</code> and
+<code>operator</code> can read. A read-only member sees the tab but cannot change it.</p>
+<h2 id="configure-it-in-the-console">Configure it in the console</h2>
+<p>Open <strong>Settings → SSO</strong> for the organisation. The tab has two parts: the
+provider settings and the sign-in behaviour.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Enabled</strong></td>
+<td style="text-align:left">Offers the provider on the sign-in page. A saved but disabled configuration is ignored.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Issuer URL</strong></td>
+<td style="text-align:left">The provider's discovery base, for example <code>https://id.example.com</code>. The server reads <code>&lt;issuer&gt;/.well-known/openid-configuration</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Client ID</strong></td>
+<td style="text-align:left">The client identifier registered at the provider.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Client secret</strong></td>
+<td style="text-align:left">The client secret registered at the provider. Stored encrypted and never returned; leave it blank on an update to keep the stored one.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Callback URL</strong></td>
+<td style="text-align:left">The exact redirect URI to register at the provider. It is shown read-only and is <code>&lt;server base URL&gt;/v1/auth/oidc/callback</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sign-in button label</strong></td>
+<td style="text-align:left">The text on the sign-in button, up to 60 characters. Defaults to <code>Continue with SSO</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Default role</strong></td>
+<td style="text-align:left">The role given to a person added through SSO: <code>viewer</code>, <code>operator</code> or <code>admin</code>. Defaults to <code>viewer</code>. <code>super_admin</code> cannot be granted this way.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Scopes</strong></td>
+<td style="text-align:left">Space- or comma-separated OIDC scopes. <code>openid</code> is always included; the default is <code>openid email profile</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Allowed email domains</strong></td>
+<td style="text-align:left">One hostname per line. Empty accepts any verified email the provider returns. A subdomain of an allowed domain is accepted.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Automatic provisioning</strong></td>
+<td style="text-align:left">When on, a verified email with no account gets a new account. When off, an unknown identity is refused and must be invited first.</td>
+</tr>
+</tbody>
+</table>
+<p>Two buttons help before you save:</p>
+<ul>
+<li><strong>Test discovery</strong> reads the issuer's discovery document and shows the
+authorization, token and JWKS endpoints. It does not save anything.</li>
+<li><strong>Remove SSO</strong> deletes the configuration. Accounts and memberships created
+through SSO are kept.</li>
+</ul>
+<h3 id="validation-rules">Validation rules</h3>
+<p>The server rejects a configuration that would not work:</p>
+<ul>
+<li>The issuer must be an <code>http</code> or <code>https</code> URL. <code>http</code> is accepted only for
+<code>localhost</code>, <code>127.0.0.1</code> and <code>::1</code>, for local development.</li>
+<li>With <strong>Enabled</strong> on, the issuer, client ID and client secret are all required.</li>
+<li>The discovery document must carry an <code>issuer</code>, <code>authorization_endpoint</code>,
+<code>token_endpoint</code> and <code>jwks_uri</code>, and its <code>issuer</code> must match the configured
+issuer exactly (after trimming a trailing slash). A mismatch is refused so
+tokens from one provider cannot be accepted for another.</li>
+<li>Scopes must be space-free tokens. Duplicates are dropped.</li>
+<li>The default role must be <code>viewer</code>, <code>operator</code> or <code>admin</code>.</li>
+<li>Each allowed domain must be a hostname, not a URL or an email address. A
+leading <code>@</code> and a trailing dot are stripped.</li>
+<li>The button label is at most 60 characters.</li>
+</ul>
+<h2 id="sign-in-flow">Sign-in flow</h2>
+<ol>
+<li>On the sign-in page, the person opens <strong>Organisation SSO</strong>, enters the
+organisation ID, and the page asks <code>GET /v1/auth/sso/{orgId}</code> whether SSO is
+enabled. The button uses the configured label.</li>
+<li><strong>Start.</strong> <code>GET /v1/auth/sso/{orgId}/start</code> redirects to the provider. The
+server creates a one-time login state (10-minute lifetime) holding the
+organization, a nonce and a PKCE verifier, and sets an <code>HttpOnly</code>,
+<code>SameSite=Lax</code> <code>vyzorix_sso_state</code> cookie. The authorization request uses
+<code>response_type=code</code>, PKCE <code>S256</code>, the configured scopes, <code>state</code> and <code>nonce</code>.</li>
+<li><strong>Provider.</strong> The person authenticates at the identity provider.</li>
+<li><strong>Callback.</strong> <code>GET /v1/auth/oidc/callback</code> must arrive with the same <code>state</code>
+as the cookie. The server consumes the state once, reloads the configuration,
+and refuses if SSO is now disabled or the organisation is not active.</li>
+<li><strong>Verification.</strong> The server exchanges the code, then verifies the ID token:
+signature against the provider's published keys (<code>RS256/384/512</code> or
+<code>ES256/384/512</code>), issuer, audience (the client ID), expiry (60-second leeway)
+and nonce. If the ID token has no email, the userinfo endpoint is read.</li>
+<li><strong>Account resolution.</strong> The verified email must be present and verified, and
+must pass the allowed-domain list. The identity is matched by
+<code>(issuer, subject)</code>, then by verified email. A new account is created only
+when automatic provisioning is on.</li>
+<li><strong>Membership.</strong> The person is made a member of the organisation with the
+default role, subject to the rules below.</li>
+<li><strong>Session.</strong> The server creates a normal session (recorded with method
+<code>oidc</code>), selects the organisation, sets the session cookie, and redirects to
+the app. If a legal document is pending, the next request returns
+<code>AUTH_CONSENT_REQUIRED</code>.</li>
+</ol>
+<p>A failure anywhere redirects back to <code>/login?sso_error=&lt;message&gt;</code> and the sign-in
+page shows the message. The console never receives a half-finished session.</p>
+<h3 id="how-membership-is-decided">How membership is decided</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Existing membership</th>
+<th style="text-align:left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Active</td>
+<td style="text-align:left">Kept, with its current role. SSO does not downgrade or upgrade it.</td>
+</tr>
+<tr>
+<td style="text-align:left">Suspended</td>
+<td style="text-align:left">Refused. SSO cannot bypass a suspension an administrator applied.</td>
+</tr>
+<tr>
+<td style="text-align:left">Removed</td>
+<td style="text-align:left">Reactivated with the SSO default role.</td>
+</tr>
+<tr>
+<td style="text-align:left">None</td>
+<td style="text-align:left">Added with the SSO default role, unless the organisation is at its member limit.</td>
+</tr>
+</tbody>
+</table>
+<p>The default role can never be <code>super_admin</code>; an organisation owner must be
+promoted deliberately by another owner.</p>
+<h3 id="account-matching">Account matching</h3>
+<ul>
+<li>A returning identity is found by its stored <code>(issuer, subject)</code> pair.</li>
+<li>A first-time identity with a verified email that already has an account is
+linked to that account rather than duplicated.</li>
+<li>With automatic provisioning off, an unmatched identity gets
+&quot;no account is linked to this identity; ask an organisation administrator to
+invite you&quot; and no account is created.</li>
+</ul>
+<h2 id="api">API</h2>
+<p>All routes are under <code>/v1</code>. The configuration routes require a cookie session
+with the stated permission; the sign-in routes are public.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Method</th>
+<th style="text-align:left">Path</th>
+<th style="text-align:left">Permission</th>
+<th style="text-align:left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/auth/sso/{orgId}</code></td>
+<td style="text-align:left">public</td>
+<td style="text-align:left"><code>{ enabled, button_label }</code> for the sign-in page. A missing configuration returns <code>enabled: false</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/auth/sso/{orgId}/start</code></td>
+<td style="text-align:left">public</td>
+<td style="text-align:left">Redirect (307) to the provider.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/auth/oidc/callback</code></td>
+<td style="text-align:left">public</td>
+<td style="text-align:left">Finish sign-in and redirect (307) to the app.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/organizations/{id}/sso</code></td>
+<td style="text-align:left"><code>settings.read</code></td>
+<td style="text-align:left">Read the configuration. Never includes the secret; <code>has_client_secret</code> says one is stored.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PUT</code></td>
+<td style="text-align:left"><code>/organizations/{id}/sso</code></td>
+<td style="text-align:left"><code>settings.write</code></td>
+<td style="text-align:left">Save the configuration. An empty <code>client_secret</code> keeps the stored one.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>DELETE</code></td>
+<td style="text-align:left"><code>/organizations/{id}/sso</code></td>
+<td style="text-align:left"><code>settings.write</code></td>
+<td style="text-align:left">Delete the configuration.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>POST</code></td>
+<td style="text-align:left"><code>/organizations/{id}/sso/test</code></td>
+<td style="text-align:left"><code>settings.write</code></td>
+<td style="text-align:left">Run discovery and return the provider endpoints.</td>
+</tr>
+</tbody>
+</table>
+<p><code>GET /organizations/{id}/sso</code> always returns a shape a form can use. When nothing
+is configured it returns <code>configured: false</code> with the defaults (<code>scopes</code>
+<code>[&quot;openid&quot;,&quot;email&quot;,&quot;profile&quot;]</code>, <code>default_role</code> <code>viewer</code>, <code>auto_provision</code> true,
+<code>button_label</code> <code>Continue with SSO</code>).</p>
+<p>The discovery test returns:</p>
+<pre><code class="language-json">{
+  &quot;issuer&quot;: &quot;https://id.example.com&quot;,
+  &quot;authorization_endpoint&quot;: &quot;https://id.example.com/authorize&quot;,
+  &quot;token_endpoint&quot;: &quot;https://id.example.com/oauth/token&quot;,
+  &quot;jwks_uri&quot;: &quot;https://id.example.com/.well-known/jwks.json&quot;,
+  &quot;userinfo_endpoint&quot;: &quot;https://id.example.com/userinfo&quot;
+}
+</code></pre>
+<h2 id="security-notes">Security notes</h2>
+<ul>
+<li><strong>The client secret is write-only.</strong> The API never returns it. It is encrypted
+at rest with the same session-derived key as the other reversible secrets, and
+decrypted only in memory for the token exchange.</li>
+<li><strong>PKCE, state and nonce are always used.</strong> The state is single-use and expires
+after 10 minutes; the browser cookie must match it. A replayed callback cannot
+mint a second session.</li>
+<li><strong>The issuer must match.</strong> A discovery document whose <code>issuer</code> differs from the
+configured value is rejected.</li>
+<li><strong>A verified email is required.</strong> An unverified email claim is refused.</li>
+<li><strong>The organisation must be active.</strong> A paused or deleted organisation cannot
+sign people in through SSO, even if its configuration is still stored.</li>
+<li><strong>MFA is the identity provider's job on this path.</strong> The server does not add a
+local TOTP or passkey challenge to an SSO sign-in; configure MFA at the
+provider. Sensitive actions still ask for step-up afterwards. An SSO account
+with no local factor relies on email proof, or gets <code>STEP_UP_UNAVAILABLE</code> when
+email is not configured.</li>
+<li><strong>Disabled accounts and blocked browsers still apply.</strong> Session creation
+refuses a disabled account or a blocked device fingerprint, whichever way the
+person signed in.</li>
+<li><strong>Rate limits.</strong> Starting a flow shares the sign-in credential limit. Status,
+callback and discovery-test traffic share a separate budget of 30 requests per
+minute per client, so a burst of callbacks cannot exhaust the password and
+passkey allowance.</li>
+<li><strong>Audit.</strong> Saving records <code>org_sso_config_changed</code> (with <code>enabled</code> and
+<code>issuer</code>); deleting records <code>org_sso_config_deleted</code>.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom</th>
+<th style="text-align:left">Likely cause</th>
+<th style="text-align:left">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">&quot;SSO is not enabled for that organisation&quot;</td>
+<td style="text-align:left">The configuration is disabled, missing, or the organisation is paused.</td>
+<td style="text-align:left">Enable it in <strong>Settings → SSO</strong>; check the organisation is active.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The identity provider could not be reached&quot;</td>
+<td style="text-align:left">The issuer is wrong, unreachable, or returns a discovery document with missing endpoints.</td>
+<td style="text-align:left">Run <strong>Test discovery</strong>; confirm the issuer is the base URL, not the authorize endpoint.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The identity provider refused the sign-in&quot;</td>
+<td style="text-align:left">Client ID or secret mismatch, or the callback URL is not registered exactly.</td>
+<td style="text-align:left">Copy the shown <strong>Callback URL</strong> into the provider's redirect URIs and re-enter the secret.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The identity provider returned an identity that could not be verified&quot;</td>
+<td style="text-align:left">Signature, issuer, audience, expiry or nonce check failed.</td>
+<td style="text-align:left">Confirm the client ID matches the token audience and the provider clock is sane.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The identity provider did not return a verified email address&quot;</td>
+<td style="text-align:left">The provider omits <code>email</code> or sets <code>email_verified</code> false.</td>
+<td style="text-align:left">Enable the <code>email</code> scope and verify addresses at the provider.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;This email domain is not allowed to sign in to this organisation&quot;</td>
+<td style="text-align:left">The address is outside <strong>Allowed email domains</strong>.</td>
+<td style="text-align:left">Add the domain, or clear the list to accept any verified email.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;No account is linked to this identity&quot;</td>
+<td style="text-align:left">Automatic provisioning is off and no account matched.</td>
+<td style="text-align:left">Turn provisioning on, or invite the person first.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;Your membership of this organisation is suspended&quot;</td>
+<td style="text-align:left">An administrator suspended the member.</td>
+<td style="text-align:left">Reinstate the member; SSO will not override the suspension.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;This organisation has reached its member limit&quot;</td>
+<td style="text-align:left">The member cap is reached.</td>
+<td style="text-align:left">Raise the limit or remove a member.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The sign-in attempt did not originate in this browser&quot;</td>
+<td style="text-align:left">The state cookie was missing or did not match, often after a long delay or a cookie-clearing redirect.</td>
+<td style="text-align:left">Start the flow again from the same browser.</td>
+</tr>
+<tr>
+<td style="text-align:left">&quot;The sign-in attempt expired or was already used&quot;</td>
+<td style="text-align:left">The 10-minute login state passed, or the callback ran twice.</td>
+<td style="text-align:left">Start again.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/documentation/accounts/">Accounts, organizations and sharing</a> — roles, invitations and membership.</li>
+<li><a href="/documentation/security/">Account security</a> — password, MFA, passkeys, sessions and step-up.</li>
+<li><a href="/documentation/console/">Using the console</a> — where the SSO tab lives.</li>
+<li><a href="/documentation/errors/">Error codes</a> — <code>AUTH_CONSENT_REQUIRED</code>, <code>STEP_UP_UNAVAILABLE</code> and the rest.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-it-is-and-what-it-is-not">What it is, and what it is not</a></li><li><a href="#who-can-configure-it">Who can configure it</a></li><li><a href="#configure-it-in-the-console">Configure it in the console</a></li><li><a href="#sign-in-flow">Sign-in flow</a></li><li><a href="#api">API</a></li><li><a href="#security-notes">Security notes</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/security/"><small>Previous</small><span>Account security</span></a>
+  <a class="pager-next" href="/documentation/api-keys/"><small>Next</small><span>Personal API keys</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

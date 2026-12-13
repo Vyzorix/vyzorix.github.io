@@ -51,6 +51,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/sso/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/api-keys/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -81,7 +86,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vyzorix.github.io/documentation/assets/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vyzorix.github.io/documentation/commands/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/marketing-facebook/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -112,6 +127,11 @@
   </url>
   <url>
     <loc>https://vyzorix.github.io/documentation/device-cli/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/terminal/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -217,6 +237,11 @@
   </url>
   <url>
     <loc>https://vyzorix.github.io/documentation/errors/STEP_UP_UNAVAILABLE/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vyzorix.github.io/documentation/errors/AUTH_CONSENT_REQUIRED/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

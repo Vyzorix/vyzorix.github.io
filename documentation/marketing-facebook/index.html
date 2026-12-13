@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Publishing to a Facebook Page · Vyzorix documentation</title>
+    <meta name="description" content="Vyzorix can publish to a Facebook Page from the console: write a post, save it as a draft, schedule it, or send it now. The connection belongs to one organisation, and only…" />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/marketing-facebook/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="Publishing to a Facebook Page · Vyzorix documentation" />
+    <meta property="og:description" content="Vyzorix can publish to a Facebook Page from the console: write a post, save it as a draft, schedule it, or send it now. The connection belongs to one organisation, and only…" />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/marketing-facebook/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs-layout">
+      <aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/sso/">Organisation SSO with OpenID Connect</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/assets/">Assets and installs</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Marketing</span><ul><li><a href="/documentation/marketing-facebook/" aria-current="page">Publishing to a Facebook Page</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li><li><a href="/documentation/terminal/">The terminal</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Marketing</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/activity.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>Publishing to a Facebook Page</h1>
+    <p class="doc-meta">Marketing · 5 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose"><p>Vyzorix can publish to a Facebook Page from the console: write a post, save it as a
+draft, schedule it, or send it now. The connection belongs to one organisation, and
+only people with the marketing permission can see it.</p>
+<p>The public Vyzorix Page is at
+<a href="https://www.facebook.com/1533984456463972">facebook.com/1533984456463972</a> — follow
+it for release notes and product updates.</p>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Publishing to a public Page is outward-facing, so it is not part of any default
+role:</p>
+<ul>
+<li><strong>Super admin</strong> — full access.</li>
+<li><strong>Admin, operator, viewer</strong> — no access by default. A super admin can issue a
+<strong>time-boxed grant</strong> from <strong>Permissions</strong> (1–1440 minutes). When it expires, the
+Marketing → Facebook page disappears again.</li>
+</ul>
+<p>The console hides the page when you do not hold the permission, and the API refuses
+the request even if you open the URL directly.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A <strong>Meta app</strong> of type <em>Business</em> with the <strong>“Manage everything on your Page”</strong>
+use case.</li>
+<li>A <strong>business portfolio</strong> that owns the Page. If the Page was created on a personal
+profile, claim it into the portfolio first.</li>
+<li>A <strong>system user</strong> in that portfolio with the Page assigned as <strong>Manage Page</strong>
+(full control).</li>
+<li>A <strong>system-user token</strong> with these scopes:
+<code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>,
+<code>pages_manage_metadata</code>.</li>
+<li>The token must be generated <strong>after</strong> the Page is assigned. A token generated
+earlier has no Page in its scope and cannot publish.</li>
+</ul>
+<h2 id="set-up-meta">Set up Meta</h2>
+<ol>
+<li>Open <a href="https://developers.facebook.com/apps">developers.facebook.com/apps</a> and
+choose <strong>Create app</strong>.</li>
+<li>Name it, choose <strong>Business</strong>, and pick the <strong>“Manage everything on your Page”</strong>
+use case. Create it.</li>
+<li>Link your business portfolio to the app (App → <strong>Settings → Basic</strong>).</li>
+<li>In <strong>Business Settings → Accounts → Pages</strong>, add the Page to the portfolio.</li>
+<li>In <strong>Business Settings → Users → System users</strong>, add a system user (for example
+<code>vyzorix-publisher</code>, role Admin).</li>
+<li>Assign the Page: system user → <strong>Assign assets → Pages</strong> → select the Page →
+enable <strong>Manage Page</strong> → Save.</li>
+<li>Generate the token: system user → <strong>Generate new token</strong> → choose the app →
+tick the four scopes above → copy the token. It is shown once.</li>
+</ol>
+<p>You also need the <strong>App ID</strong> (App → Settings → Basic) and the <strong>Page ID</strong> (Page →
+About, or the Page URL). Either the global id or the assigned id works; Vyzorix
+resolves the id that accepts writes.</p>
+<h2 id="connect-in-vyzorix">Connect in Vyzorix</h2>
+<ol>
+<li>Open <strong>Marketing → Facebook</strong>.</li>
+<li>Paste the <strong>App ID</strong>, <strong>Page ID</strong> and <strong>Page access token</strong>. The app secret is
+optional; it is stored for future use.</li>
+<li>Choose <strong>Connect and verify</strong>. Vyzorix calls Meta before saving, so a bad token
+fails here rather than on the first post.</li>
+<li>Press <strong>Test</strong> at any time to re-check the connection.</li>
+</ol>
+<p>The token is stored encrypted, scoped to your organisation, and never shown again.
+The page displays only whether a secret and a token are present.</p>
+<h2 id="the-page-feed">The Page feed</h2>
+<p>The <strong>Page feed</strong> tab reads the Page through Graph, so it shows <strong>every</strong> post —
+including posts written on Facebook itself. For each post you can:</p>
+<ul>
+<li>react as the Page (LIKE, LOVE, WOW, HAHA, SAD, ANGRY),</li>
+<li>comment as the Page, like or delete a comment,</li>
+<li>share the post to the Page's feed,</li>
+<li>edit the message, or delete the post from Facebook.</li>
+</ul>
+<p>The tab also shows followers, Page likes and the number of posts. What you can do is
+bounded by the token's scopes: for example, <code>pages_read_engagement</code> is needed to
+read the feed, and <code>pages_manage_posts</code> / <code>pages_manage_engagement</code> to act on it.
+If an action is refused, Meta returns the missing permission in the error.</p>
+<h2 id="write-schedule-and-publish">Write, schedule and publish</h2>
+<ul>
+<li><strong>Message</strong> — up to 5000 characters.</li>
+<li><strong>Link</strong> — optional, must start with <code>https://</code>.</li>
+<li><strong>Image URL</strong> — optional, must start with <code>https://</code>; published as a photo post.</li>
+<li><strong>Schedule</strong> — optional. Without a date the post is saved as a draft.</li>
+<li><strong>Save draft</strong>, <strong>Schedule</strong>, or <strong>Publish now</strong>.</li>
+</ul>
+<p>The queue shows each post's state:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">State</th>
+<th style="text-align:left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>draft</code></td>
+<td style="text-align:left">Saved, not scheduled.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>scheduled</code></td>
+<td style="text-align:left">Waiting for its time.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>posting</code></td>
+<td style="text-align:left">A worker is sending it now.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>posted</code></td>
+<td style="text-align:left">Live on Facebook; the row links to the post.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>failed</code></td>
+<td style="text-align:left">Meta rejected it, or retries ran out. The error is shown.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>canceled</code></td>
+<td style="text-align:left">Not published.</td>
+</tr>
+</tbody>
+</table>
+<p>Transient errors (rate limits, Meta outages) are retried automatically after 1, 5,
+15, 60 and 360 minutes. A permission error fails immediately. <strong>Post now</strong> retries a
+failed post on demand.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Message</th>
+<th style="text-align:left">What it means</th>
+<th style="text-align:left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>The global id … is not allowed for this call</code></td>
+<td style="text-align:left">The token is not a Page token, or the Page is not assigned to the system user.</td>
+<td style="text-align:left">Assign the Page (step 6), then regenerate the token (step 7) and reconnect.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>this token cannot publish to the Page</code></td>
+<td style="text-align:left">No publishable Page was found for the token.</td>
+<td style="text-align:left">Check the Page assignment, regenerate the token, reconnect.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Invalid OAuth access token</code></td>
+<td style="text-align:left">The token was revoked or the app secret changed.</td>
+<td style="text-align:left">Generate a new token and reconnect.</td>
+</tr>
+<tr>
+<td style="text-align:left">A scheduled post never runs</td>
+<td style="text-align:left">The connection is not healthy, or the scheduler is not running.</td>
+<td style="text-align:left">Press <strong>Test</strong>; if it fails, reconnect.</td>
+</tr>
+<tr>
+<td style="text-align:left">A post is <code>failed</code> after several tries</td>
+<td style="text-align:left">Meta kept returning a transient error.</td>
+<td style="text-align:left">Read the error, fix the Page or token, then press <strong>Post now</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security">Security</h2>
+<ul>
+<li>The token and app secret are encrypted before they are stored.</li>
+<li>They are never returned by the API or displayed in the console.</li>
+<li>Every connection and post is scoped to one organisation; another organisation
+cannot read them, even with a valid session.</li>
+<li>Revoke access by disconnecting the Page, or by removing the Page from the system
+user in Meta Business Settings.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Post body: 5000 characters.</li>
+<li>Links and image URLs must be <code>https</code>.</li>
+<li>Retries: five attempts, then the post is marked failed.</li>
+<li>The scheduler checks for due posts every 30 seconds.</li>
+<li>Media is referenced by URL; uploading a file from the console is not supported yet.</li>
+</ul>
+<h2 id="not-included-yet">Not included yet</h2>
+<ul>
+<li>Editing the Page profile (about, description, website) from the console.</li>
+<li>Instagram, Threads or cross-posting.</li>
+<li>Following other Pages or reading the Page's own following list.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#who-can-use-it">Who can use it</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#set-up-meta">Set up Meta</a></li><li><a href="#connect-in-vyzorix">Connect in Vyzorix</a></li><li><a href="#the-page-feed">The Page feed</a></li><li><a href="#write-schedule-and-publish">Write, schedule and publish</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li><li><a href="#not-included-yet">Not included yet</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/commands/"><small>Previous</small><span>Commands</span></a>
+  <a class="pager-next" href="/documentation/provisioning/"><small>Next</small><span>Provision from your own git repository</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

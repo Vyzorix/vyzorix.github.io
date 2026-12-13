@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The launcher and virtual screens · Vyzorix documentation</title>
+    <meta name="description" content="The launcher lists every app installed on the device and opens it. Virtual screens run two apps at once, each on its own display, with the picture in the console." />
+    <link rel="canonical" href="https://vyzorix.github.io/documentation/launcher-and-screens/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <meta name="theme-color" content="#be123c" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vyzorix" />
+    <meta property="og:title" content="The launcher and virtual screens · Vyzorix documentation" />
+    <meta property="og:description" content="The launcher lists every app installed on the device and opens it. Virtual screens run two apps at once, each on its own display, with the picture in the console." />
+    <meta property="og:url" content="https://vyzorix.github.io/documentation/launcher-and-screens/" />
+    <meta property="og:image" content="https://vyzorix.github.io/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/documentation/assets/docs.css" />
+  </head>
+  <body>
+<header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vyzorix home"><img src="/assets/vyzorix_wordmark_dark.svg" alt="Vyzorix" /></a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/documentation/" aria-current="page">Docs</a>
+          <a href="https://github.com/Vyzorix">GitHub</a>
+        </nav>
+      </div>
+    </header>
+<div class="wrap docs-layout">
+<aside class="sidebar" aria-label="Documentation">
+        <a class="sidebar-home" href="/documentation/">All documentation</a>
+        <div class="nav-groups"><div class="nav-group"><span>Start here</span><ul><li><a href="/documentation/overview/">What Vyzorix is</a></li><li><a href="/documentation/document-index/">Document index</a></li><li><a href="/documentation/console/">Using the console</a></li><li><a href="/documentation/glossary/">Glossary</a></li></ul></div><div class="nav-group"><span>Server</span><ul><li><a href="/documentation/server/">The server</a></li><li><a href="/documentation/self-hosting/">Self-hosting the server</a></li><li><a href="/documentation/accounts/">Accounts, organizations and sharing</a></li><li><a href="/documentation/security/">Account security</a></li><li><a href="/documentation/sso/">Organisation SSO with OpenID Connect</a></li><li><a href="/documentation/api-keys/">Personal API keys</a></li><li><a href="/documentation/deploy/">Deploying an application</a></li><li><a href="/documentation/deploy-credentials-and-secrets/">Deploy credentials and secrets</a></li></ul></div><div class="nav-group"><span>Operations</span><ul><li><a href="/documentation/telemetry/">Telemetry</a></li><li><a href="/documentation/alerting/">Alerting</a></li><li><a href="/documentation/updates/">Updates and OTA</a></li><li><a href="/documentation/assets/">Assets and installs</a></li><li><a href="/documentation/commands/">Commands</a></li></ul></div><div class="nav-group"><span>Automation</span><ul><li><a href="/documentation/provisioning/">Provision from your own git repository</a></li><li><a href="/documentation/api-access/">API access from any machine</a></li></ul></div><div class="nav-group"><span>Android</span><ul><li><a href="/documentation/android/">The Android service</a></li><li><a href="/documentation/android-usage/">Using a device</a></li><li><a href="/documentation/container/">The Debian container</a></li><li><a href="/documentation/device-cli/">The on-device CLI</a></li><li><a href="/documentation/terminal/">The terminal</a></li><li><a href="/documentation/launcher-and-screens/" aria-current="page">The launcher and screens</a></li></ul></div><div class="nav-group"><span>Tools</span><ul><li><a href="/documentation/cli/">The Vyzorix CLIs</a></li><li><a href="/documentation/builder/">The builder</a></li><li><a href="/documentation/build-recipe/">The build recipe</a></li></ul></div><div class="nav-group"><span>Reference</span><ul><li><a href="/documentation/manifest/">The vyzorix.toml manifest</a></li><li><a href="/documentation/errors/">Error codes</a></li><li><a href="/documentation/troubleshooting/">Troubleshooting</a></li><li><a href="/documentation/releases/">Release notes</a></li></ul></div></div>
+      </aside>
+      <main class="doc-main">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/documentation/">Documentation</a>
+  <span>/</span>
+  <span>Android</span>
+</nav>
+<header class="doc-hero">
+  <img class="doc-art" src="/documentation/assets/illustrations/activity.svg" alt="" aria-hidden="true" width="200" height="200" />
+  <div class="doc-hero-copy">
+    <h1>The launcher and virtual screens</h1>
+    <p class="doc-meta">Android · 6 min read</p>
+  </div>
+</header>
+<div class="doc-body">
+  <article class="prose">
+<p>The <strong>Launcher</strong> lists every app installed on the device and opens it. <strong>Virtual
+screens</strong> go one step further: they run two apps on the phone at the same time, each on
+its own display, with the picture in your browser.</p>
+<p>Both are <strong>local-mode</strong> features. The console talks to the phone over its own loopback
+connection, and screen video never leaves the phone.</p>
+
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+<li><strong>Open an app</strong> on the phone&rsquo;s own screen.</li>
+<li><strong>Choose an activity</strong> &mdash; open a specific screen inside an app, not just its main one.</li>
+<li><strong>Open on a virtual screen</strong> &mdash; put the app on a second display and watch it in the console.</li>
+<li><strong>Copy</strong> the package name or the APK path.</li>
+</ul>
+
+<h2 id="opening-an-app">Opening an app</h2>
+<ol>
+<li>Open the device, then the <strong>Launcher</strong> tab.</li>
+<li>Search by name or package, and filter to user or system apps.</li>
+<li>Press <strong>Open</strong>.</li>
+</ol>
+<p>With a shell or root tier the app starts immediately. On a stock device without that tier,
+Android does not let a headless app start an activity in the background; the phone shows a
+notification, and the app opens when you tap it. That is the platform&rsquo;s rule, not a delay in
+the console.</p>
+
+<h2 id="choosing-an-activity">Choosing a specific activity</h2>
+<p>Press <strong>Activities</strong> on a row to list every activity in the package. Each row says
+whether it is a launcher activity, exported, enabled, or only reachable with root. Press
+<strong>Open</strong> on the activity you want.</p>
+<p>An activity that is not exported needs the root tier. The list tells you before you try.</p>
+
+<h2 id="virtual-screens">Virtual screens</h2>
+<p>A virtual screen is a second display created on the phone. The app runs there, not on the
+phone&rsquo;s own screen, and the console shows it as a live pane. Open two apps and you have two
+independent screens.</p>
+<ol>
+<li>Open the device, then <strong>Launcher</strong>, and press <strong>Open on screen</strong>.
+Or open <strong>Screens</strong> from the sidebar and choose a device.</li>
+<li>Pick an app in each pane.</li>
+<li>Press <strong>Start</strong>.</li>
+<li>Tap the pane to control the app. Press <strong>Close</strong> to free the screen.</li>
+</ol>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Local mode.</strong> The console must reach the phone&rsquo;s loopback connection, so open it
+from the same machine as the phone. A remote console cannot show a screen.</li>
+<li><strong>A shell or root tier.</strong> Virtual screens need the device&rsquo;s own shell (Wireless
+Debugging, paired once) or root. Without one, the console says so and offers the normal
+launch instead.</li>
+<li><strong>A modern browser.</strong> Each pane decodes H.264 with the browser&rsquo;s built-in media
+decoder.</li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Secure apps show black.</strong> Banking, streaming and other apps that protect their
+content blank themselves on a non-secure display. That is the platform, not the console.</li>
+<li><strong>Some apps do not support a second display.</strong> Games and apps locked to the phone&rsquo;s
+screen may refuse or open on the phone instead.</li>
+<li><strong>Two screens is the default.</strong> A device may allow up to four; more screens cost more
+battery and memory.</li>
+<li><strong>Performance varies.</strong> A retired phone running two encoders is working hard. Expect a
+lower frame rate than the phone&rsquo;s own screen.</li>
+</ul>
+
+<h2 id="privacy">Privacy</h2>
+<p>Screen video and touch input travel only over the phone&rsquo;s loopback connection. They are
+encrypted on that connection and are not sent to the server. Nothing is recorded unless a
+recording feature is explicitly turned on.</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr><th>Symptom</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><td>&ldquo;Virtual screens need a shell or root&rdquo;</td><td>The device is on the basic tier. Enable Wireless Debugging and pair it, or use a rooted device.</td></tr>
+<tr><td>&ldquo;Wireless debugging is not connected&rdquo;</td><td>The pairing is off, or the phone rebooted. Re-enable Wireless Debugging.</td></tr>
+<tr><td>&ldquo;This device is already showing the maximum number of screens&rdquo;</td><td>Close a pane before opening another.</td></tr>
+<tr><td>&ldquo;Secure window&rdquo; or a black pane</td><td>The app protects its content. No console setting can change that.</td></tr>
+<tr><td>The pane stays on &ldquo;Starting&hellip;&rdquo;</td><td>The app is slow to draw, or it does not support a second display. Try another app.</td></tr>
+</tbody>
+</table>
+
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="/documentation/terminal/">The terminal</a> &mdash; the shell the shell-tier launcher uses.</li>
+<li><a href="/documentation/android-usage/">Using a device</a> &mdash; apps, files, Docker and telemetry.</li>
+<li><a href="/documentation/console/">Using the console</a> &mdash; the dashboard and device pages.</li>
+</ul>
+</article>
+  <aside class="toc"><span>On this page</span><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#opening-an-app">Opening an app</a></li><li><a href="#choosing-an-activity">Choosing a specific activity</a></li><li><a href="#virtual-screens">Virtual screens</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#further-reading">Further reading</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="Previous and next">
+  <a class="pager-prev" href="/documentation/terminal/"><small>Previous</small><span>The terminal</span></a>
+  <a class="pager-next" href="/documentation/cli/"><small>Next</small><span>The Vyzorix CLIs</span></a>
+</nav></main>
+    </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Vyzorix · GPL-3.0</span>
+        <nav aria-label="Footer">
+          <a href="/documentation/">Documentation</a>
+          <a href="https://github.com/Vyzorix">Source</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
